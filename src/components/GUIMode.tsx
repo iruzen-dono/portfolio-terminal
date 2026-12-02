@@ -81,6 +81,9 @@ function Section({
 
 /* ── Category labels ────────────────────────────────── */
 const CATEGORY_LABELS: Record<string, string> = {
+  projects: ">>",
+  occasional: "~",
+  notions: "..",
   language: "{}",
   frontend: "</>",
   backend: "#->",
@@ -345,14 +348,14 @@ export default function GUIMode({ onTerminalSwitch, lang, theme, onThemeChange }
                         <span className="text-[var(--text)]">
                           {skill.name}
                         </span>
-                        <span className="text-[var(--text-dim)] font-mono text-xs">
-                          {skill.level}%
+                        <span className="text-[var(--text-dim)] font-mono text-xs tracking-widest">
+                          {"●".repeat(skill.level)}{"○".repeat(Math.max(0, 3 - skill.level))}
                         </span>
                       </div>
                       <div className="h-px bg-[var(--border)] w-full">
                         <div
                           className="h-full bg-[var(--text)] transition-all duration-1000"
-                          style={{ width: `${skill.level}%` }}
+                          style={{ width: `${(skill.level / 3) * 100}%` }}
                         />
                       </div>
                     </div>

@@ -415,39 +415,37 @@ function aboutCmd(portfolioData: PortfolioData): CommandResult {
 
 function skillsCmd(portfolioData: PortfolioData): CommandResult {
   const { skills } = portfolioData;
+  const groups = [
+    { key: "projects", label: "on my own projects" },
+    { key: "occasional", label: "used occasionally" },
+    { key: "notions", label: "notions — coursework only" },
+  ];
   return {
     output: (
-      <div className="animate-fade-in space-y-2">
+      <div className="animate-fade-in space-y-4">
         <p className="text-[var(--accent)] font-bold text-lg mb-3">
           Technical Skills
         </p>
-        <div className="space-y-2 max-w-xl">
-          {skills.map((skill, i) => (
-            <div
-              key={skill.name}
-              className="flex items-center gap-3 animate-slide-in"
-              style={{ animationDelay: `${i * 50}ms` }}
-            >
-              <span className="text-[var(--text)] w-36 shrink-0 text-sm">
-                {skill.name}
-              </span>
-              <div className="flex-1 h-3 bg-[var(--border)] rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full skill-bar"
-                  style={{
-                    width: `${skill.level}%`,
-                    background:
-                      "linear-gradient(90deg, var(--prompt), var(--accent))",
-                    animationDelay: `${i * 100}ms`,
-                  }}
-                />
+        <div className="space-y-3 max-w-xl">
+          {groups.map((g) => {
+            const items = skills.filter((s) => s.category === g.key);
+            if (!items.length) return null;
+            return (
+              <div key={g.key}>
+                <p className="text-[var(--prompt)] text-xs uppercase tracking-widest mb-1">
+                  {g.label}
+                </p>
+                <p className="text-[var(--text)] text-sm">
+                  {items.map((s) => s.name).join(" · ")}
+                </p>
               </div>
-              <span className="text-[var(--prompt)] text-sm w-10 text-right font-bold">
-                {skill.level}%
-              </span>
-            </div>
-          ))}
+            );
+          })}
         </div>
+        <p className="text-[var(--text-dim)] text-xs">
+          Grouped by how the work was actually done — no percentage, nothing
+          claimed as mastered.
+        </p>
       </div>
     ),
   };
@@ -1325,7 +1323,7 @@ function wgetCmd(target?: string): CommandResult {
 function manCmd(command?: string): CommandResult {
   const manPages: Record<string, { desc: string; usage: string; details: string }> = {
     about:     { desc: "Display portfolio owner information", usage: "about", details: "Shows name, title, location, and biography." },
-    skills:    { desc: "Display technical skills with proficiency bars", usage: "skills", details: "Lists all technical skills with animated progress bars showing proficiency level." },
+    skills:    { desc: "Display technical skills, grouped by how they were used", usage: "skills", details: "Groups skills by real usage — shipped on my own projects, used occasionally, or coursework notions — instead of a percentage score." },
     projects:  { desc: "List all portfolio projects", usage: "projects", details: "Shows all projects with descriptions and tech stacks. Use 'open <id>' for details." },
     theme:     { desc: "Change the terminal color theme", usage: "theme <dark|light|matrix|dracula|nord|retro|cyberpunk|solarized>", details: "Switches the entire UI color scheme. Changes persist during the session." },
     hack:      { desc: "Simulate a hacking sequence", usage: "hack", details: "Displays a fun fake hacking animation. No actual systems are harmed." },

@@ -36,6 +36,12 @@ const translations = {
   navContact: { fr: "Contact", en: "Contact" },
 
   /* ── Skill categories ──────────────────────────── */
+  catProjects: { fr: "Sur mes projets", en: "On my own projects" },
+  catOccasional: { fr: "Utilisés ponctuellement", en: "Used occasionally" },
+  catNotions: {
+    fr: "Notions (cours et projets académiques)",
+    en: "Notions (coursework and academic projects)",
+  },
   catLanguage: { fr: "Langages", en: "Languages" },
   catFrontend: { fr: "Frontend", en: "Frontend" },
   catBackend: { fr: "Backend", en: "Backend" },
@@ -83,6 +89,9 @@ export function t(key: TranslationKey, lang: Lang): string {
 /* Category labels by language */
 export function getCategoryLabel(cat: string, lang: Lang): string {
   const map: Record<string, TranslationKey> = {
+    projects: "catProjects",
+    occasional: "catOccasional",
+    notions: "catNotions",
     language: "catLanguage",
     frontend: "catFrontend",
     backend: "catBackend",
