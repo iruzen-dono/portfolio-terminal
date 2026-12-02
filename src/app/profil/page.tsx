@@ -14,7 +14,7 @@ const PHONE = "+228 70 41 88 80";
 const GITHUB = "https://github.com/iruzen-dono";
 
 const figures = [
-  { value: "21", label: "pull requests mergées sur 55 envoyées" },
+  { value: "21", label: "pull requests mergées sur 57 envoyées" },
   { value: "19", label: "dépôts externes contribués" },
   { value: "5", label: "applications web développées" },
   { value: "2", label: "paquets publiés sur PyPI" },
@@ -51,7 +51,7 @@ const projects = [
     period: "2026 — en cours",
     body:
       "Format et outil qui empaquettent une session d'agent IA en un fichier de contexte portable, réutilisable d'un modèle et d'une machine à l'autre.",
-    tags: "Python · PyPI · 6 outils exposés",
+    tags: "Python · PyPI · 13 commandes",
   },
   {
     title: "Workless",
@@ -60,6 +60,14 @@ const projects = [
     body:
       "Moteur d'automatisation auto-hébergé : éditeur visuel, exécution de graphes de tâches, webhooks et ordonnancement — une alternative installable à Zapier ou Make.",
     tags: "Laravel 11 · Next.js 15 · PostgreSQL · Redis",
+  },
+  {
+    title: "Deckhand",
+    href: GITHUB + "/deckhand",
+    period: "2026 — en cours",
+    body:
+      "Générateur de slides pour agents de code : huit mises en page éditoriales, une feuille CSS, zéro dépendance. HTML en entrée, PDF et PNG en sortie.",
+    tags: "HTML · CSS · JavaScript · CLI · GitHub Pages",
   },
 ];
 
@@ -137,7 +145,8 @@ export default function Profil() {
             Je conçois et développe des applications web complètes — base de données, API,
             interface, paiement — et je publie des outils open source en Python. J&apos;écris le code
             avec des assistants IA, puis je relis, teste et corrige jusqu&apos;à ce que ça tourne. Côté open source,
-            21 pull requests ont été mergées dans 19 dépôts externes, dont Medusa, neo.mjs, NVIDIA et
+            21 pull requests ont été mergées dans 9 des 19 dépôts externes auxquels j'ai
+            contribué, sur 57 envoyées — dont Medusa, neo.mjs, NVIDIA et
             Meta Prophet : à chaque fois une correction ciblée, un test de non-régression et la
             justification du correctif dans le fil de revue.
           </p>
@@ -187,7 +196,7 @@ export default function Profil() {
         <section className={s.section}>
           <h2 className={s.sectionTitle}>Contributions open source</h2>
           <article className={s.item}>
-            <div className={s.itemMeta}>55 PR · 21 mergées</div>
+            <div className={s.itemMeta}>57 PR · 21 mergées</div>
             <div>
               <p className={s.itemBody}>
                 19 dépôts externes, 9 avec au moins une PR mergée. Correctifs ciblés, chacun avec un
@@ -198,8 +207,8 @@ export default function Profil() {
                 Meta Prophet 1 · KeycePass 1
               </p>
               <p className={s.tags}>
-                En cours de revue : Flowise 5 · kana-dojo 3 · openllmetry 3 · Directus 2 · Scrapling 1 ·
-                PostHog 1 · Saleor 1 · Dify 1
+                En cours de revue : openllmetry 3 · auto-ontology 2 · kana-dojo 2 · dreamcoder 1 ·
+                docling 1 · awesome-context-engineering 1
               </p>
             </div>
           </article>

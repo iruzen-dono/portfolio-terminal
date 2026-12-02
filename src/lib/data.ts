@@ -95,7 +95,7 @@ export const portfolioData = {
       github: "https://github.com/iruzen-dono/XEARN",
       live: "",
       image: "/projects/xearn.png",
-      year: 2026,
+      year: 2025,
     },
     {
       id: "java-springboot",
@@ -106,7 +106,7 @@ export const portfolioData = {
       github: "https://github.com/iruzen-dono/Java-sprinboot",
       live: "",
       image: "https://opengraph.githubassets.com/1/iruzen-dono/Java-sprinboot",
-      year: 2025,
+      year: 2026,
     },
     {
       id: "hermes-bot",
@@ -139,6 +139,17 @@ export const portfolioData = {
       github: "https://github.com/iruzen-dono/hermes-plugin-gen",
       live: "",
       image: "https://opengraph.githubassets.com/1/iruzen-dono/hermes-plugin-gen",
+      year: 2026,
+    },
+    {
+      id: "deckhand",
+      name: "Deckhand",
+      description:
+        "Slides éditoriales pour agents de code : huit mises en page, une seule feuille CSS, zéro dépendance. HTML en entrée, PDF et PNG en sortie — de quoi produire un deck propre sans quitter le terminal.",
+      tech: ["HTML", "CSS", "JavaScript", "PDF", "PNG", "CLI"],
+      github: "https://github.com/iruzen-dono/deckhand",
+      live: "https://iruzen-dono.github.io/deckhand/",
+      image: "https://opengraph.githubassets.com/1/iruzen-dono/deckhand",
       year: 2026,
     },
     {
@@ -224,7 +235,7 @@ export const portfolioData = {
     {
       role: "Développeur Full-Stack & SaaS Builder",
       company: "Freelance / Open Source",
-      period: "Janvier 2026 — Présent",
+      period: "2024 — Présent",
       description:
         "Conception et développement de SaaS multi-stack : Workless (moteur workflow open-source Laravel + Next.js), LandLordKit (gestion locative avec Drizzle + Neon + Stripe), Quotask (plateforme de devis avec signature PDF et Lemon Squeezy), TradeQuote (devis pour artisans et prestataires, acceptation en ligne). Opération d'un agent IA Hermes personnel déployé sur Telegram, Discord, CLI, TUI et desktop avec configuration outils, skills, plugins, mémoire persistante et tâches CRON. Publication de quatre outils open-source pour les agents de code : Project Oracle (audit des fichiers AGENTS.md, 28 langages), Plugin Generator (scaffolder NLP), Memory Vault (format de pack portable v1.1.0), Deckhand (slides HTML vers PDF/PNG).",
     },
@@ -262,9 +273,9 @@ export const portfolioData = {
     followers: 11,
     following: 4,
     publicRepos: 22,
-    totalStars: 7,
+    totalStars: 12,
     avatarUrl: "https://avatars.githubusercontent.com/u/187991500?v=4",
-    updatedAt: "2026-11-27",
+    updatedAt: "2026-12-02",
   },
 };
 
