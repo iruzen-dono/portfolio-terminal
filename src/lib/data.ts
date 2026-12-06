@@ -62,8 +62,8 @@ export const portfolioData = {
       id: "workless",
       name: "Workless",
       description:
-        "Moteur de workflow open-source auto-hébergé avec builder visuel React Flow, moteur DAG, webhooks et scheduling. Alternative à Zapier/Make.com/n8n. Stack Laravel + Next.js + PostgreSQL.",
-      tech: ["Laravel 11", "Next.js 15", "TypeScript", "React Flow", "PostgreSQL", "Redis", "Python", "Docker"],
+        "Moteur de workflow open-source auto-hébergé (v0.4.1) : builder visuel React Flow, dispatcher DAG avec rejeu depuis l'étape en échec, 17 types d'étapes, API HTTP de 69 routes. Alternative auditable à Zapier/Make.com/n8n. Stack Laravel 13 + Next.js 16 + PostgreSQL.",
+      tech: ["Laravel 13", "Next.js 16", "TypeScript", "React Flow", "PostgreSQL", "Redis", "Python", "Docker"],
       github: "https://github.com/iruzen-dono/workless",
       live: "",
       image: "https://opengraph.githubassets.com/1/iruzen-dono/workless",

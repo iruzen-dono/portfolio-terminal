@@ -14,8 +14,8 @@ const PHONE = "+228 70 41 88 80";
 const GITHUB = "https://github.com/iruzen-dono";
 
 const figures = [
-  { value: "21", label: "pull requests mergées sur 59 envoyées" },
-  { value: "20", label: "dépôts externes contribués" },
+  { value: "24", label: "pull requests mergées sur 79 envoyées" },
+  { value: "23", label: "dépôts externes contribués" },
   { value: "5", label: "applications web développées" },
   { value: "2", label: "paquets publiés sur PyPI" },
 ];
@@ -145,8 +145,8 @@ export default function Profil() {
             Je conçois et développe des applications web complètes — base de données, API,
             interface, paiement — et je publie des outils open source en Python. J&apos;écris le code
             avec des assistants IA, puis je relis, teste et corrige jusqu&apos;à ce que ça tourne. Côté open source,
-            21 pull requests ont été mergées dans 9 des 20 dépôts externes auxquels j'ai
-            contribué, sur 59 envoyées — dont Medusa, neo.mjs, NVIDIA et
+            24 pull requests ont été mergées dans 10 des 23 dépôts externes auxquels j'ai
+            contribué, sur 79 envoyées — dont Medusa, neo.mjs, NVIDIA,
             Meta Prophet : à chaque fois une correction ciblée, un test de non-régression et la
             justification du correctif dans le fil de revue.
           </p>
@@ -196,19 +196,19 @@ export default function Profil() {
         <section className={s.section}>
           <h2 className={s.sectionTitle}>Contributions open source</h2>
           <article className={s.item}>
-            <div className={s.itemMeta}>59 PR · 21 mergées</div>
+            <div className={s.itemMeta}>79 PR · 24 mergées</div>
             <div>
               <p className={s.itemBody}>
-                20 dépôts externes, 9 avec au moins une PR mergée. Correctifs ciblés, chacun avec un
+                23 dépôts externes, 10 avec au moins une PR mergée. Correctifs ciblés, chacun avec un
                 test de non-régression et la justification mesurée dans le fil de revue.
               </p>
               <p className={s.tags}>
-                hermes-browser-extension 7 · neo.mjs 5 · dreamcoder 3 · Medusa 1 · NVIDIA/auto-ontology 1 ·
-                Meta Prophet 1 · KeycePass 1
+                hermes-browser-extension 7 · neo.mjs 5 · dreamcoder 5 · docling 1 · Medusa 1 ·
+                NVIDIA/auto-ontology 1 · Meta Prophet 1 · KeycePass 1
               </p>
               <p className={s.tags}>
-                En cours de revue : openllmetry 3 · auto-ontology 2 · kana-dojo 2 · dreamcoder 1 ·
-                docling 1 · awesome-context-engineering 1
+                En cours de revue : dreamcoder 10 · agno 8 · openllmetry 3 · kana-dojo 2 ·
+                auto-ontology 1
               </p>
             </div>
           </article>
