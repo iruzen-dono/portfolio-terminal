@@ -24,7 +24,7 @@ function buildFigures(stats: OssStats) {
       value: String(stats.prs.external_repos),
       label: "dépôts externes contribués",
     },
-    { value: "5", label: "applications web développées" },
+    { value: "6", label: "projets publics consultables" },
     { value: "2", label: "paquets publiés sur PyPI" },
   ];
 }
@@ -157,9 +157,10 @@ export default async function Profil() {
           </div>
 
           <p className={s.summary}>
-            Je conçois et développe des applications web complètes — base de données, API,
-            interface, paiement — et je publie des outils open source en Python. J&apos;écris le code
-            avec des assistants IA, puis je relis, teste et corrige jusqu&apos;à ce que ça tourne. Côté open source,
+            Je développe des outils open source pour agents IA en Python — Workless, Project Oracle,
+            memory-vault — et des applications web de bout en bout : base de données, API,
+            interface. J&apos;écris le code avec des assistants IA, puis je relis, teste et corrige
+            jusqu&apos;à ce que ça tourne. Côté open source,
             {" "}{stats.prs.external_merged} pull requests ont été mergées dans {stats.prs.merged_external_repos} des {stats.prs.external_repos} dépôts externes auxquels j&apos;ai
             contribué, sur {stats.prs.external} envoyées — dont {topMerged} : à chaque fois une correction ciblée, un test de non-régression et la
             justification du correctif dans le fil de revue.
@@ -191,19 +192,6 @@ export default async function Profil() {
               </div>
             </article>
           ))}
-          <article className={s.item}>
-            <div className={s.itemMeta}>2024 — en cours</div>
-            <div>
-              <h3 className={s.itemTitle}>Quotask · LandlordKit · TradeQuote</h3>
-              <p className={s.itemBody}>
-                Trois applications développées de bout en bout : devis freelances avec signature
-                électronique et paiement en ligne, gestion locative avec portail locataire et loyers
-                récurrents, devis pour artisans avec acceptation en ligne. Le code de ces trois
-                produits est privé ; une démonstration peut être faite sur demande.
-              </p>
-              <p className={s.tags}>Next.js 16 · Drizzle · PostgreSQL · Stripe</p>
-            </div>
-          </article>
         </section>
 
 
