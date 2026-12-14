@@ -62,7 +62,7 @@ export const portfolioData = {
       id: "workless",
       name: "Workless",
       description:
-        "Moteur de workflow open-source auto-hébergé (v0.4.1) : builder visuel React Flow, dispatcher DAG avec rejeu depuis l'étape en échec, 17 types d'étapes, API HTTP de 69 routes. Alternative auditable à Zapier/Make.com/n8n. Stack Laravel 13 + Next.js 16 + PostgreSQL.",
+        "Moteur de workflow open-source auto-hébergé (v0.14.0) : builder visuel React Flow, dispatcher DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, API HTTP de 72 routes, alertes de panne et clés d'API rotatives. Alternative auditable à Zapier/Make.com/n8n. Stack Laravel 13 + Next.js 16 + PostgreSQL.",
       tech: ["Laravel 13", "Next.js 16", "TypeScript", "React Flow", "PostgreSQL", "Redis", "Python", "Docker"],
       github: "https://github.com/iruzen-dono/workless",
       live: "",
@@ -205,8 +205,8 @@ export const portfolioData = {
       id: "quotask",
       name: "Quotask",
       description:
-        "SaaS de devis freelance avec création PDF, signature électronique, paiements Stripe/Lemon Squeezy et relances email automatisées. Architecture Next.js 16 App Router avec Base UI et Drizzle.",
-      tech: ["Next.js 16", "React 19", "Drizzle ORM", "Neon", "NextAuth", "Stripe", "Lemon Squeezy", "React PDF", "Resend"],
+        "SaaS de devis freelance avec création PDF, signature électronique, paiements Lemon Squeezy et relances email automatisées. Architecture Next.js 16 App Router avec Base UI et Drizzle.",
+      tech: ["Next.js 16", "React 19", "Drizzle ORM", "Neon", "NextAuth", "Lemon Squeezy", "React PDF", "Resend"],
       github: "",
       live: "",
       image: "https://opengraph.githubassets.com/1/iruzen-dono/quotask",
@@ -275,12 +275,12 @@ export const portfolioData = {
   },
 
   githubProfile: {
-    followers: 11,
+    followers: 12,
     following: 4,
-    publicRepos: 22,
-    totalStars: 12,
+    publicRepos: 16,
+    totalStars: 13,
     avatarUrl: "https://avatars.githubusercontent.com/u/187991500?v=4",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-14",
   },
 };
 
