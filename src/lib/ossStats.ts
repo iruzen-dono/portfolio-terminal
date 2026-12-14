@@ -96,6 +96,14 @@ export function byRepoLine(counts: Record<string, number>): string {
     .join(" · ");
 }
 
+/** "dreamcoder, hermes-browser-extension, neo.mjs" — for prose, not the tally. */
+export function topRepoNames(counts: Record<string, number>, n = 3): string[] {
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, n)
+    .map(([full]) => repoName(full));
+}
+
 export function measuredOn(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";

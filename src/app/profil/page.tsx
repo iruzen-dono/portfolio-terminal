@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import s from "./profil.module.css";
-import { byRepoLine, getOssStats, measuredOn, type OssStats } from "@/lib/ossStats";
+import { byRepoLine, getOssStats, measuredOn, topRepoNames, type OssStats } from "@/lib/ossStats";
 
 export const metadata: Metadata = {
   title: "Profil — Jules Zhou, étudiant IA & Big Data, développeur full-stack",
@@ -113,6 +113,7 @@ export default async function Profil() {
   const figures = buildFigures(stats);
   const mergedLine = byRepoLine(stats.merged_by_repo);
   const queueLine = byRepoLine(stats.queue_by_repo);
+  const topMerged = topRepoNames(stats.merged_by_repo, 3).join(", ");
 
   return (
     <main className={s.page}>
@@ -160,7 +161,7 @@ export default async function Profil() {
             interface, paiement — et je publie des outils open source en Python. J&apos;écris le code
             avec des assistants IA, puis je relis, teste et corrige jusqu&apos;à ce que ça tourne. Côté open source,
             {" "}{stats.prs.external_merged} pull requests ont été mergées dans {stats.prs.merged_external_repos} des {stats.prs.external_repos} dépôts externes auxquels j&apos;ai
-            contribué, sur {stats.prs.external} envoyées — dont {mergedLine} : à chaque fois une correction ciblée, un test de non-régression et la
+            contribué, sur {stats.prs.external} envoyées — dont {topMerged} : à chaque fois une correction ciblée, un test de non-régression et la
             justification du correctif dans le fil de revue.
           </p>
 
