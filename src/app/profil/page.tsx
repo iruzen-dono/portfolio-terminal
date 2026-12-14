@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import s from "./profil.module.css";
+import { byRepoLine, getOssStats, measuredOn, type OssStats } from "@/lib/ossStats";
 
 export const metadata: Metadata = {
   title: "Profil — Jules Zhou, étudiant IA & Big Data, développeur full-stack",
@@ -13,12 +14,20 @@ const EMAIL = "juleszhou01@gmail.com";
 const PHONE = "+228 70 41 88 80";
 const GITHUB = "https://github.com/iruzen-dono";
 
-const figures = [
-  { value: "24", label: "pull requests mergées sur 79 envoyées" },
-  { value: "23", label: "dépôts externes contribués" },
-  { value: "5", label: "applications web développées" },
-  { value: "2", label: "paquets publiés sur PyPI" },
-];
+function buildFigures(stats: OssStats) {
+  return [
+    {
+      value: String(stats.prs.external_merged),
+      label: `pull requests mergées sur ${stats.prs.external} envoyées`,
+    },
+    {
+      value: String(stats.prs.external_repos),
+      label: "dépôts externes contribués",
+    },
+    { value: "5", label: "applications web développées" },
+    { value: "2", label: "paquets publiés sur PyPI" },
+  ];
+}
 
 const projects = [
   {
@@ -59,7 +68,7 @@ const projects = [
     period: "2026 — en cours",
     body:
       "Moteur d'automatisation auto-hébergé : éditeur visuel, exécution de graphes de tâches, webhooks et ordonnancement — une alternative installable à Zapier ou Make.",
-    tags: "Laravel 11 · Next.js 15 · PostgreSQL · Redis",
+    tags: "Laravel 13 · Next.js 16 · PostgreSQL",
   },
   {
     title: "Deckhand",
@@ -99,7 +108,12 @@ const education = [
   },
 ];
 
-export default function Profil() {
+export default async function Profil() {
+  const { stats } = await getOssStats();
+  const figures = buildFigures(stats);
+  const mergedLine = byRepoLine(stats.merged_by_repo);
+  const queueLine = byRepoLine(stats.queue_by_repo);
+
   return (
     <main className={s.page}>
       <div className={s.sheet}>
@@ -145,9 +159,8 @@ export default function Profil() {
             Je conçois et développe des applications web complètes — base de données, API,
             interface, paiement — et je publie des outils open source en Python. J&apos;écris le code
             avec des assistants IA, puis je relis, teste et corrige jusqu&apos;à ce que ça tourne. Côté open source,
-            24 pull requests ont été mergées dans 10 des 23 dépôts externes auxquels j'ai
-            contribué, sur 79 envoyées — dont Medusa, neo.mjs, NVIDIA,
-            Meta Prophet : à chaque fois une correction ciblée, un test de non-régression et la
+            {" "}{stats.prs.external_merged} pull requests ont été mergées dans {stats.prs.merged_external_repos} des {stats.prs.external_repos} dépôts externes auxquels j&apos;ai
+            contribué, sur {stats.prs.external} envoyées — dont {mergedLine} : à chaque fois une correction ciblée, un test de non-régression et la
             justification du correctif dans le fil de revue.
           </p>
 
@@ -196,19 +209,20 @@ export default function Profil() {
         <section className={s.section}>
           <h2 className={s.sectionTitle}>Contributions open source</h2>
           <article className={s.item}>
-            <div className={s.itemMeta}>79 PR · 24 mergées</div>
+            <div className={s.itemMeta}>{stats.prs.external} PR · {stats.prs.external_merged} mergées</div>
             <div>
               <p className={s.itemBody}>
-                23 dépôts externes, 10 avec au moins une PR mergée. Correctifs ciblés, chacun avec un
+                {stats.prs.external_repos} dépôts externes, {stats.prs.merged_external_repos} avec au moins une PR mergée. Correctifs ciblés, chacun avec un
                 test de non-régression et la justification mesurée dans le fil de revue.
               </p>
+              <p className={s.tags}>{mergedLine}</p>
               <p className={s.tags}>
-                hermes-browser-extension 7 · neo.mjs 5 · dreamcoder 5 · docling 1 · Medusa 1 ·
-                NVIDIA/auto-ontology 1 · Meta Prophet 1 · KeycePass 1
+                {stats.prs.external_open > 0
+                  ? `En cours de revue : ${queueLine}`
+                  : "Aucune PR externe en attente."}
               </p>
               <p className={s.tags}>
-                En cours de revue : dreamcoder 10 · agno 8 · openllmetry 3 · kana-dojo 2 ·
-                auto-ontology 1
+                Mesuré le {measuredOn(stats.generated_at)} — chiffres régénérés chaque jour depuis l&apos;API GitHub.
               </p>
             </div>
           </article>
