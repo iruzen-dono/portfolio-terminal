@@ -9,11 +9,11 @@
   --surface: #1a1a1a;
   --text: #e8e8e8;
   --text-secondary: #888888;
-  --text-dim: #555555;
+  --text-dim: #7a7a7a;
   --prompt: #ffffff;
   --accent: #ffffff;
   --accent-muted: #2a2a2a;
-  --success: #4a4a4a;
+  --success: #a8a8a8;
   --warning: #666666;
   --error: #999999;
   --border: #222222;
@@ -26,11 +26,11 @@
   --surface: #eeeeee;
   --text: #111111;
   --text-secondary: #666666;
-  --text-dim: #999999;
+  --text-dim: #6b6b6b;
   --prompt: #000000;
   --accent: #000000;
   --accent-muted: #dddddd;
-  --success: #888888;
+  --success: #6b6b6b;
   --warning: #999999;
   --error: #666666;
   --border: #d4d4d4;
@@ -43,7 +43,7 @@
   --surface: #080808;
   --text: #cccccc;
   --text-secondary: #666666;
-  --text-dim: #333333;
+  --text-dim: #4a4a4a;
   --prompt: #00ff41;
   --accent: #00ff41;
   --accent-muted: #003b00;
