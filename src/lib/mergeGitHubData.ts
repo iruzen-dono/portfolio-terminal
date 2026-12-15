@@ -7,6 +7,19 @@
 import { portfolioData, type PortfolioData } from "./data";
 import type { GitHubData } from "./github";
 
+/**
+ * Repos that exist on GitHub but have no place in the project grid:
+ * three private-code SaaS products (kept in the experience line, not shown
+ * as clickable projects), plus the profile README and the vault backup.
+ */
+const HIDDEN_REPOS = new Set([
+  "quotask",
+  "landlord-kit",
+  "trade-quote",
+  "iruzen-dono",
+  "hermes-vault",
+]);
+
 /** Map GitHub language → tech stack labels */
 function techFromLanguage(lang: string | null): string[] {
   if (!lang) return [];

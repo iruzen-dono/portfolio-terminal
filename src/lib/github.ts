@@ -30,6 +30,7 @@ export interface GitHubRepo {
   stargazers_count: number;
   forks_count: number;
   fork: boolean;
+  archived?: boolean;
   created_at: string;
   updated_at: string;
   pushed_at: string;
