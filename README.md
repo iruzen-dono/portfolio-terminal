@@ -1,126 +1,114 @@
-#  Portfolio Terminal
+# Portfolio Terminal
 
-Un portfolio interactif sous forme de terminal, construit avec **Next.js 14**, **React 18**, **TypeScript** et **Tailwind CSS**.
+Portfolio interactif sous forme de terminal — **Next.js 16** (App Router, ISR 1 h), **React 19**,
+**TypeScript** et **Tailwind CSS 3.4**.
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue?logo=typescript)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![React](https://img.shields.io/badge/React-19-149eca?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38bdf8?logo=tailwindcss)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-## 🖥️ Demo
+## Démo
 
-[![Portfolio Terminal](public/projects/portfolio-terminal.png)](https://portfolio-terminal-lake.vercel.app/)
+[![Portfolio Terminal](public/og.png)](https://portfolio-terminal-lake.vercel.app/)
 
-**Live demo :** [https://portfolio-terminal-lake.vercel.app/](https://portfolio-terminal-lake.vercel.app/)
+**En ligne :** [portfolio-terminal-lake.vercel.app](https://portfolio-terminal-lake.vercel.app/) ·
+**Page lisible :** [`/profil`](https://portfolio-terminal-lake.vercel.app/profil)
 
-Tape `help` pour voir les commandes, `theme` pour changer de thème, `lang en` pour basculer en anglais, et cherche les easter eggs (`sudo hire-me` 😉).
+Tape `help` pour la liste des commandes, `theme <dark|light|terminal>` pour changer d'ambiance,
+`lang en` pour passer en anglais, `gui` pour quitter le terminal. Les easter eggs sont dans `sudo hire-me` 😉
 
-##  Fonctionnalités
+## Ce qu'il y a dedans
 
-### 🖥️ Mode Terminal
-- **30+ commandes** : `help`, `about`, `skills`, `projects`, `experience`, `contact`, `neofetch`, `cowsay`, `hack`…
-- **Système de fichiers virtuel** : `ls`, `cd`, `cat`, `tree`, `grep`, `pwd`
-- **8 thèmes** : changez avec `theme <name>`
-- **Auto-complétion** (Tab) et **historique** (flèches ↑↓)
-- **Effets sonores** activables avec `sound on`
-- **Easter eggs** : Konami code, `sudo hire-me`, `matrix`, `sl`…
+### Terminal — 51 commandes
 
-###  Mode GUI
-- Interface portfolio classique avec navigation fluide
-- **Scroll reveal** animé sur chaque section
-- **Typewriter effect** sur le nom dans le hero
-- Compétences groupées par catégorie avec icônes
-- Timeline d'expérience avec ligne gradient
-- Contact avec icônes SVG (GitHub, Email, LinkedIn, X)
+- **Vitrine** : `about`, `skills`, `projects`, `open <id>`, `experience`, `contact`, `neofetch`, `stats`
+- **Fichiers virtuels** : `ls`, `cd`, `cat`, `tree`, `grep`, `pwd`, `man`
+- **Jeu** : `calc`, `cowsay`, `fortune`, `banner`, `demo`, `present`, `matrix`, `sl`, `hack`, `sudo hire-me`
+- **Système** : `theme`, `lang`, `sound`, `gui`, `history`, `clear`, `analytics`, `welcome`
+- **Autocomplétion** : Tab complète au meilleur préfixe (`proj` → `/projects`), liste les suggestions sinon
+- **Historique** (↑↓), `Ctrl+L` pour effacer, `Ctrl+K` pour la palette, `Ctrl+±` pour la taille du texte
+- **3 thèmes** : `dark`, `light`, `terminal` (pluie Matrix)
 
-###  Bilingue (fr/en)
-- Commande `lang fr` / `lang en` pour basculer
-- Traduction complète du terminal et du GUI
+### Mode GUI — `?mode=gui`
 
-###  Analytics & Stats
-- `stats` — Statistiques GitHub (repos, langages, compétences)
-- `analytics` — Analytique de session locale (top commandes, nombre de sessions)
-- Stockage anonyme en localStorage, aucun service externe
+Même contenu, présentation classique : hero avec effet machine à écrire, sections révélées au scroll,
+compétences par paliers d'usage, timeline d'expérience, contact.
 
-###  Mobile-first
-- Barre de commandes rapides pour mobile
-- Boutons historique ▲▼ et envoi ⏎
-- Gestion du viewport avec `visualViewport` API
+### Bilingue fr / en
 
-###  Transition animée
-- Overlay avec animation de points lors du switch Terminal ↔ GUI
+`lang fr | en` ou `?lang=en` à l'URL. L'attribut `lang` du document suit la langue active.
 
-##  Démarrage rapide
+### Page `/profil`
+
+Version documentaire, imprimable A4, pour un lecteur non technique (direction d'école, recruteurs) :
+profil, projets, contributions open source, compétences, formation, CV PDF à un clic. Les chiffres
+open source sont lus dans **`assets/stats.json`** du dépôt de profil (régénéré chaque jour par GitHub
+Actions), avec une valeur de repli si le fichier est indisponible.
+
+### Mobile
+
+Barre de commandes rapides, boutons historique ▲▼ et envoi ⏎, viewport suivi par `visualViewport`.
+
+### Vie privée
+
+`analytics` compte les commandes dans `localStorage` — aucun service externe, aucune donnée envoyée.
+
+## Démarrage
 
 ```bash
-# Cloner le repo
 git clone https://github.com/iruzen-dono/portfolio-terminal.git
 cd portfolio-terminal
-
-# Installer les dépendances
 npm install
-
-# Lancer en développement
-npm run dev
+npm run dev        # http://localhost:3000
 ```
 
-Ouvrir [https://portfolio-terminal-lake.vercel.app/](https://portfolio-terminal-lake.vercel.app/).
+| Script | Effet |
+|---|---|
+| `npm run dev` | serveur de développement |
+| `npm run build` | build de production |
+| `npm run start` | sert le build |
+| `npm run typecheck` | `tsc --noEmit` |
 
-##  Structure du projet
+Paramètres d'URL : `?cmd=projects`, `?mode=gui`, `?theme=terminal`, `?lang=en`.
+
+## Structure
 
 ```
 src/
 ├── app/
-│   ├── globals.css       # Thèmes, animations, styles mobile
-│   ├── layout.tsx        # Layout racine
-│   └── page.tsx          # Orchestration boot → terminal → GUI
+│   ├── layout.tsx          # métadonnées, police, lang
+│   ├── page.tsx            # fetch GitHub (ISR) + paramètres d'URL
+│   ├── globals.css         # thèmes, animations
+│   ├── not-found.tsx       # 404 façon terminal
+│   └── profil/             # page documentaire + CSS impression
 ├── components/
-│   ├── BootSequence.tsx  # Animation de démarrage
-│   ├── GUIMode.tsx       # Interface portfolio classique
-│   ├── MatrixRain.tsx    # Effet Matrix (thème)
-│   └── Terminal.tsx      # Terminal interactif principal
+│   ├── ClientApp.tsx       # thème, langue, mode, intro, transitions
+│   ├── Terminal.tsx        # terminal interactif (historique, Tab, palette)
+│   ├── GUIMode.tsx         # interface classique
+│   ├── CommandPalette.tsx  # Ctrl+K
+│   ├── Intro.tsx           # 600 ms, jamais devant le contenu
+│   ├── MatrixRain.tsx      # thème terminal
+│   └── GlitchTakeover.tsx  # easter egg Konami
 └── lib/
-    ├── analytics.ts      # Tracking anonyme localStorage
-    ├── commands.tsx       # Moteur de commandes (30+)
-    ├── confetti.ts       # Effet confetti
-    ├── data.ts           # Données du portfolio
-    ├── fileSystem.ts     # Système de fichiers virtuel
-    ├── i18n.ts           # Traductions fr/en
-    ├── useKonami.ts      # Hook Konami code
-    └── useSound.ts       # Hook effets sonores
+    ├── commands.tsx        # moteur des 51 commandes
+    ├── data.ts             # contenu du portfolio
+    ├── fileSystem.ts       # arborescence virtuelle
+    ├── i18n.ts             # fr / en
+    ├── ossStats.ts         # chiffres OSS lus depuis stats.json
+    ├── github.ts, mergeGitHubData.ts
+    ├── analytics.ts        # compteur local
+    └── useSound.ts, useKonami.ts, confetti.ts, PortfolioContext.tsx
 ```
 
-##  Commandes disponibles
+## Technologies
 
-| Commande | Description |
-|----------|-------------|
-| `help` | Liste toutes les commandes |
-| `about` | À propos de moi |
-| `skills` | Compétences techniques |
-| `projects` | Parcourir mes projets |
-| `open <id>` | Détails d'un projet |
-| `experience` | Parcours professionnel |
-| `contact` | Informations de contact |
-| `theme <name>` | Changer de thème (8 au choix) |
-| `gui` | Basculer en mode GUI |
-| `lang fr\|en` | Changer la langue |
-| `stats` | Statistiques GitHub |
-| `analytics` | Analytique de session |
-| `neofetch` | Infos système style |
-| `hack` | Essayez… 👀 |
-| `sudo hire-me` | Vous savez quoi faire |
-
-##  Technologies
-
-- **Framework** : Next.js 14 (App Router)
-- **Langage** : TypeScript 5.4
+- **Framework** : Next.js 16 (App Router, ISR)
+- **Langage** : TypeScript 5
 - **Style** : Tailwind CSS 3.4
 - **Déploiement** : Vercel
 
-##  License
+## License
 
-MIT — libre d'utilisation et de modification.
-
----
-
-Créé avec par [Jules Zhou](https://github.com/iruzen-dono)
+MIT — voir [LICENSE](./LICENSE).
