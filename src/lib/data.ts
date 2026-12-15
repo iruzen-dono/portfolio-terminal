@@ -132,7 +132,7 @@ export const portfolioData = {
       tech: ["Next.js 16", "React 19", "TypeScript", "TailwindCSS", "Web Audio API", "Canvas API"],
       github: "https://github.com/iruzen-dono/portfolio-terminal",
       live: "https://portfolio-terminal-lake.vercel.app",
-      image: "/projects/portfolio-terminal.png",
+      image: "/og.png",
       year: 2026,
     },
     {

@@ -21,12 +21,14 @@ interface ClientAppProps {
   portfolioData: PortfolioData;
   initialTheme?: string;
   initialMode?: "terminal" | "gui";
+  initialLang?: "fr" | "en";
 }
 
 export default function ClientApp({
   portfolioData,
   initialTheme,
   initialMode,
+  initialLang,
 }: ClientAppProps) {
   const [theme, setTheme] = useState(initialTheme || "dark");
   const [mode, setMode] = useState<"terminal" | "gui">(
@@ -34,7 +36,7 @@ export default function ClientApp({
   );
   const [intro, setIntro] = useState(true);
   const [transitioning, setTransitioning] = useState(false);
-  const [lang, setLang] = useState<"fr" | "en">("fr");
+  const [lang, setLang] = useState<"fr" | "en">(initialLang || "fr");
   const [glitchActive, setGlitchActive] = useState(false);
   const [initialCmd, setInitialCmd] = useState<string | undefined>(undefined);
 
@@ -59,6 +61,10 @@ export default function ClientApp({
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   /* Konami code → Glitch Takeover */
   useKonami(

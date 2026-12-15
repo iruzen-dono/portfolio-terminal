@@ -319,14 +319,19 @@ export default function Terminal({
         return;
       }
 
-      /* Tab autocomplete — fuzzy */
+      /* Tab autocomplete — complete to the best prefix match, list only when there is none */
       if (e.key === "Tab") {
         e.preventDefault();
         if (!input) return;
+        const typed = input.toLowerCase().replace(/^\//, "");
         const matches = fuzzySuggest(input, 8);
-        if (matches.length === 1) {
+        if (matches.length === 0) return;
+        const first = matches[0].replace(/^\//, "");
+        if (first.startsWith(typed)) {
           setInput(matches[0]);
-        } else if (matches.length > 1) {
+          return;
+        }
+        if (matches.length > 0) {
           const entry: HistoryEntry = {
             id: counter,
             command: "",
@@ -379,6 +384,9 @@ export default function Terminal({
       style={{ height: viewportH, fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
+      <h1 className="sr-only">
+        Jules Zhou — {lang === "fr" ? "développeur full-stack et outils d'agents IA" : "full-stack developer and AI agent tooling"}
+      </h1>
       {/* ─ Title bar ─ */}
       <div className="flex items-center px-4 py-1.5 sm:py-2 bg-[var(--terminal-bg)] border-b border-[var(--border)] shrink-0 select-none">
         <div className="flex gap-1.5">
@@ -411,6 +419,9 @@ export default function Terminal({
       {/* ─ Terminal body ─ */}
       <div
         ref={scrollRef}
+        role="log"
+        aria-live="polite"
+        aria-label={lang === "fr" ? "Sortie du terminal" : "Terminal output"}
         className="flex-1 overflow-y-auto p-3 sm:p-6 bg-[var(--terminal-bg)] min-h-0"
       >
         {/* Welcome */}
@@ -475,6 +486,7 @@ export default function Terminal({
             value={input}
             onChange={(e) => { setInput(e.target.value); playKey(); }}
             onKeyDown={handleKeyDown}
+            aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
             className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0"
             spellCheck={false}
             autoComplete="off"

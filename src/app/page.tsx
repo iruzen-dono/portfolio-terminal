@@ -24,12 +24,14 @@ export default async function Home({ searchParams }: HomeProps) {
   const initialTheme = (typeof resolvedParams?.theme === "string" && ["dark", "light", "terminal"].includes(resolvedParams.theme))
     ? resolvedParams.theme : "dark";
   const initialMode = resolvedParams?.mode === "gui" ? "gui" : "terminal";
+  const initialLang = resolvedParams?.lang === "en" ? "en" : "fr";
 
   return (
     <ClientApp
       portfolioData={portfolioData}
       initialTheme={initialTheme}
       initialMode={initialMode as "terminal" | "gui"}
+      initialLang={initialLang}
     />
   );
 }

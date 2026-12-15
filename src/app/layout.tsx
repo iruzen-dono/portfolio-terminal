@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-terminal-lake.vercel.app"),
   title: "Jules Zhou | Full-Stack & AI Agent Tooling",
   description:
-    "Développeur full-stack et ingénieur en outils d'agents IA. Plateformes web en React, Next.js, NestJS et Python, plus des outils open-source publiés sur PyPI — hermes-project-oracle, hermes-memory-vault.",
+    "Développeur full-stack et ingénieur en outils d'agents IA. Applications web en React, Next.js et NestJS, et outils open source publiés sur PyPI — project-oracle, hermes-memory-vault.",
   keywords: [
     "portfolio", "développeur", "full-stack", "react", "nextjs",
     "typescript", "python", "nestjs", "kotlin", "java",
@@ -58,9 +58,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" data-theme="dark" className={jetbrains.variable} suppressHydrationWarning>
+    <html lang="fr" data-theme="dark" className={jetbrains.variable} suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, interactive-widget=resizes-content" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>

@@ -1454,7 +1454,7 @@ function grepCmd(currentPath: string, args: string[], fs: FSNode): CommandResult
             <span className="text-[var(--accent)]">{r.file}:</span>{" "}
             <span className="text-[var(--text)] opacity-80">
               {r.line.replace(
-                new RegExp(`(${pattern})`, "gi"),
+                new RegExp(`(${pattern.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"),
                 "【$1】"
               ).split(/【|】/).map((part, j) =>
                 j % 2 === 1 ? (
@@ -1916,6 +1916,15 @@ function calcCmd(expr: string): CommandResult {
   try {
     const fn = new Function(`"use strict"; return (${safe});`);
     const result = fn();
+    if (typeof result !== "number" || !Number.isFinite(result)) {
+      return {
+        output: (
+          <p className="text-[var(--error)] text-sm">
+            {Number.isNaN(result) ? "Not a number." : "Cannot divide by zero."}
+          </p>
+        ),
+      };
+    }
     return {
       output: (
         <div className="text-sm">

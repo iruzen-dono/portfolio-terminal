@@ -282,10 +282,10 @@ export default function GUIMode({ onTerminalSwitch, lang, theme, onThemeChange }
           <p className="text-xl sm:text-2xl lg:text-3xl text-[var(--text-secondary)] mb-3 font-light">
             {lang === "fr" ? title : "Full-Stack Developer"}
           </p>
-          <div className="flex items-center gap-4 mt-8">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-8">
             <a
               href={`mailto:${contact.email}`}
-              className="text-sm px-6 py-2.5 bg-[var(--text)] text-[var(--bg)] font-bold hover:opacity-80 transition-opacity"
+              className="text-sm px-4 sm:px-6 py-2.5 bg-[var(--text)] text-[var(--bg)] font-bold hover:opacity-80 transition-opacity whitespace-nowrap"
             >
               {t("contactBtn", lang)}
             </a>
@@ -294,14 +294,14 @@ export default function GUIMode({ onTerminalSwitch, lang, theme, onThemeChange }
                 href={contact.github.startsWith("http") ? contact.github : `https://${contact.github}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm px-6 py-2.5 border border-[var(--border)] text-[var(--text)] font-bold hover:border-[var(--text)] transition-colors"
+                className="text-sm px-4 sm:px-6 py-2.5 border border-[var(--border)] text-[var(--text)] font-bold hover:border-[var(--text)] transition-colors whitespace-nowrap"
               >
                 GitHub
               </a>
             )}
             <button
               onClick={onTerminalSwitch}
-              className="text-sm px-6 py-2.5 border border-[var(--border)] text-[var(--text-dim)] font-mono hover:border-[var(--text)] hover:text-[var(--text)] transition-colors"
+              className="text-sm px-4 sm:px-6 py-2.5 border border-[var(--border)] text-[var(--text-dim)] font-mono hover:border-[var(--text)] hover:text-[var(--text)] transition-colors whitespace-nowrap"
             >
               &gt;_ Terminal
             </button>
