@@ -144,3 +144,12 @@
 /* parcours: the doc's note sits under the page instead of over its lines */
 #parcours .ui-doc { padding-right: 0; }
 #parcours .ui-doc__note { position: static; width: auto; margin-top: var(--s-3); opacity: 1; transform: none; }
+
+/* phone: the hero window keeps one row and no tabs, so no line is sliced by the frame */
+@media (max-width: 639px) {
+  .hero__art .d-win__body { min-height: 0; }
+  .hero__art .d-tabs { display: none; }
+  .hero__art .d-rows .d-row:nth-of-type(n + 2) { display: none; }
+}
+/* the iris stage keeps a 24px gutter at the edge where the ground changes */
+#contributions.mo-io { --mo-gap: 24px; }
