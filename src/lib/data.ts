@@ -243,11 +243,11 @@ export const portfolioData = {
 
   githubProfile: {
     followers: 12,
-    following: 4,
-    publicRepos: 16,
+    following: 5,
+    publicRepos: 35,
     totalStars: 13,
     avatarUrl: "https://avatars.githubusercontent.com/u/187991500?v=4",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-16",
   },
 };
 
