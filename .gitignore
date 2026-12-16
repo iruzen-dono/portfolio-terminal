@@ -37,3 +37,6 @@ build.log
 .impeccable/
 
 .vercel
+
+# design-taste gate artifacts
+.taste-skill/
