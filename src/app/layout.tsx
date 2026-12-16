@@ -1,19 +1,55 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import { JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  weight: ["400", "500", "700"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-terminal-lake.vercel.app"),
-  title: {
-    default: "Jules Zhou — développeur d'outils pour agents IA",
-    template: "%s",
-  },
+  title: "Jules Zhou | Full-Stack & AI Agent Tooling",
+  description:
+    "Développeur full-stack et ingénieur en outils d'agents IA. Applications web en React, Next.js et NestJS, et outils open source publiés sur PyPI — project-oracle, hermes-memory-vault.",
+  keywords: [
+    "portfolio", "développeur", "full-stack", "react", "nextjs",
+    "typescript", "python", "nestjs", "kotlin", "java",
+    "ai agents", "llm tooling", "mcp", "pypi", "open source",
+    "togo", "lome", "jules zhou", "developer", "terminal",
+  ],
   icons: { icon: "/favicon.svg" },
-};
-
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  interactiveWidget: "resizes-content",
+  openGraph: {
+    title: "Jules Zhou | Full-Stack & AI Agent Tooling",
+    description:
+      "Développeur full-stack et ingénieur en outils d'agents IA. React, Next.js, NestJS, Python, et des outils open-source sur PyPI.",
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Jules Zhou",
+    url: "https://portfolio-terminal-lake.vercel.app",
+    images: [
+      {
+        url: "/og.png",
+        width: 1280,
+        height: 640,
+        alt: "Jules Zhou — Développeur Full-Stack & Ingénieur Outils IA",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Jules Zhou | Full-Stack & AI Agent Tooling",
+    description:
+      "Développeur full-stack et ingénieur en outils d'agents IA. Portfolio interactif style terminal.",
+    creator: "@iruzen_dono",
+    images: ["/og.png"],
+  },
+  robots: { index: true, follow: true },
+  alternates: {
+    canonical: "https://portfolio-terminal-lake.vercel.app",
+  },
 };
 
 export default function RootLayout({
@@ -22,12 +58,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" data-theme="dark" className={jetbrains.variable} suppressHydrationWarning>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body>{children}</body>
+      <body className="font-mono antialiased">{children}</body>
     </html>
   );
 }

@@ -121,7 +121,7 @@ export default async function Profil() {
         <nav className={s.topbar}>
           <span>Profil · CV</span>
           <span>
-            <a href="/">portfolio →</a>
+            <a href="/">portfolio interactif →</a>
           </span>
         </nav>
 
