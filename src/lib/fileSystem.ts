@@ -49,6 +49,21 @@ export function buildFileSystem(data: PortfolioData): FSNode {
           "Skills: " + data.skills.map((s) => s.name).join(", "),
         ].join("\n"),
       },
+      "AGENTS.md": {
+        type: "file",
+        name: "AGENTS.md",
+        content: [
+          "# AGENTS.md — portfolio-terminal",
+          "",
+          "Règles de contexte de ce dépôt (auditées par `oracle audit .`) :",
+          "",
+          "- npm run build passe avant tout push",
+          "- aucune clé API dans le navigateur : la page lit src/lib/data.ts",
+          "- une commande = un case dans executeCommand()",
+          "- le terminal reste utilisable au clavier seul (Tab, ↑↓, Ctrl+L, Ctrl+K)",
+          "- « le café est inclus » (non vérifiable)",
+        ].join("\n"),
+      },
       projects: {
         type: "directory",
         name: "projects",

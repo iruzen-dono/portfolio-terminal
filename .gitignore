@@ -37,3 +37,6 @@ build.log
 .impeccable/
 
 .vercel
+
+# design-taste local artifacts
+.taste-skill/
