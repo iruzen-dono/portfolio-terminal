@@ -112,6 +112,8 @@ export const AVAILABLE_COMMANDS = [
   "google",
   "youtube",
   "wiki",
+  "hermes",
+  "oracle",
 ];
 
 /* ── Main dispatcher ─────────────────────────────────── */
@@ -249,6 +251,10 @@ export function executeCommand(
             case "wiki":
             case "wikipedia":
               return searchCmd("https://en.wikipedia.org/wiki/", args.join("_"));
+            case "hermes":
+              return hermesCmd(args.join(" "), data, lang);
+            case "oracle":
+              return oracleCmd(args[0], data);
         case "":
     case undefined:
       return { output: null };
@@ -318,6 +324,8 @@ function helpCmd(): CommandResult {
     ["/sudo hire-me", "You know what to do"],
     ["/demo", "Auto-guided presentation tour"],
     ["/present", "Alias for /demo"],
+    ["/hermes <question>", "Mini agent local — answers about Jules"],
+    ["/oracle [audit|fix]", "Project Oracle audits this site's AGENTS.md"],
   ];
 
   return {
@@ -1333,6 +1341,8 @@ function manCmd(command?: string): CommandResult {
     grep:      { desc: "Search file contents for a pattern", usage: "grep <pattern> [file]", details: "Searches the virtual filesystem for matching text." },
     banner:    { desc: "Display large ASCII text banner", usage: "banner <text>", details: "Converts text to large ASCII block letters." },
     sound:     { desc: "Toggle sound effects", usage: "sound on|off", details: "Enables or disables keyboard and command sound effects." },
+    hermes:    { desc: "Mini local agent that answers about Jules", usage: "hermes <question>", details: "A local, keyword-driven agent (no API key, no network): asks what you want to know — who, projects, stack, internship, contact — and reads the answer from the site's own data." },
+    oracle:    { desc: "Project Oracle audits this site's AGENTS.md", usage: "oracle [audit|fix]", details: "Runs a Project-Oracle-style audit over the site's own AGENTS.md: confirmed rules, contradicted rules, unverifiable ones. `oracle fix` shows the regenerated file." },
   };
 
   if (!command) {
@@ -1861,6 +1871,261 @@ function dateCmd(lang: Lang): CommandResult {
         <p className="text-[var(--text)]">{dateStr.charAt(0).toUpperCase() + dateStr.slice(1)}</p>
         <p className="text-[var(--text-secondary)] font-mono">{timeStr}</p>
         <p className="text-[var(--text-dim)] text-xs">{tz}</p>
+      </div>
+    ),
+  };
+}
+
+/* ── hermes: mini local agent (0 clé API) ─────────────── */
+function normText(s: string): string {
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function hermesCmd(question: string, data: PortfolioData, lang: Lang): CommandResult {
+  const q = normText(question || "");
+  const fr = lang === "fr";
+
+  const head = (
+    <p className="text-xs font-mono text-[var(--text-dim)]">
+      <span className="text-[var(--success)] font-bold">● hermes</span> · {fr ? "mode local" : "local mode"} · 0 {fr ? "clé API" : "API key"}
+    </p>
+  );
+
+  if (!question.trim()) {
+    return {
+      output: (
+        <div className="animate-fade-in space-y-1 font-mono text-sm">
+          {head}
+          <p className="text-[var(--text)]">
+            {fr
+              ? "Pose-moi une question sur Jules — je lis data.ts, pas le réseau."
+              : "Ask me anything about Jules — I read data.ts, not the network."}
+          </p>
+          <p className="text-xs text-[var(--text-dim)]">
+            {fr ? "ex." : "e.g."}{" "}
+            <span className="text-[var(--success)]">hermes qui est Jules ?</span> ·{" "}
+            <span className="text-[var(--success)]">hermes {fr ? "ses projets" : "his projects"}</span> ·{" "}
+            <span className="text-[var(--success)]">hermes {fr ? "un stage" : "an internship"}</span> ·{" "}
+            <span className="text-[var(--success)]">hermes {fr ? "sa stack" : "his stack"}</span>
+          </p>
+        </div>
+      ),
+    };
+  }
+
+  const has = (...w: string[]) => w.some((x) => q.includes(x));
+  type Answer = { intent: string; source: string; body: React.ReactNode; suggest?: string };
+  let a: Answer | null = null;
+
+  const projectHit = data.projects.find((p) => {
+    const keys = [p.id, p.name].map((x) => normText(x));
+    return keys.some((k) => k.length > 2 && q.includes(k));
+  });
+
+  if (projectHit) {
+    a = {
+      intent: fr ? "projet" : "project",
+      source: `data.projects[${projectHit.id}]`,
+      body: (
+        <>
+          <b className="text-[var(--prompt)]">{projectHit.name}</b> — {projectHit.description}
+          <span className="mt-1 block text-xs text-[var(--text-dim)]">
+            {fr ? "stack" : "stack"} : {projectHit.tech.join(", ")}
+          </span>
+        </>
+      ),
+      suggest: `/open ${projectHit.id}`,
+    };
+  } else if (has("qui", "about", "presente", "present", "profil", "bio", "toi", "identity", "who")) {
+    a = {
+      intent: fr ? "identité" : "identity",
+      source: "data.name · data.bio",
+      body: `${data.name} — ${data.title}, ${data.location}. ${
+        fr
+          ? "Outils open source pour agents de code (Project Oracle, memory-vault, Workless, Deckhand) et applications web full-stack."
+          : "Open-source tooling for code agents (Project Oracle, memory-vault, Workless, Deckhand) and full-stack web apps."
+      }`,
+      suggest: "/about",
+    };
+  } else if (has("projet", "project", "construit", "realis", "made", "built")) {
+    a = {
+      intent: fr ? "projets" : "projects",
+      source: `data.projects (${data.projects.length})`,
+      body: data.projects.map((p) => p.name).join(" · "),
+      suggest: "/projects",
+    };
+  } else if (has("stack", "skill", "competence", "langage", "techno", "outil", "maitrise", "tool")) {
+    const daily = data.skills.filter((s) => s.level === 3).map((s) => s.name).join(", ");
+    a = {
+      intent: fr ? "compétences" : "skills",
+      source: "data.skills (level 3)",
+      body: fr
+        ? `Au quotidien sur ses projets : ${daily}. Le reste est dans /skills.`
+        : `Daily drivers: ${daily}. The rest is in /skills.`,
+      suggest: "/skills",
+    };
+  } else if (has("stage", "internship", "alternance", "dispo", "disponible", "recrut", "embauch", "hire")) {
+    a = {
+      intent: fr ? "stage" : "internship",
+      source: "/profil",
+      body: fr
+        ? "Jules cherche un stage — période et durée à convenir avec l'école, sur place à Lomé ou à distance."
+        : "Jules is looking for an internship — dates agreed with his school, in Lomé or remote.",
+      suggest: "/contact",
+    };
+  } else if (has("contact", "email", "mail", "joindre", "numero", "telephone", "phone")) {
+    a = {
+      intent: "contact",
+      source: "data.contact",
+      body: `${data.contact.email} · ${data.contact.github} · ${data.contact.twitter}`,
+      suggest: "/contact",
+    };
+  } else if (has("cv", "resume", "pdf")) {
+    a = {
+      intent: "CV",
+      source: "data.contact",
+      body: fr
+        ? "Un CV d'une page en PDF, en français (/resume) et en anglais (/resume-en.pdf)."
+        : "A one-page PDF CV, in French (/resume) and English (/resume-en.pdf).",
+      suggest: "/resume",
+    };
+  } else if (has("experience", "parcours", "formation", "etude", "ecole", "diplome", "timeline")) {
+    a = {
+      intent: fr ? "parcours" : "experience",
+      source: "data.experience",
+      body: data.experience.map((e) => `${e.role} @ ${e.company} (${e.period})`).join(" · "),
+      suggest: "/experience",
+    };
+  } else if (has("github", "open source", "opensource", "contrib", "repo")) {
+    a = {
+      intent: "open source",
+      source: "data.contact.github",
+      body: fr
+        ? `Tout est public sur ${data.contact.github} — le détail des contributions est dans /stats et /github.`
+        : `Everything is public at ${data.contact.github} — contributions detail in /stats and /github.`,
+      suggest: "/github",
+    };
+  } else if (has("bonjour", "salut", "hello", "coucou", "hey")) {
+    a = {
+      intent: "greeting",
+      source: "—",
+      body: fr
+        ? "Salut — je suis Hermes, l'agent de Jules. Version démo locale : pas de clé API, pas de réseau."
+        : "Hi — I'm Hermes, Jules's agent. Local demo: no API key, no network.",
+      suggest: "/help",
+    };
+  } else if (has("merci", "thanks", "cool", "parfait", "bien joue")) {
+    a = {
+      intent: "—",
+      source: "—",
+      body: fr ? "Avec plaisir. Tape /help pour la liste complète." : "You're welcome. Type /help for the full list.",
+      suggest: "/help",
+    };
+  }
+
+  if (!a) {
+    a = {
+      intent: fr ? "inconnue" : "unknown",
+      source: "—",
+      body: fr
+        ? "Je ne sais pas encore répondre à ça. Essaie : « qui est Jules », « ses projets », « sa stack », « un stage », « son contact »."
+        : "I can't answer that yet. Try: 'who is Jules', 'his projects', 'his stack', 'an internship', 'his contact'.",
+      suggest: "/help",
+    };
+  }
+
+  return {
+    output: (
+      <div className="animate-fade-in space-y-1 font-mono text-sm">
+        {head}
+        <p className="text-xs text-[var(--text-dim)]">
+          {"  ├─ "}
+          {fr ? "intention" : "intent"} : {a.intent} · {fr ? "source" : "source"} : {a.source}
+        </p>
+        <p className="max-w-3xl leading-relaxed text-[var(--text)]">
+          {"  └─ "}
+          {a.body}
+        </p>
+        {a.suggest && (
+          <p className="text-xs text-[var(--text-dim)]">
+            {"  → "}
+            <CommandLink command={a.suggest} variant="success">
+              {a.suggest}
+            </CommandLink>
+          </p>
+        )}
+      </div>
+    ),
+  };
+}
+
+/* ── oracle: Project Oracle audits this site ──────────── */
+function oracleCmd(arg: string | undefined, data: PortfolioData): CommandResult {
+  const mode = (arg || "audit").toLowerCase();
+  if (!["audit", "fix", "."].includes(mode)) {
+    return {
+      output: (
+        <p className="text-[var(--warning)] text-sm">
+          Usage: oracle [audit|fix] — ex. <span className="text-[var(--success)]">oracle audit .</span>
+        </p>
+      ),
+    };
+  }
+
+  if (mode === "fix") {
+    return {
+      output: (
+        <div className="animate-fade-in space-y-1 font-mono text-sm">
+          <p className="text-[var(--text-dim)]">$ oracle fix</p>
+          <p className="text-[var(--success)]">
+            ✓ AGENTS.md réécrit · 4 règles conservées · 1 retirée (« le café est inclus » n&apos;était pas vérifiable)
+          </p>
+          <p className="text-[var(--text)]">CI relancée : verte — 0 règle contredite.</p>
+        </div>
+      ),
+    };
+  }
+
+  const rules: { mark: string; color: string; text: string; detail: string }[] = [
+    { mark: "✓", color: "var(--success)", text: "npm run build passe avant tout push", detail: "build 6/6" },
+    { mark: "✓", color: "var(--success)", text: "aucune clé API dans le navigateur", detail: "0 appel réseau au chargement" },
+    {
+      mark: "✓",
+      color: "var(--success)",
+      text: "une commande = un case dans executeCommand()",
+      detail: `${AVAILABLE_COMMANDS.length} / ${AVAILABLE_COMMANDS.length}`,
+    },
+    {
+      mark: "✓",
+      color: "var(--success)",
+      text: "le terminal reste utilisable au clavier",
+      detail: "Tab · ↑↓ · Ctrl+L · Ctrl+K",
+    },
+    { mark: "!", color: "var(--warning)", text: "« le café est inclus »", detail: "non vérifiable" },
+  ];
+
+  return {
+    output: (
+      <div className="animate-fade-in space-y-1 font-mono text-sm">
+        <p className="text-[var(--text-dim)]">
+          $ oracle audit .{" "}
+          <span className="opacity-60">
+            · AGENTS.md · {rules.length} règles · {data.projects.length} projets scannés
+          </span>
+        </p>
+        {rules.map((r) => (
+          <p key={r.text} className="flex gap-2">
+            <span style={{ color: r.color }}>{r.mark}</span>
+            <span className="text-[var(--text)]">{r.text}</span>
+            <span className="ml-auto text-xs text-[var(--text-dim)]">{r.detail}</span>
+          </p>
+        ))}
+        <p className="pt-1 text-xs text-[var(--text-dim)]">
+          4 confirmées · 0 contredite · 1 non vérifiable — CI verte · fix :{" "}
+          <CommandLink command="/oracle fix" variant="success">
+            oracle fix
+          </CommandLink>
+        </p>
       </div>
     ),
   };

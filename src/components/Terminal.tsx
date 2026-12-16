@@ -83,6 +83,22 @@ export default function Terminal({
     return 100; // percent
   });
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [lomeTime, setLomeTime] = useState("");
+
+  /* live Lomé (GMT) clock for the title bar */
+  useEffect(() => {
+    const tick = () =>
+      setLomeTime(
+        new Date().toLocaleTimeString("fr-FR", {
+          timeZone: "Africa/Lome",
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      );
+    tick();
+    const id = setInterval(tick, 20000);
+    return () => clearInterval(id);
+  }, []);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -400,6 +416,10 @@ export default function Terminal({
           </span>
         </div>
         <div className="flex items-center gap-2">
+          {/* Lomé local time */}
+          <span className="text-[10px] text-[var(--text-dim)] hidden sm:inline font-mono opacity-70">
+            Lomé · {lomeTime}
+          </span>
           {/* Font size indicator */}
           <span className="text-[9px] text-[var(--text-dim)] hidden sm:inline font-mono opacity-60">
             {fontSize}%
