@@ -8,15 +8,15 @@
   --terminal-bg: #111111;
   --surface: #1a1a1a;
   --text: #e8e8e8;
-  --text-secondary: #888888;
-  --text-dim: #7a7a7a;
+  --text-secondary: #9a9a9a;
+  --text-dim: #949494;
   --prompt: #ffffff;
   --accent: #ffffff;
   --accent-muted: #2a2a2a;
   --success: #a8a8a8;
   --warning: #666666;
   --error: #999999;
-  --border: #222222;
+  --border: #2a2a2a;
   --selection: rgba(255, 255, 255, 0.08);
 }
 
@@ -73,7 +73,7 @@ body {
 }
 
 body {
-  background: var(--bg);
+  background: var(--terminal-bg);
   color: var(--text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -276,8 +276,8 @@ html, body {
     0deg,
     transparent,
     transparent 2px,
-    rgba(0, 0, 0, 0.15) 2px,
-    rgba(0, 0, 0, 0.15) 4px
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 4px
   );
 }
 
@@ -290,7 +290,42 @@ html, body {
   height: 100%;
   pointer-events: none;
   z-index: 9998;
-  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.3) 100%);
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.22) 100%);
+}
+
+/* ── Terminal ground: soft spotlights over the column ─── */
+.terminal-bg {
+  background:
+    radial-gradient(1100px 520px at 50% -10%, color-mix(in oklab, var(--text) 6%, transparent), transparent 70%),
+    radial-gradient(900px 500px at 90% 110%, color-mix(in oklab, var(--text) 4%, transparent), transparent 65%),
+    var(--terminal-bg);
+}
+
+/* block caret where the browser supports it (Chrome) */
+.terminal-input {
+  caret-shape: block;
+}
+
+/* welcome command chips — clearly interactive */
+.chip {
+  border: 1px solid color-mix(in oklab, var(--text) 22%, transparent);
+  color: var(--text);
+  opacity: 0.86;
+  transition: border-color 0.15s ease, opacity 0.15s ease, color 0.15s ease;
+}
+.chip:hover,
+.chip:focus-visible {
+  border-color: color-mix(in oklab, var(--text) 55%, transparent);
+  color: var(--prompt);
+  opacity: 1;
+}
+
+@keyframes blinkCursor {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
+}
+.blink {
+  animation: blinkCursor 1.4s steps(1, end) infinite;
 }
 
 /* ── Glow Effects ─────────────────────────────────────── */

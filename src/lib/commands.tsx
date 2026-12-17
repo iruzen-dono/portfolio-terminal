@@ -10,6 +10,7 @@ import { launchConfetti } from "./confetti";
 import { type Lang, t } from "./i18n";
 import { getAnalytics, getTopCommands } from "./analytics";
 import { CommandLink } from "@/components/CommandLink";
+import { Masthead } from "@/components/Masthead";
 
 /* ── Types ───────────────────────────────────────────── */
 export interface CommandResult {
@@ -23,27 +24,12 @@ export interface CommandResult {
   demoMode?: string[]; // queue of commands for auto-presentation
 }
 
-/* ── ASCII banner ────────────────────────────────────── */
-const ASCII_NAME = `
-     ██╗██╗   ██╗██╗     ███████╗███████╗
-     ██║██║   ██║██║     ██╔════╝██╔════╝
-     ██║██║   ██║██║     █████╗  ███████╗
-██   ██║██║   ██║██║     ██╔══╝  ╚════██║
-╚█████╔╝╚██████╔╝███████╗███████╗███████║
- ╚════╝  ╚═════╝ ╚══════╝╚══════╝╚══════╝
-╔═══╗╦ ╦╔═══╗╦ ╦
-╚═══╝╠═╣║   ║║ ║
-╚═══╝╩ ╩╚═══╝╚═╝  Développeur Full-Stack`;
-
 /* ── Welcome message (shown on load) ─────────────────── */
 export function getWelcomeMessage(): React.ReactNode {
   return (
     <div className="animate-fade-in">
-      <pre className="text-[var(--prompt)] text-[10px] sm:text-xs leading-tight whitespace-pre">
-        {ASCII_NAME}
-      </pre>
-      <br />
-      <p className="text-[var(--text)] opacity-70">
+      <Masthead lang="en" />
+      <p className="mt-4 text-[var(--text)] opacity-70">
         Welcome to my interactive portfolio terminal.
       </p>
       <p className="text-[var(--text)] opacity-70">
@@ -54,7 +40,6 @@ export function getWelcomeMessage(): React.ReactNode {
       <p className="text-[var(--text)] opacity-50 text-sm mt-1">
         Tip: Use arrows for history · Tab for autocomplete · Ctrl+L to clear
       </p>
-      <br />
     </div>
   );
 }
@@ -396,20 +381,12 @@ function presentCmd(): CommandResult {
 }
 
 function aboutCmd(portfolioData: PortfolioData): CommandResult {
-  const { name, title, location, bio } = portfolioData;
+  const { bio } = portfolioData;
   return {
     output: (
       <div className="animate-fade-in space-y-2">
-        <pre className="text-[var(--prompt)] text-[10px] sm:text-xs leading-tight whitespace-pre">
-          {ASCII_NAME}
-        </pre>
+        <Masthead lang="en" />
         <div className="mt-3 space-y-1">
-          <p className="text-[var(--accent)] font-bold text-lg">{name}</p>
-          <p className="text-[var(--success)]">{title}</p>
-          <p className="text-[var(--text)] opacity-60">
-            {location}
-          </p>
-          <br />
           {bio.map((line, i) => (
             <p key={i} className="text-[var(--text)] opacity-80">
               {line || "\u00A0"}

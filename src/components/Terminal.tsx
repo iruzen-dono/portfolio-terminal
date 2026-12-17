@@ -28,12 +28,23 @@ import { usePortfolio } from "@/lib/PortfolioContext";
 import { trackCommand, trackSession } from "@/lib/analytics";
 import type { Lang } from "@/lib/i18n";
 import CommandPalette from "./CommandPalette";
+import { Masthead } from "./Masthead";
 
 /* ── Quick commands shown on mobile ──────────────────── */
 const QUICK_COMMANDS = [
   "/help", "/about", "/skills", "/projects", "/contact",
   "/experience", "/theme", "/neofetch", "/clear", "/hack",
   "/gui", "/cowsay", "/fortune", "/history",
+];
+
+/* ── Welcome chips: the commands a first visitor should try ── */
+const WELCOME_CHIPS = [
+  { cmd: "/about", label: "about" },
+  { cmd: "/projects", label: "projects" },
+  { cmd: "/skills", label: "skills" },
+  { cmd: "/hermes qui est Jules ?", label: "hermes" },
+  { cmd: "/oracle audit .", label: "oracle" },
+  { cmd: "/resume", label: "cv" },
 ];
 
 /* ── Types ───────────────────────────────────────────── */
@@ -396,7 +407,7 @@ export default function Terminal({
   /* ── Render ────────────────────────────────────────── */
   return (
     <div
-      className="flex flex-col scanline relative overflow-hidden"
+      className="terminal-bg scanline relative flex flex-col overflow-hidden"
       style={{ height: viewportH, fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
@@ -404,35 +415,29 @@ export default function Terminal({
         Jules Zhou — {lang === "fr" ? "développeur full-stack et outils d'agents IA" : "full-stack developer and AI agent tooling"}
       </h1>
       {/* ─ Title bar ─ */}
-      <div className="flex items-center px-4 py-1.5 sm:py-2 bg-[var(--terminal-bg)] border-b border-[var(--border)] shrink-0 select-none">
-        <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-40" />
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-30" />
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-20" />
-        </div>
-        <div className="flex-1 text-center">
-          <span className="text-[var(--text-dim)] text-xs truncate">
-            jules@portfolio: {currentPath}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          {/* Lomé local time */}
-          <span className="text-[10px] text-[var(--text-dim)] hidden sm:inline font-mono opacity-70">
-            Lomé · {lomeTime}
-          </span>
-          {/* Font size indicator */}
-          <span className="text-[9px] text-[var(--text-dim)] hidden sm:inline font-mono opacity-60">
-            {fontSize}%
-          </span>
-          {/* Audio visualizer when sound is on */}
-          <div className={`audio-visualizer ${soundOn ? "active" : ""}`}>
-            {soundOn && [1,2,3,4,5,6,7,8].map((i) => (
-              <span key={i} className="vis-bar" style={{ animationDelay: `${i * 0.05}s` }} />
-            ))}
+      <div className="shrink-0 select-none border-b border-[var(--border)] bg-[var(--terminal-bg)]">
+        <div className="mx-auto flex w-full max-w-[1120px] items-center gap-3 px-4 py-2 sm:px-8">
+          <div className="flex gap-1.5">
+            <div className="h-3 w-3 rounded-full bg-[#ff5f57] opacity-80" />
+            <div className="h-3 w-3 rounded-full bg-[#febc2e] opacity-80" />
+            <div className="h-3 w-3 rounded-full bg-[#28c840] opacity-80" />
           </div>
-          <span className="text-[10px] text-[var(--text-dim)] mr-3 hidden sm:inline font-mono">
-            {soundOn ? "sound on" : "sound off"}
-          </span>
+          <div className="flex-1 truncate text-center">
+            <span className="text-xs text-[var(--text)] opacity-80">jules@portfolio</span>
+            <span className="text-xs text-[var(--text-dim)]">{" : "}{currentPath}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="hidden font-mono text-[10px] text-[var(--text-secondary)] sm:inline">Lomé · {lomeTime}</span>
+            <span className="hidden font-mono text-[10px] text-[var(--text-dim)] sm:inline">{fontSize}%</span>
+            <div className={`audio-visualizer ${soundOn ? "active" : ""}`}>
+              {soundOn && [1,2,3,4,5,6,7,8].map((i) => (
+                <span key={i} className="vis-bar" style={{ animationDelay: `${i * 0.05}s` }} />
+              ))}
+            </div>
+            <span className="hidden font-mono text-[10px] text-[var(--text-secondary)] sm:inline">
+              {soundOn ? "sound on" : "sound off"}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -442,35 +447,45 @@ export default function Terminal({
         role="log"
         aria-live="polite"
         aria-label={lang === "fr" ? "Sortie du terminal" : "Terminal output"}
-        className="flex-1 overflow-y-auto p-3 sm:p-6 bg-[var(--terminal-bg)] min-h-0"
+        className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-8"
       >
+        <div className="mx-auto w-full max-w-[1120px]">
         {/* Welcome */}
         {showWelcome && (
-          <div className="animate-fade-in">
-            <pre className="text-[var(--prompt)] text-[10px] sm:text-xs leading-tight whitespace-pre glow-text">
-              {`\n     ██╗██╗   ██╗██╗     ███████╗███████╗\n     ██║██║   ██║██║     ██╔════╝██╔════╝\n     ██║██║   ██║██║     █████╗  ███████╗\n██   ██║██║   ██║██║     ██╔══╝  ╚════██║\n╚█████╔╝╚██████╔╝███████╗███████╗███████║\n ╚════╝  ╚═════╝ ╚══════╝╚══════╝╚══════╝\n╔═══╗╦ ╦╔═══╗╦ ╦\n╚═══╝╠═╣║   ║║ ║\n╚═══╝╩ ╩╚═══╝╚═╝  Développeur Full-Stack`}
-            </pre>
-            <br />
-            <p className="text-[var(--text)] opacity-70">
-              {lang === "fr" ? "Bienvenue dans mon terminal portfolio interactif." : "Welcome to my interactive portfolio terminal."}
-            </p>
-            <p className="text-[var(--text)] opacity-70">
-              {lang === "fr" ? "Tapez " : "Type "}
-              <span className="text-[var(--success)] font-bold">help</span>
-              {lang === "fr" ? " pour voir les commandes disponibles." : " to see available commands."}
-            </p>
-            <p className="text-[var(--text)] opacity-50 text-sm mt-1">
+          <div className="animate-fade-in pb-2">
+            <Masthead lang={lang} />
+
+            <div className="mt-5 hidden flex-wrap gap-2 sm:flex">
+              {WELCOME_CHIPS.map(({ cmd, label }) => (
+                <button
+                  key={cmd}
+                  type="button"
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    runQuickCommand(cmd);
+                  }}
+                  className="chip rounded-full px-3 py-1 font-mono text-xs"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <p className="mt-4 text-xs text-[var(--text-secondary)]">
               {lang === "fr"
-                ? "Astuce : Flèches pour l'historique · Tab pour l'auto-complétion · Ctrl+L pour effacer · Ctrl+K pour la palette"
-                : "Tip: Use arrows for history · Tab for autocomplete · Ctrl+L to clear · Ctrl+K for palette"}
+                ? "Flèches : historique · Tab : autocomplétion · Ctrl+L : effacer · Ctrl+K : palette"
+                : "Arrows: history · Tab: autocomplete · Ctrl+L: clear · Ctrl+K: palette"}
             </p>
-            <p className="text-[var(--text)] opacity-60 text-sm mt-2">
-              {lang === "fr" ? "Vous cherchez le CV ? " : "Looking for the CV? "}
-              <a href="/profil" className="text-[var(--prompt)] underline decoration-dotted hover:opacity-100">
-                {lang === "fr" ? "profil lisible et CV en PDF →" : "readable profile and PDF CV →"}
+            <p className="mt-2 text-xs text-[var(--text-secondary)]">
+              {lang === "fr" ? "CV et profil lisible : " : "CV and readable profile: "}
+              <a
+                href="/profil"
+                className="text-[var(--prompt)] underline decoration-dotted underline-offset-2 hover:decoration-solid"
+              >
+                /profil
               </a>
             </p>
-            <br />
+            <div className="mt-5 h-px w-full bg-[var(--border)]" />
           </div>
         )}
 
@@ -500,28 +515,52 @@ export default function Terminal({
                 aria-label="Next command">▼</button>
             </div>
           )}
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => { setInput(e.target.value); playKey(); }}
-            onKeyDown={handleKeyDown}
-            aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
-            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0"
-            spellCheck={false}
-            autoComplete="off"
-            autoCapitalize="off"
-            autoCorrect="off"
-            enterKeyHint="send"
-            autoFocus
-          />
+          <div className="relative min-w-0 flex-1">
+            <input
+              ref={inputRef}
+              type="text"
+              value={input}
+              onChange={(e) => { setInput(e.target.value); playKey(); }}
+              onKeyDown={handleKeyDown}
+              aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
+              className={`terminal-input w-full bg-transparent outline-none text-[var(--text)] font-mono text-sm ${
+                input === "" ? "caret-transparent" : "caret-[var(--prompt)]"
+              }`}
+              spellCheck={false}
+              autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              enterKeyHint="send"
+              autoFocus
+            />
+            {input === "" && (
+              <span
+                aria-hidden="true"
+                className="blink pointer-events-none absolute left-0 top-1/2 inline-block h-[1.15em] w-[0.55em] -translate-y-1/2 bg-[var(--prompt)] opacity-80"
+              />
+            )}
+          </div>
           {isMobile && (
             <button onPointerDown={(e) => { e.preventDefault(); handleSubmit(); }}
               className="text-[var(--prompt)] px-2 py-0.5 text-sm border border-[var(--border)] rounded active:bg-[var(--prompt)] active:text-[var(--terminal-bg)] transition-colors shrink-0"
               aria-label="Run command">⏎</button>
           )}
         </div>
+        </div>
       </div>
+
+      {/* ─ Status bar ─ */}
+      {!isMobile && (
+        <div className="shrink-0 border-t border-[var(--border)] bg-[var(--terminal-bg)] select-none">
+          <div className="mx-auto flex w-full max-w-[1120px] items-center justify-between px-4 py-1.5 font-mono text-[10px] text-[var(--text-dim)] sm:px-8">
+            <span className="text-[var(--text-secondary)]">~/portfolio</span>
+            <span>
+              {AVAILABLE_COMMANDS.length} {lang === "fr" ? "commandes" : "commands"} · Ctrl+K{" "}
+              {lang === "fr" ? "palette" : "palette"}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* ─ Mobile quick-command bar ─ */}
       {isMobile && (
