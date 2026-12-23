@@ -1,13 +1,16 @@
 /* ─────────────────────────────────────────────────────
-   page.tsx — Server component that fetches GitHub data
-   at build time (ISR every hour), reads URL params,
-   and passes merged portfolio data + initial state to
-   the client app.
+   page.tsx — Server component for the profile overview.
+   Fetches GitHub data + open-source stats at build time
+   (ISR every hour) and renders the structured profile.
+   Old deep links (?cmd=…) are forwarded to /terminal.
    ───────────────────────────────────────────────────── */
 
+import { redirect } from "next/navigation";
 import { fetchGitHubData } from "@/lib/github";
 import { mergeGitHubData } from "@/lib/mergeGitHubData";
-import ClientApp from "@/components/ClientApp";
+import { getOssStats } from "@/lib/ossStats";
+import Topbar from "@/components/Topbar";
+import Overview from "@/components/Overview";
 
 export const revalidate = 3600; // ISR: rebuild every 1 hour
 
@@ -16,22 +19,20 @@ interface HomeProps {
 }
 
 export default async function Home({ searchParams }: HomeProps) {
-  const ghData = await fetchGitHubData();
+  const resolvedParams = await searchParams;
+
+  // Legacy testing hook: /?cmd=about now lives on /terminal?cmd=about
+  if (typeof resolvedParams?.cmd === "string" && resolvedParams.cmd) {
+    redirect(`/terminal?cmd=${encodeURIComponent(resolvedParams.cmd)}`);
+  }
+
+  const [ghData, { stats }] = await Promise.all([fetchGitHubData(), getOssStats()]);
   const portfolioData = mergeGitHubData(ghData);
 
-  // Parse URL params — default: dark theme, terminal mode
-  const resolvedParams = await searchParams;
-  const initialTheme = (typeof resolvedParams?.theme === "string" && ["dark", "light", "terminal"].includes(resolvedParams.theme))
-    ? resolvedParams.theme : "dark";
-  const initialMode = resolvedParams?.mode === "gui" ? "gui" : "terminal";
-  const initialLang = resolvedParams?.lang === "en" ? "en" : "fr";
-
   return (
-    <ClientApp
-      portfolioData={portfolioData}
-      initialTheme={initialTheme}
-      initialMode={initialMode as "terminal" | "gui"}
-      initialLang={initialLang}
-    />
+    <>
+      <Topbar />
+      <Overview data={portfolioData} stats={stats} />
+    </>
   );
 }

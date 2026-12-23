@@ -19,7 +19,7 @@ const CMD_DESCS: Record<string, string> = {
   "experience": "Work & education timeline",
   "contact": "Get in touch",
   "theme": "Change the theme",
-  "gui": "Switch to GUI mode",
+  "gui": "Back to overview",
   "neofetch": "Display system info",
   "clear": "Clear the terminal",
   "ls": "List virtual files",

@@ -19,7 +19,6 @@ import {
 } from "react";
 import {
   executeCommand,
-  getWelcomeMessage,
   AVAILABLE_COMMANDS,
   fuzzySuggest,
 } from "@/lib/commands";
@@ -89,42 +88,18 @@ export default function Terminal({
   const { enabled: soundOn, setEnabled: setSoundOn, playKey, playExec } = useSound();
   const { data: portfolioData } = usePortfolio();
   const [isMobile, setIsMobile] = useState(false);
-  const [viewportH, setViewportH] = useState("100dvh");
 
   const maxCounterRef = useRef(0);
   const demoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const demoQueueRef = useRef<string[]>([]);
   const initialCmdDone = useRef(false);
 
-  /* detect mobile & handle visual viewport changes (keyboard open/close) */
+  /* detect mobile (arrow helpers + quick command bar) */
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 640);
     checkMobile();
     window.addEventListener("resize", checkMobile);
-
-    /* Use visualViewport API to resize when virtual keyboard opens */
-    const vv = window.visualViewport;
-    const onViewportResize = () => {
-      if (vv) {
-        setViewportH(`${vv.height}px`);
-        setTimeout(() => {
-          scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-        }, 50);
-      }
-    };
-    if (vv) {
-      vv.addEventListener("resize", onViewportResize);
-      vv.addEventListener("scroll", onViewportResize);
-      onViewportResize();
-    }
-
-    return () => {
-      window.removeEventListener("resize", checkMobile);
-      if (vv) {
-        vv.removeEventListener("resize", onViewportResize);
-        vv.removeEventListener("scroll", onViewportResize);
-      }
-    };
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   /* auto-scroll on new output */
@@ -380,41 +355,13 @@ export default function Terminal({
   /* ── Render ────────────────────────────────────────── */
   return (
     <div
-      className="flex flex-col scanline relative overflow-hidden"
-      style={{ height: viewportH, fontSize: `${fontSize}%` }}
+      className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
+      style={{ fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
       <h1 className="sr-only">
         Jules Zhou — {lang === "fr" ? "développeur full-stack et outils d'agents IA" : "full-stack developer and AI agent tooling"}
       </h1>
-      {/* ─ Title bar ─ */}
-      <div className="flex items-center px-4 py-1.5 sm:py-2 bg-[var(--terminal-bg)] border-b border-[var(--border)] shrink-0 select-none">
-        <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-40" />
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-30" />
-          <div className="w-3 h-3 rounded-full bg-[var(--text-dim)] opacity-20" />
-        </div>
-        <div className="flex-1 text-center">
-          <span className="text-[var(--text-dim)] text-xs truncate">
-            jules@portfolio: {currentPath}
-          </span>
-        </div>
-        <div className="flex items-center gap-2">
-          {/* Font size indicator */}
-          <span className="text-[9px] text-[var(--text-dim)] hidden sm:inline font-mono opacity-60">
-            {fontSize}%
-          </span>
-          {/* Audio visualizer when sound is on */}
-          <div className={`audio-visualizer ${soundOn ? "active" : ""}`}>
-            {soundOn && [1,2,3,4,5,6,7,8].map((i) => (
-              <span key={i} className="vis-bar" style={{ animationDelay: `${i * 0.05}s` }} />
-            ))}
-          </div>
-          <span className="text-[10px] text-[var(--text-dim)] mr-3 hidden sm:inline font-mono">
-            {soundOn ? "sound on" : "sound off"}
-          </span>
-        </div>
-      </div>
 
       {/* ─ Terminal body ─ */}
       <div
@@ -424,33 +371,36 @@ export default function Terminal({
         aria-label={lang === "fr" ? "Sortie du terminal" : "Terminal output"}
         className="flex-1 overflow-y-auto p-3 sm:p-6 bg-[var(--terminal-bg)] min-h-0"
       >
-        {/* Welcome */}
+        {/* Welcome — compact header (no ASCII banner) */}
         {showWelcome && (
-          <div className="animate-fade-in">
-            <pre className="text-[var(--prompt)] text-[10px] sm:text-xs leading-tight whitespace-pre glow-text">
-              {`\n     ██╗██╗   ██╗██╗     ███████╗███████╗\n     ██║██║   ██║██║     ██╔════╝██╔════╝\n     ██║██║   ██║██║     █████╗  ███████╗\n██   ██║██║   ██║██║     ██╔══╝  ╚════██║\n╚█████╔╝╚██████╔╝███████╗███████╗███████║\n ╚════╝  ╚═════╝ ╚══════╝╚══════╝╚══════╝\n╔═══╗╦ ╦╔═══╗╦ ╦\n╚═══╝╠═╣║   ║║ ║\n╚═══╝╩ ╩╚═══╝╚═╝  Développeur Full-Stack`}
-            </pre>
-            <br />
-            <p className="text-[var(--text)] opacity-70">
-              {lang === "fr" ? "Bienvenue dans mon terminal portfolio interactif." : "Welcome to my interactive portfolio terminal."}
+          <div className="animate-fade-in mb-6">
+            <p className="font-mono text-[12px] text-[var(--text-dim)]">
+              <span className="text-[var(--text)]">jules@portfolio</span> — {currentPath}
             </p>
-            <p className="text-[var(--text)] opacity-70">
+            <p className="mt-3 text-[13.5px] text-[var(--text)]">
+              {lang === "fr" ? "Bienvenue dans mon terminal interactif." : "Welcome to my interactive terminal."}
+            </p>
+            <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
               {lang === "fr" ? "Tapez " : "Type "}
-              <span className="text-[var(--success)] font-bold">help</span>
+              <span className="font-mono text-[var(--prompt)]">help</span>
               {lang === "fr" ? " pour voir les commandes disponibles." : " to see available commands."}
             </p>
-            <p className="text-[var(--text)] opacity-50 text-sm mt-1">
+            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
               {lang === "fr"
-                ? "Astuce : Flèches pour l'historique · Tab pour l'auto-complétion · Ctrl+L pour effacer · Ctrl+K pour la palette"
-                : "Tip: Use arrows for history · Tab for autocomplete · Ctrl+L to clear · Ctrl+K for palette"}
+                ? "Tab complétion · ↑↓ historique · Ctrl+L effacer · Ctrl+K palette"
+                : "Tab complete · ↑↓ history · Ctrl+L clear · Ctrl+K palette"}
             </p>
-            <p className="text-[var(--text)] opacity-60 text-sm mt-2">
-              {lang === "fr" ? "Vous cherchez le CV ? " : "Looking for the CV? "}
-              <a href="/profil" className="text-[var(--prompt)] underline decoration-dotted hover:opacity-100">
-                {lang === "fr" ? "profil lisible et CV en PDF →" : "readable profile and PDF CV →"}
+            <p className="mt-2 text-[12.5px] text-[var(--text-secondary)]">
+              {lang === "fr" ? "Vue d'ensemble : " : "Overview: "}
+              <a href="/" className="text-[var(--prompt)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--prompt)]">
+                /
+              </a>
+              <span className="mx-1.5 text-[var(--text-dim)]">·</span>
+              {lang === "fr" ? "CV lisible : " : "Readable CV: "}
+              <a href="/profil" className="text-[var(--prompt)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--prompt)]">
+                /profil
               </a>
             </p>
-            <br />
           </div>
         )}
 
@@ -487,7 +437,8 @@ export default function Terminal({
             onChange={(e) => { setInput(e.target.value); playKey(); }}
             onKeyDown={handleKeyDown}
             aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
-            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0"
+            placeholder={lang === "fr" ? "tapez une commande… (help)" : "type a command… (help)"}
+            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0 placeholder:text-[var(--text-dim)] placeholder:opacity-60"
             spellCheck={false}
             autoComplete="off"
             autoCapitalize="off"

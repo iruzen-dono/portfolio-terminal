@@ -1,0 +1,87 @@
+"use client";
+
+/* ─────────────────────────────────────────────────────
+   TerminalView — client shell for /terminal: keeps the
+   existing Terminal logic (commands, history, Tab,
+   Ctrl+L/K, quick bar) under the shared Topbar.
+   ───────────────────────────────────────────────────── */
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import Topbar from "./Topbar";
+import Terminal from "./Terminal";
+import { PortfolioProvider } from "@/lib/PortfolioContext";
+import type { PortfolioData } from "@/lib/data";
+import type { Lang } from "@/lib/i18n";
+
+interface TerminalViewProps {
+  portfolioData: PortfolioData;
+  initialCmd?: string;
+  initialLang?: Lang;
+  initialTheme?: string;
+}
+
+export default function TerminalView({
+  portfolioData,
+  initialCmd,
+  initialLang = "fr",
+  initialTheme = "dark",
+}: TerminalViewProps) {
+  const router = useRouter();
+  const [theme, setTheme] = useState(initialTheme);
+  const [lang, setLang] = useState<Lang>(initialLang);
+  const [height, setHeight] = useState("100dvh");
+  const executeRef = useRef<((cmd: string) => void) | null>(null);
+
+  const executeCommand = useCallback((cmd: string) => {
+    executeRef.current?.(cmd);
+  }, []);
+
+  const handleReady = useCallback((execute: (cmd: string) => void) => {
+    executeRef.current = execute;
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  /* Mobile: follow the visual viewport so the prompt stays above the keyboard. */
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    const apply = () => {
+      setHeight(window.innerWidth < 640 ? `${vv.height}px` : "100dvh");
+    };
+    vv.addEventListener("resize", apply);
+    vv.addEventListener("scroll", apply);
+    window.addEventListener("resize", apply);
+    apply();
+    return () => {
+      vv.removeEventListener("resize", apply);
+      vv.removeEventListener("scroll", apply);
+      window.removeEventListener("resize", apply);
+    };
+  }, []);
+
+  return (
+    <PortfolioProvider data={portfolioData} executeCommand={executeCommand}>
+      <div
+        data-theme={theme}
+        style={{ height }}
+        className="flex flex-col overflow-hidden bg-[#09090b] text-zinc-100"
+      >
+        <Topbar />
+        <div className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 sm:px-6 sm:pb-6 sm:pt-4">
+          <Terminal
+            onThemeChange={setTheme}
+            onGUISwitch={() => router.push("/")}
+            lang={lang}
+            onLangChange={setLang}
+            onReady={handleReady}
+            initialCmd={initialCmd}
+          />
+        </div>
+      </div>
+    </PortfolioProvider>
+  );
+}

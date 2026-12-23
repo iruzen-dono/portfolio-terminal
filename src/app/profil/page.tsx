@@ -120,8 +120,9 @@ export default async function Profil() {
       <div className={s.sheet}>
         <nav className={s.topbar}>
           <span>Profil · CV</span>
-          <span>
-            <a href="/">portfolio interactif →</a>
+          <span style={{ display: "flex", gap: 16 }}>
+            <a href="/">vue d&apos;ensemble →</a>
+            <a href="/terminal">terminal →</a>
           </span>
         </nav>
 

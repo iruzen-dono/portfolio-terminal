@@ -156,7 +156,7 @@ export function executeCommand(
     case "gui":
       return {
         output: (
-          <p className="text-[var(--success)]">Switching to GUI mode...</p>
+          <p className="text-[var(--text)]">← retour à la vue d&apos;ensemble…</p>
         ),
         showGUI: true,
       };
@@ -286,7 +286,7 @@ function helpCmd(): CommandResult {
     ["/experience", "Work history"],
     ["/contact", "Get my contact info"],
     ["/theme <name>", "Switch theme (dark / light / terminal)"],
-    ["/gui", "Switch to GUI mode"],
+    ["/gui", "Back to overview"],
     ["/stats", "GitHub profile + portfolio stats"],
     ["/github", "List repos with stars and language"],
     ["/resume", "Download my resume / CV"],

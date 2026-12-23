@@ -5,6 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
+        sans: [
+          "var(--font-inter)",
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif",
+        ],
         mono: [
           "var(--font-mono)",
           "JetBrains Mono",
