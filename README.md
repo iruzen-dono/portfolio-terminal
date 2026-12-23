@@ -1,6 +1,7 @@
 # Portfolio Terminal
 
-Portfolio interactif sous forme de terminal — **Next.js 16** (App Router, ISR 1 h), **React 19**,
+Portfolio de Jules Zhou — une **vue d'ensemble structurée** en monochrome sombre, et un **terminal
+interactif** gardé en second mode. **Next.js 16** (App Router, ISR 1 h), **React 19**,
 **TypeScript** et **Tailwind CSS 3.4**.
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
@@ -13,32 +14,41 @@ Portfolio interactif sous forme de terminal — **Next.js 16** (App Router, ISR 
 
 [![Portfolio Terminal](public/og.png)](https://portfolio-terminal-lake.vercel.app/)
 
-**En ligne :** [portfolio-terminal-lake.vercel.app](https://portfolio-terminal-lake.vercel.app/) ·
-**Page lisible :** [`/profil`](https://portfolio-terminal-lake.vercel.app/profil)
-
-Tape `help` pour la liste des commandes, `theme <dark|light|terminal>` pour changer d'ambiance,
-`lang en` pour passer en anglais, `gui` pour quitter le terminal. Les easter eggs sont dans `sudo hire-me` 😉
+**En ligne :** [portfolio-terminal-lake.vercel.app](https://portfolio-terminal-lake.vercel.app/)
+· **Terminal :** [`/terminal`](https://portfolio-terminal-lake.vercel.app/terminal)
+· **Page lisible :** [`/profil`](https://portfolio-terminal-lake.vercel.app/profil)
 
 ## Ce qu'il y a dedans
 
-### Terminal — 51 commandes
+### Vue d'ensemble — `/` (par défaut)
+
+Interface monochrome zinc (`#09090b`, surfaces `#111113`, bordures 1 px, texte `#fafafa` /
+`#a1a1aa`) :
+
+- **En-tête compact** : nom, positionnement, statut « disponible pour stage L3 / missions
+  freelance », liens GitHub et email.
+- **Projets phares** (grille 2 × 2) : Workless, hermes-project-oracle, XEARN et Open Source
+  (chiffres lus dans `assets/stats.json`, datés).
+- **Stack & capacités** en lignes fines, puis **parcours**.
+- **Topbar 52 px** : sélecteur `Overview | Terminal`, palette `⌘K`, bouton CV (PDF).
+- **Palette `⌘K` / `Ctrl+K`** : navigation, ancres projets, GitHub, email, CV.
+- La touche `` ` `` (backtick) saute au terminal.
+
+### Terminal — `/terminal`
+
+Le terminal existant, avec la même logique (51 commandes, historique ↑↓, Tab, `Ctrl+L`,
+`Ctrl+K`, `Ctrl+±`) sur les mêmes surfaces : en-tête texte compact (pas de bannière ASCII),
+prompt `jules@portfolio:~$`, barre de commandes rapides sur mobile.
 
 - **Vitrine** : `about`, `skills`, `projects`, `open <id>`, `experience`, `contact`, `neofetch`, `stats`
 - **Fichiers virtuels** : `ls`, `cd`, `cat`, `tree`, `grep`, `pwd`, `man`
 - **Jeu** : `calc`, `cowsay`, `fortune`, `banner`, `demo`, `present`, `matrix`, `sl`, `hack`, `sudo hire-me`
-- **Système** : `theme`, `lang`, `sound`, `gui`, `history`, `clear`, `analytics`, `welcome`
-- **Autocomplétion** : Tab complète au meilleur préfixe (`proj` → `/projects`), liste les suggestions sinon
-- **Historique** (↑↓), `Ctrl+L` pour effacer, `Ctrl+K` pour la palette, `Ctrl+±` pour la taille du texte
-- **3 thèmes** : `dark`, `light`, `terminal` (pluie Matrix)
+- **Système** : `theme`, `lang`, `sound`, `gui` (retour à la vue d'ensemble), `history`, `clear`, `analytics`, `welcome`
+- **3 thèmes** (terminal uniquement) : `dark`, `light`, `terminal` (pluie Matrix)
 
-### Mode GUI — `?mode=gui`
+### Bilingue fr / en (terminal)
 
-Même contenu, présentation classique : hero avec effet machine à écrire, sections révélées au scroll,
-compétences par paliers d'usage, timeline d'expérience, contact.
-
-### Bilingue fr / en
-
-`lang fr | en` ou `?lang=en` à l'URL. L'attribut `lang` du document suit la langue active.
+`lang fr | en` ou `/terminal?lang=en`. L'attribut `lang` du document suit la langue active.
 
 ### Page `/profil`
 
@@ -47,9 +57,12 @@ profil, projets, contributions open source, compétences, formation, CV PDF à u
 open source sont lus dans **`assets/stats.json`** du dépôt de profil (régénéré chaque jour par GitHub
 Actions), avec une valeur de repli si le fichier est indisponible.
 
-### Mobile
+### Mobile & accessibilité
 
-Barre de commandes rapides, boutons historique ▲▼ et envoi ⏎, viewport suivi par `visualViewport`.
+- Aucun débordement horizontal à 390 px ; le terminal suit `visualViewport` quand le clavier
+  s'ouvre.
+- Contraste des textes ≥ 4,5:1 sur la vue d'ensemble (mesuré, min ~7,3:1), outline `:focus-visible`,
+  `prefers-reduced-motion` respecté, `role="log"` + `aria-live` sur la sortie du terminal.
 
 ### Vie privée
 
@@ -71,26 +84,28 @@ npm run dev        # http://localhost:3000
 | `npm run start` | sert le build |
 | `npm run typecheck` | `tsc --noEmit` |
 
-Paramètres d'URL : `?cmd=projects`, `?mode=gui`, `?theme=terminal`, `?lang=en`.
+Paramètres d'URL : `/terminal?cmd=projects`, `/terminal?theme=terminal`, `/terminal?lang=en`.
+Les anciens liens `/?cmd=projects` redirigent vers `/terminal?cmd=projects`.
 
 ## Structure
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx          # métadonnées, police, lang
-│   ├── page.tsx            # fetch GitHub (ISR) + paramètres d'URL
-│   ├── globals.css         # thèmes, animations
-│   ├── not-found.tsx       # 404 façon terminal
+│   ├── layout.tsx          # métadonnées, Inter + JetBrains Mono, lang
+│   ├── page.tsx            # vue d'ensemble : GitHub (ISR) + stats OSS
+│   ├── globals.css         # tokens zinc, thèmes terminal, animations
+│   ├── not-found.tsx       # 404
+│   ├── terminal/page.tsx   # /terminal : fetch GitHub + params d'URL
 │   └── profil/             # page documentaire + CSS impression
 ├── components/
-│   ├── ClientApp.tsx       # thème, langue, mode, intro, transitions
+│   ├── Overview.tsx        # en-tête, projets phares, stack, parcours
+│   ├── Topbar.tsx          # 52 px sticky : Overview | Terminal, ⌘K, CV
+│   ├── SitePalette.tsx     # palette ⌘K (navigation, projets, liens)
+│   ├── TerminalView.tsx    # enveloppe client du terminal (thème, langue, viewport)
 │   ├── Terminal.tsx        # terminal interactif (historique, Tab, palette)
-│   ├── GUIMode.tsx         # interface classique
-│   ├── CommandPalette.tsx  # Ctrl+K
-│   ├── Intro.tsx           # 600 ms, jamais devant le contenu
-│   ├── MatrixRain.tsx      # thème terminal
-│   └── GlitchTakeover.tsx  # easter egg Konami
+│   ├── CommandPalette.tsx  # Ctrl+K du terminal
+│   └── icons.tsx           # marque GitHub (lucide v1 n'a plus les logos)
 └── lib/
     ├── commands.tsx        # moteur des 51 commandes
     ├── data.ts             # contenu du portfolio
@@ -99,7 +114,7 @@ src/
     ├── ossStats.ts         # chiffres OSS lus depuis stats.json
     ├── github.ts, mergeGitHubData.ts
     ├── analytics.ts        # compteur local
-    └── useSound.ts, useKonami.ts, confetti.ts, PortfolioContext.tsx
+    └── useSound.ts, confetti.ts, PortfolioContext.tsx
 ```
 
 ## Technologies
@@ -107,6 +122,8 @@ src/
 - **Framework** : Next.js 16 (App Router, ISR)
 - **Langage** : TypeScript 5
 - **Style** : Tailwind CSS 3.4
+- **Icônes** : lucide-react
+- **Polices** : Inter (UI), JetBrains Mono (tags, méta, terminal)
 - **Déploiement** : Vercel
 
 ## License
