@@ -355,7 +355,7 @@ export default function Terminal({
   /* ── Render ────────────────────────────────────────── */
   return (
     <div
-      className="terminal-scan relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
+      className="terminal-ambient relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
       style={{ fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
@@ -363,13 +363,21 @@ export default function Terminal({
         Jules Zhou — {lang === "fr" ? "développeur full-stack et outils d'agents IA" : "full-stack developer and AI agent tooling"}
       </h1>
 
+      {/* Decorative scene — matte spheres and wave, behind the output */}
+      <div aria-hidden="true" className="terminal-scene">
+        <span className="ts-wave" />
+        <span className="ts-s1" />
+        <span className="ts-s2" />
+        <span className="ts-s3" />
+      </div>
+
       {/* ─ Terminal body ─ */}
       <div
         ref={scrollRef}
         role="log"
         aria-live="polite"
         aria-label={lang === "fr" ? "Sortie du terminal" : "Terminal output"}
-        className="flex-1 overflow-y-auto p-3 sm:p-6 bg-[var(--terminal-bg)] min-h-0"
+        className="flex-1 overflow-y-auto p-3 sm:p-6 min-h-0"
       >
         {/* Welcome — compact header (no ASCII banner) */}
         {showWelcome && (
@@ -456,7 +464,7 @@ export default function Terminal({
 
       {/* ─ Mobile quick-command bar ─ */}
       {isMobile && (
-        <div className="shrink-0 bg-[var(--terminal-bg)] border-t border-[var(--border)] safe-area-bottom">
+        <div className="shrink-0 border-t border-[var(--border)] safe-area-bottom">
           <div className="flex gap-2 px-3 py-2 overflow-x-auto scrollbar-hide">
             {QUICK_COMMANDS.map((cmd) => (
               <button key={cmd}
