@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Topbar from "./Topbar";
 import Terminal from "./Terminal";
+import ClickSpark from "./ClickSpark";
 import { PortfolioProvider } from "@/lib/PortfolioContext";
 import type { PortfolioData } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
@@ -72,6 +73,15 @@ export default function TerminalView({
       >
         <Topbar />
         <div className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 sm:px-6 sm:pb-4 sm:pt-4">
+          <ClickSpark
+            sparkColor="#d4d4d8"
+            sparkSize={10}
+            sparkRadius={16}
+            sparkCount={8}
+            duration={420}
+            glow={0.35}
+            className="flex min-h-0 flex-1 flex-col"
+          >
           <Terminal
             onThemeChange={setTheme}
             onGUISwitch={() => router.push("/")}
@@ -79,6 +89,7 @@ export default function TerminalView({
             onLangChange={setLang}
             onReady={handleReady}
             initialCmd={initialCmd}
+            themeName={theme}
           />
 
           <div className="hidden shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-3 font-mono text-[11px] text-[var(--text-dim)] sm:flex">
@@ -98,6 +109,7 @@ export default function TerminalView({
               <kbd className="term-kbd">`</kbd> overview
             </span>
           </div>
+          </ClickSpark>
         </div>
       </div>
     </PortfolioProvider>

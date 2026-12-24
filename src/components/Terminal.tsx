@@ -27,12 +27,18 @@ import { usePortfolio } from "@/lib/PortfolioContext";
 import { trackCommand, trackSession } from "@/lib/analytics";
 import type { Lang } from "@/lib/i18n";
 import CommandPalette from "./CommandPalette";
+import Aurora from "./Aurora";
+import TextType from "./TextType";
 
 /* ── Quick commands shown on mobile ──────────────────── */
 const QUICK_COMMANDS = [
   "/help", "/about", "/skills", "/projects", "/contact",
   "/experience", "/theme", "/neofetch", "/clear", "/hack",
   "/gui", "/cowsay", "/fortune", "/history",
+];
+
+const DESKTOP_COMMANDS = [
+  "help", "whoami", "projects", "skills", "experience", "neofetch", "contact", "theme",
 ];
 
 /* ── Types ───────────────────────────────────────────── */
@@ -50,6 +56,7 @@ interface TerminalProps {
   onLangChange: (lang: Lang) => void;
   onReady?: (execute: (cmd: string) => void) => void;
   initialCmd?: string; // auto-execute on mount
+  themeName?: string;
 }
 
 /* ── Font helpers ────────────────────────────────────── */
@@ -66,6 +73,7 @@ export default function Terminal({
   onLangChange,
   onReady,
   initialCmd,
+  themeName = "dark",
 }: TerminalProps) {
   const [history, setHistory] = useState<HistoryEntry[]>([]);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
@@ -365,6 +373,23 @@ export default function Terminal({
 
       {/* Decorative scene — sculpted relief, matte spheres, masked dot grid */}
       <div aria-hidden="true" className="terminal-scene">
+        <div className="terminal-aurora">
+          <Aurora
+            colorStops={
+              themeName === "terminal"
+                ? ["#22c55e", "#003b00", "#00cc33"]
+                : ["#a1a1aa", "#52525b", "#71717a"]
+            }
+            amplitude={0.85}
+            blend={0.55}
+            speed={0.6}
+            height={0.5}
+            glow={0.5}
+            brightness={themeName === "terminal" ? 0.9 : 1.05}
+            opacity={themeName === "terminal" ? 0.4 : 0.5}
+            mouseInteraction
+          />
+        </div>
         <div className="terminal-dots" />
         <svg
           className="terminal-relief"
@@ -441,7 +466,25 @@ export default function Terminal({
               v1.2.0
               <span className="ml-2">· {currentPath}</span>
             </p>
-            <p className="mt-2.5 text-[13px] text-[var(--text-secondary)]">
+            <p className="mt-2.5 text-[15px] leading-snug text-[var(--text)]">
+              <TextType
+                as="span"
+                text={
+                  lang === "fr"
+                    ? "Bienvenue dans mon terminal interactif."
+                    : "Welcome to my interactive terminal."
+                }
+                typingSpeed={38}
+                initialDelay={180}
+                showCursor
+                cursorStyle="block"
+                cursorColor="var(--prompt)"
+                loop={false}
+                startOnVisible={false}
+                className="font-mono"
+              />
+            </p>
+            <p className="mt-2 text-[13px] text-[var(--text-secondary)]">
               {lang === "fr" ? "Tapez " : "Type "}
               <span className="font-mono text-[var(--prompt)]">help</span>
               {lang === "fr" ? " pour les commandes" : " for commands"}
@@ -486,8 +529,24 @@ export default function Terminal({
           </div>
         ))}
 
-        {/* Active input line */}
-        <div className="flex items-center gap-2">
+      </div>
+
+      {/* ─ Input bar (pinned bottom) ─ */}
+      <div className="shrink-0 border-t border-[var(--border)] px-3 pb-3 pt-2.5 sm:px-6 sm:pb-4 sm:pt-3">
+        {!isMobile && (
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            {DESKTOP_COMMANDS.map((cmd) => (
+              <button
+                key={cmd}
+                onPointerDown={(e) => { e.preventDefault(); runQuickCommand(cmd); }}
+                className="rounded-full border border-[var(--border)] px-2.5 py-1 font-mono text-[11px] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+              >
+                {cmd}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2 transition-colors focus-within:border-[var(--border-strong)]">
           <Prompt path={currentPath} />
           {isMobile && (
             <div className="flex gap-1 shrink-0">
@@ -507,7 +566,7 @@ export default function Terminal({
             onKeyDown={handleKeyDown}
             aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
             placeholder={lang === "fr" ? "tapez une commande… (help)" : "type a command… (help)"}
-            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0 placeholder:text-[var(--text-dim)] placeholder:opacity-60"
+            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0 placeholder:text-[var(--text-dim)] placeholder:opacity-70"
             spellCheck={false}
             autoComplete="off"
             autoCapitalize="off"

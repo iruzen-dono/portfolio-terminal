@@ -570,3 +570,14 @@ html, body {
 .ts-s1 { animation: tsFloatA 18s ease-in-out infinite; }
 .ts-s2 { animation: tsFloatB 14s ease-in-out infinite; }
 .ts-s3 { animation: tsFloatA 22s ease-in-out infinite reverse; }
+
+/* ── Terminal : Aurora layer (dark / terminal themes) ── */
+.terminal-aurora {
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+}
+
+[data-theme="light"] .terminal-aurora {
+  display: none;
+}
