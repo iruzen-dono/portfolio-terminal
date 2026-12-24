@@ -225,7 +225,7 @@ export default function Overview({ data, stats }: OverviewProps) {
     <main className="relative overflow-hidden bg-[#09090b]">
       <div
         aria-hidden="true"
-        className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+        className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[640px]"
       />
       <div
         aria-hidden="true"
