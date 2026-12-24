@@ -27,8 +27,8 @@ Interface monochrome zinc (`#09090b`, surfaces `#111113`, bordures 1 px, texte `
 
 - **En-tête compact** : nom, positionnement, statut « disponible pour stage L3 / missions
   freelance », liens GitHub et email.
-- **Projets phares** (grille 2 × 2) : Workless, hermes-project-oracle, XEARN et Open Source
-  (chiffres lus dans `assets/stats.json`, datés).
+- **Projets phares** (grille 2 × 2) : Workless, hermes-project-oracle, XEARN, Deckhand — puis une bande
+  **Open Source** pleine largeur (chiffres lus dans `assets/stats.json`, datés).
 - **Stack & capacités** en lignes fines, puis **parcours**.
 - **Topbar 52 px** : sélecteur `Overview | Terminal`, palette `⌘K`, bouton CV (PDF).
 - **Palette `⌘K` / `Ctrl+K`** : navigation, ancres projets, GitHub, email, CV.

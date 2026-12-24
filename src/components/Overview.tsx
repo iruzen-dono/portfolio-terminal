@@ -175,7 +175,7 @@ export default function Overview({ data, stats }: OverviewProps) {
             <ProjectCard
               id="workless"
               title="Workless"
-              description="Plateforme d'automatisation de workflows auto-hébergée : éditeur visuel, exécution DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, API HTTP de 72 routes."
+              description="Plateforme d'automatisation de workflows auto-hébergée — v1.0.0, API gelée : éditeur visuel, exécution DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, 78 routes HTTP."
               stack={["Laravel 13", "Next.js 16", "PostgreSQL", "Redis"]}
               links={[{ label: "Repo", href: "https://github.com/iruzen-dono/workless" }]}
             />
@@ -204,15 +204,30 @@ export default function Overview({ data, stats }: OverviewProps) {
               </p>
             </ProjectCard>
 
-            {/* ── Carte Open Source : chiffres lus dans stats.json ── */}
-            <article
-              id="open-source"
-              className="flex scroll-mt-24 flex-col rounded-lg border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6"
+            <ProjectCard
+              id="deckhand"
+              title="Deckhand"
+              description="Slides éditoriales pour agents de code : huit mises en page, une seule feuille CSS, zéro dépendance — HTML en entrée, PDF et PNG en sortie."
+              stack={["HTML", "CSS", "JavaScript", "CLI", "PDF"]}
+              links={[
+                { label: "Repo", href: "https://github.com/iruzen-dono/deckhand" },
+                { label: "Live", href: "https://iruzen-dono.github.io/deckhand/" },
+              ]}
             >
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">
-                  Open Source
-                </h3>
+              <p className="mt-4 font-mono text-[11px] text-zinc-400">
+                v0.5.0 · 8 layouts · playground en ligne
+              </p>
+            </ProjectCard>
+          </div>
+
+          {/* ── Open Source : bande pleine largeur, chiffres lus dans stats.json ── */}
+          <article
+            id="open-source"
+            className="mt-3 flex scroll-mt-24 flex-col gap-6 rounded-lg border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6 lg:flex-row lg:items-center lg:justify-between"
+          >
+            <div className="max-w-[560px]">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">Open Source</h3>
                 <span className="font-mono text-[10.5px] text-zinc-400">
                   mesuré le {measuredOn(stats.generated_at)}
                 </span>
@@ -221,8 +236,13 @@ export default function Overview({ data, stats }: OverviewProps) {
                 Contributions ciblées sur des projets actifs : correctifs testés, tests de
                 non-régression et justification en revue.
               </p>
+              <p className="mt-3 font-mono text-[11px] text-zinc-400">
+                {mergedTop.join(" · ")}
+              </p>
+            </div>
 
-              <dl className="mt-5 grid grid-cols-3 gap-4">
+            <div className="flex flex-wrap items-end gap-x-8 gap-y-4 lg:shrink-0">
+              <dl className="flex items-start gap-7 sm:gap-10">
                 <div>
                   <dd className="text-[26px] font-semibold leading-none tracking-tight text-zinc-50">
                     {stats.prs.external_merged}
@@ -242,24 +262,17 @@ export default function Overview({ data, stats }: OverviewProps) {
                   <dt className="mt-1.5 text-[11.5px] text-zinc-400">dépôts</dt>
                 </div>
               </dl>
-
-              <p className="mt-4 font-mono text-[11px] text-zinc-400">
-                {mergedTop.join(" · ")}
-              </p>
-
-              <div className="mt-auto flex items-center pt-5">
-                <a
-                  href="https://github.com/iruzen-dono"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[12.5px] text-zinc-300 transition-colors hover:text-white"
-                >
-                  GitHub
-                  <ArrowUpRight size={13} strokeWidth={1.5} className="text-zinc-500" />
-                </a>
-              </div>
-            </article>
-          </div>
+              <a
+                href="https://github.com/iruzen-dono"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 pb-0.5 text-[12.5px] text-zinc-300 transition-colors hover:text-white"
+              >
+                GitHub
+                <ArrowUpRight size={13} strokeWidth={1.5} className="text-zinc-500" />
+              </a>
+            </div>
+          </article>
         </section>
 
         {/* ── Stack & capacités ───────────────────────── */}
