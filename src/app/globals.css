@@ -458,3 +458,87 @@ html, body {
   background: linear-gradient(180deg, rgba(0, 255, 65, 0.05), rgba(0, 255, 65, 0) 58%);
   box-shadow: inset 0 1px 0 rgba(0, 255, 65, 0.14);
 }
+
+/* ── Terminal rework : relief, dots, kbd, frame ──────── */
+:root {
+  --relief-a: #2b2b2f;
+  --relief-b: #17171b;
+  --relief-c: #232327;
+  --relief-d: #121215;
+  --relief-e: #19191d;
+  --relief-f: #0d0d0f;
+  --kbd-bg: rgba(255, 255, 255, 0.04);
+  --kbd-bd: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] {
+  --relief-a: #e4e4e7;
+  --relief-b: #efeff1;
+  --relief-c: #ececef;
+  --relief-d: #f4f4f5;
+  --relief-e: #f1f1f3;
+  --relief-f: #fafafa;
+  --kbd-bg: rgba(0, 0, 0, 0.05);
+  --kbd-bd: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="terminal"] {
+  --relief-a: #0f2a18;
+  --relief-b: #071109;
+  --relief-c: #0c1f12;
+  --relief-d: #050c07;
+  --relief-e: #0a180e;
+  --relief-f: #030804;
+  --kbd-bg: rgba(0, 255, 65, 0.06);
+  --kbd-bd: rgba(0, 255, 65, 0.2);
+}
+
+.terminal-relief {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.terminal-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 72%;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 72% 30%, #000 0%, transparent 74%);
+  mask-image: radial-gradient(ellipse 70% 75% at 72% 30%, #000 0%, transparent 74%);
+}
+
+[data-theme="light"] .terminal-dots {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+}
+
+[data-theme="terminal"] .terminal-dots {
+  background-image: radial-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px);
+}
+
+.term-kbd {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  border-radius: 4px;
+  border: 1px solid var(--kbd-bd);
+  background: var(--kbd-bg);
+  padding: 0 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+
+.terminal-ambient input {
+  caret-shape: block;
+}
+
+[data-theme="light"] .terminal-ambient {
+  border-color: rgba(0, 0, 0, 0.12);
+}

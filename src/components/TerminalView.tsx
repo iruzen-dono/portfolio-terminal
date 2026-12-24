@@ -71,7 +71,7 @@ export default function TerminalView({
         className="flex flex-col overflow-hidden bg-[#09090b] text-zinc-100"
       >
         <Topbar />
-        <div className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 sm:px-6 sm:pb-6 sm:pt-4">
+        <div className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 sm:px-6 sm:pb-4 sm:pt-4">
           <Terminal
             onThemeChange={setTheme}
             onGUISwitch={() => router.push("/")}
@@ -80,6 +80,24 @@ export default function TerminalView({
             onReady={handleReady}
             initialCmd={initialCmd}
           />
+
+          <div className="hidden shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-3 font-mono text-[11px] text-[var(--text-dim)] sm:flex">
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="term-kbd">↑↓</kbd> history
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="term-kbd">Tab</kbd> auto-complete
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="term-kbd">Ctrl+L</kbd> clear
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="term-kbd">⌘K</kbd> actions
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <kbd className="term-kbd">`</kbd> overview
+            </span>
+          </div>
         </div>
       </div>
     </PortfolioProvider>

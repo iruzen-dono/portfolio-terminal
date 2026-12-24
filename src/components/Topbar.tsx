@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Download, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import SitePalette from "./SitePalette";
 
 export default function Topbar() {
@@ -43,25 +43,37 @@ export default function Topbar() {
   }, [active, router]);
 
   const tab =
-    "relative z-10 inline-flex h-7 items-center justify-center rounded-[5px] px-3 text-[12.5px] transition-colors";
+    "relative z-10 inline-flex h-7 items-center justify-center rounded-full px-2.5 text-[12px] transition-colors sm:px-3 sm:text-[12.5px]";
   const tabActive = "text-zinc-50";
   const tabIdle = "text-zinc-400 hover:text-zinc-200";
 
   return (
     <header className="sticky top-0 z-40 h-[52px] shrink-0 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-[1080px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-full max-w-[1080px] items-center justify-between gap-2 px-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6">
         <Link
           href="/"
-          className="text-[14px] font-medium tracking-tight text-zinc-100 transition-colors hover:text-white"
+          className="group flex min-w-0 flex-col justify-center justify-self-start leading-none"
         >
-          Jules Zhou
-        </Link>
-
-        <nav className="flex items-center gap-1.5 sm:gap-2" aria-label="Navigation principale">
-          <div className="relative grid grid-cols-2 items-center rounded-md border border-white/[0.08] bg-[#111113] p-[2px]">
+          <span className="text-[13.5px] font-semibold tracking-tight text-zinc-50 transition-colors group-hover:text-white">
+            Jules Zhou
+          </span>
+          <span className="mt-1 inline-flex items-center gap-1.5 text-[10.5px] leading-none text-zinc-400">
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute bottom-[2px] left-[2px] top-[2px] w-[calc(50%-2px)] rounded-[5px] bg-white/[0.08] transition-transform duration-200 ease-out ${
+              className="inline-block h-1.5 w-1.5 rounded-full bg-[#22c55e]"
+            />
+            <span className="hidden sm:inline">Disponible</span>
+          </span>
+        </Link>
+
+        <nav
+          className="flex items-center gap-1.5 justify-self-center sm:gap-2"
+          aria-label="Navigation principale"
+        >
+          <div className="relative grid grid-cols-2 items-center rounded-full border border-white/[0.08] bg-[#111113] p-[2px]">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-[2px] left-[2px] top-[2px] w-[calc(50%-2px)] rounded-full bg-white/[0.08] transition-transform duration-200 ease-out ${
                 active === "terminal" ? "translate-x-full" : "translate-x-0"
               }`}
             />
@@ -85,24 +97,22 @@ export default function Topbar() {
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Ouvrir la palette d'actions (Ctrl+K)"
-            className="inline-flex h-8 items-center gap-2 rounded-md border border-white/[0.08] px-2.5 text-[12px] text-zinc-400 transition-colors hover:border-white/[0.18] hover:text-zinc-200"
+            className="inline-flex h-8 items-center gap-2 rounded-full border border-white/[0.08] px-2.5 text-[12px] text-zinc-400 transition-colors hover:border-white/[0.18] hover:text-zinc-200"
           >
             <Search size={14} strokeWidth={1.5} />
             <span className="hidden font-mono text-[11px] sm:inline">⌘K</span>
           </button>
-
-          <a
-            href="/resume.pdf"
-            download
-            title="Télécharger le CV en PDF (1 page)"
-            aria-label="Télécharger le CV en PDF"
-            className="inline-flex h-8 items-center gap-1.5 rounded-md bg-zinc-50 px-3 text-[12px] font-medium text-zinc-950 transition-colors hover:bg-white"
-          >
-            CV
-            <Download size={13} strokeWidth={1.5} />
-            <span className="sr-only"> (PDF)</span>
-          </a>
         </nav>
+
+        <a
+          href="/resume.pdf"
+          download
+          title="Télécharger le CV en PDF (1 page)"
+          aria-label="Télécharger le CV en PDF"
+          className="inline-flex h-8 items-center justify-self-end rounded-full bg-zinc-50 px-3 text-[12px] font-medium text-zinc-950 transition-colors hover:bg-white sm:px-3.5"
+        >
+          CV<span className="hidden sm:inline">&nbsp;(PDF)</span>
+        </a>
       </div>
 
       <SitePalette open={open} onClose={close} />

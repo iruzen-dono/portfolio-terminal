@@ -355,7 +355,7 @@ export default function Terminal({
   /* ── Render ────────────────────────────────────────── */
   return (
     <div
-      className="terminal-ambient relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
+      className="terminal-ambient relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-2xl sm:border sm:border-white/10"
       style={{ fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
@@ -363,9 +363,63 @@ export default function Terminal({
         Jules Zhou — {lang === "fr" ? "développeur full-stack et outils d'agents IA" : "full-stack developer and AI agent tooling"}
       </h1>
 
-      {/* Decorative scene — matte spheres and wave, behind the output */}
+      {/* Decorative scene — sculpted relief, matte spheres, masked dot grid */}
       <div aria-hidden="true" className="terminal-scene">
-        <span className="ts-wave" />
+        <div className="terminal-dots" />
+        <svg
+          className="terminal-relief"
+          viewBox="0 0 1200 760"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="tr-g1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={{ stopColor: "var(--relief-a)" }} />
+              <stop offset="1" style={{ stopColor: "var(--relief-b)" }} />
+            </linearGradient>
+            <linearGradient id="tr-g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={{ stopColor: "var(--relief-c)" }} />
+              <stop offset="1" style={{ stopColor: "var(--relief-d)" }} />
+            </linearGradient>
+            <linearGradient id="tr-g3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={{ stopColor: "var(--relief-e)" }} />
+              <stop offset="1" style={{ stopColor: "var(--relief-f)" }} />
+            </linearGradient>
+          </defs>
+
+          <path
+            d="M0 760 L0 470 C 180 430 330 390 520 338 C 700 290 860 212 1000 142 C 1080 102 1150 72 1200 56 L1200 760 Z"
+            fill="url(#tr-g1)"
+          />
+          <path
+            d="M0 470 C 180 430 330 390 520 338 C 700 290 860 212 1000 142 C 1080 102 1150 72 1200 56"
+            fill="none"
+            stroke="rgba(255,255,255,0.10)"
+            strokeWidth="1"
+          />
+
+          <path
+            d="M0 760 L0 570 C 200 532 380 482 560 438 C 760 390 900 344 1040 294 C 1120 266 1170 244 1200 230 L1200 760 Z"
+            fill="url(#tr-g2)"
+          />
+          <path
+            d="M0 570 C 200 532 380 482 560 438 C 760 390 900 344 1040 294 C 1120 266 1170 244 1200 230"
+            fill="none"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="1"
+          />
+
+          <path
+            d="M0 760 L0 668 C 240 628 430 588 620 548 C 800 508 960 478 1200 438 L1200 760 Z"
+            fill="url(#tr-g3)"
+          />
+          <path
+            d="M0 668 C 240 628 430 588 620 548 C 800 508 960 478 1200 438"
+            fill="none"
+            stroke="rgba(255,255,255,0.06)"
+            strokeWidth="1"
+          />
+        </svg>
         <span className="ts-s1" />
         <span className="ts-s2" />
         <span className="ts-s3" />
@@ -382,30 +436,37 @@ export default function Terminal({
         {/* Welcome — compact header (no ASCII banner) */}
         {showWelcome && (
           <div className="animate-fade-in mb-6">
-            <p className="font-mono text-[12px] text-[var(--text-dim)]">
-              <span className="text-[var(--text)]">jules@portfolio</span> — {currentPath}
+            <p className="font-mono text-[11.5px] text-[var(--text-dim)]">
+              <span className="font-medium text-[var(--text)]">Jules Zhou</span> — Terminal Shell
+              v1.2.0
+              <span className="ml-2">· {currentPath}</span>
             </p>
-            <p className="mt-3 text-[13.5px] text-[var(--text)]">
-              {lang === "fr" ? "Bienvenue dans mon terminal interactif." : "Welcome to my interactive terminal."}
-            </p>
-            <p className="mt-1 text-[13.5px] text-[var(--text-secondary)]">
+            <p className="mt-2.5 text-[13px] text-[var(--text-secondary)]">
               {lang === "fr" ? "Tapez " : "Type "}
               <span className="font-mono text-[var(--prompt)]">help</span>
-              {lang === "fr" ? " pour voir les commandes disponibles." : " to see available commands."}
+              {lang === "fr" ? " pour les commandes" : " for commands"}
+              <span className="mx-2 text-[var(--text-dim)]" aria-hidden="true">
+                ·
+              </span>
+              <kbd className="term-kbd">`</kbd>
+              <span className="ml-1.5">Overview</span>
             </p>
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
-              {lang === "fr"
-                ? "Tab complétion · ↑↓ historique · Ctrl+L effacer · Ctrl+K palette"
-                : "Tab complete · ↑↓ history · Ctrl+L clear · Ctrl+K palette"}
-            </p>
-            <p className="mt-2 text-[12.5px] text-[var(--text-secondary)]">
+            <p className="mt-1.5 text-[12px] text-[var(--text-dim)]">
               {lang === "fr" ? "Vue d'ensemble : " : "Overview: "}
-              <a href="/" className="text-[var(--prompt)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--prompt)]">
+              <a
+                href="/"
+                className="font-mono text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:underline"
+              >
                 /
               </a>
-              <span className="mx-1.5 text-[var(--text-dim)]">·</span>
+              <span className="mx-1.5" aria-hidden="true">
+                ·
+              </span>
               {lang === "fr" ? "CV lisible : " : "Readable CV: "}
-              <a href="/profil" className="text-[var(--prompt)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--prompt)]">
+              <a
+                href="/profil"
+                className="font-mono text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:underline"
+              >
                 /profil
               </a>
             </p>
