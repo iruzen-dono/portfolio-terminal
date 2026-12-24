@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubMark } from "./icons";
 import type { PortfolioData } from "@/lib/data";
-import { measuredOn, topRepoNames, type OssStats } from "@/lib/ossStats";
+import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
 
 interface OverviewProps {
   data: PortfolioData;
@@ -54,18 +54,20 @@ function ProjectCard({ id, title, description, stack, links, children }: Project
       {children}
 
       <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
-        {links.map((link) => (
-          <a
-            key={link.href}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[12.5px] text-zinc-300 transition-colors hover:text-white"
-          >
-            {link.label}
-            <ArrowUpRight size={13} strokeWidth={1.5} className="text-zinc-500" />
-          </a>
-        ))}
+        {links.map((link) => {
+          const external = !link.href.startsWith("/");
+          return (
+            <a
+              key={link.href}
+              href={link.href}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="inline-flex items-center gap-1 text-[12.5px] text-zinc-300 transition-colors hover:text-white"
+            >
+              {link.label}
+              <ArrowUpRight size={13} strokeWidth={1.5} className="text-zinc-500" />
+            </a>
+          );
+        })}
       </div>
     </article>
   );
@@ -73,26 +75,45 @@ function ProjectCard({ id, title, description, stack, links, children }: Project
 
 const STACK_ROWS: { label: string; items: string[] }[] = [
   {
-    label: "Backend & full-stack",
-    items: ["Python / Flask", "Java / Swing", "PHP", "SQL", "TypeScript", "Node.js"],
+    label: "Front & mobile",
+    items: ["TypeScript", "React", "Next.js", "Tailwind CSS", "React Native / Expo"],
+  },
+  {
+    label: "Backend & données",
+    items: [
+      "PHP / Laravel",
+      "Python / Flask",
+      "Node.js",
+      "NestJS",
+      "PostgreSQL",
+      "Redis",
+      "Prisma",
+      "Drizzle ORM",
+    ],
   },
   {
     label: "Infra & DevOps",
-    items: ["Docker", "Debian", "Proxmox", "Réseaux", "Git", "GitHub Actions"],
+    items: ["Docker", "Debian", "Proxmox", "Réseaux", "Git", "GitHub Actions", "Vercel", "Cloudflare"],
   },
   {
     label: "AI Agent Tooling",
     items: ["CLI agents", "MCP", "Intégrations API multi-providers", "Hermes"],
   },
   {
-    label: "Front & mobile",
-    items: ["React", "Next.js", "Tailwind CSS", "React Native / Expo"],
+    label: "Notions",
+    items: ["Java / Swing", "Spring Boot", "Kotlin / Ktor"],
   },
 ];
 
 export default function Overview({ data, stats }: OverviewProps) {
   const linkedin = data.contact.linkedin?.trim();
-  const mergedTop = topRepoNames(stats.merged_by_repo, 3);
+  const mergedEntries = Object.entries(stats.merged_by_repo).sort(
+    (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
+  );
+  const mergedTop = mergedEntries.slice(0, 3);
+  const mergedRest = mergedEntries.slice(3);
+  const prLink = (full: string) =>
+    `https://github.com/${full}/pulls?q=is%3Apr+author%3Airuzen-dono`;
 
   return (
     <main className="bg-[#09090b]">
@@ -142,6 +163,16 @@ export default function Overview({ data, stats }: OverviewProps) {
                 <Mail size={14} strokeWidth={1.5} />
                 Email
               </a>
+              <a
+                href="https://x.com/iruzendono"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-zinc-400 transition-colors hover:text-zinc-100"
+                aria-label="X (Twitter) — @iruzendono"
+              >
+                <span aria-hidden="true" className="font-mono text-[13px] leading-none">𝕏</span>
+                @iruzendono
+              </a>
               {linkedin ? (
                 <a
                   href={linkedin}
@@ -177,7 +208,10 @@ export default function Overview({ data, stats }: OverviewProps) {
               title="Workless"
               description="Plateforme d'automatisation de workflows auto-hébergée — v1.0.0, API gelée : éditeur visuel, exécution DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, 78 routes HTTP."
               stack={["Laravel 13", "Next.js 16", "PostgreSQL", "Redis"]}
-              links={[{ label: "Repo", href: "https://github.com/iruzen-dono/workless" }]}
+              links={[
+                { label: "Étude de cas", href: "/projects/workless" },
+                { label: "Repo", href: "https://github.com/iruzen-dono/workless" },
+              ]}
             />
 
             <ProjectCard
@@ -196,7 +230,10 @@ export default function Overview({ data, stats }: OverviewProps) {
               title="XEARN"
               description="Plateforme panafricaine de micro-revenus digitaux : tâches rémunérées, parrainage, paiements Mobile Money (FedaPay) — monorepo web, API et app Expo."
               stack={["NestJS", "Next.js", "Prisma", "PostgreSQL", "Expo", "Docker"]}
-              links={[{ label: "Repo", href: "https://github.com/iruzen-dono/XEARN" }]}
+              links={[
+                { label: "Étude de cas", href: "/projects/xearn" },
+                { label: "Repo", href: "https://github.com/iruzen-dono/XEARN" },
+              ]}
             >
               {/* ligne alignée sur la carte Open Source voisine */}
               <p className="mt-4 font-mono text-[11px] text-zinc-400">
@@ -225,7 +262,7 @@ export default function Overview({ data, stats }: OverviewProps) {
             id="open-source"
             className="mt-3 flex scroll-mt-24 flex-col gap-6 rounded-lg border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6 lg:flex-row lg:items-center lg:justify-between"
           >
-            <div className="max-w-[560px]">
+            <div className="max-w-[580px]">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">Open Source</h3>
                 <span className="font-mono text-[10.5px] text-zinc-400">
@@ -233,12 +270,35 @@ export default function Overview({ data, stats }: OverviewProps) {
                 </span>
               </div>
               <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-400">
-                Contributions ciblées sur des projets actifs : correctifs testés, tests de
-                non-régression et justification en revue.
+                {stats.prs.external_merged} PR mergées dans {stats.prs.merged_external_repos} dépôts,
+                sur {stats.prs.external} envoyées à {stats.prs.external_repos} — le reste en cours de
+                revue ({stats.prs.external_open}) ou fermé. Correctifs ciblés, tests de non-régression,
+                justification en revue.
               </p>
-              <p className="mt-3 font-mono text-[11px] text-zinc-400">
-                {mergedTop.join(" · ")}
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-zinc-400">
+                {mergedTop.map(([full, n], i) => (
+                  <Fragment key={full}>
+                    {i > 0 && (
+                      <span aria-hidden="true" className="text-zinc-500">
+                        ·
+                      </span>
+                    )}
+                    <a
+                      href={prLink(full)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-zinc-100 hover:decoration-white/60"
+                    >
+                      {repoName(full)} {n}
+                    </a>
+                  </Fragment>
+                ))}
               </p>
+              {mergedRest.length > 0 && (
+                <p className="mt-1.5 font-mono text-[11px] text-zinc-400">
+                  + {mergedRest.map(([full]) => repoName(full)).join(" · ")}
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-end gap-x-8 gap-y-4 lg:shrink-0">
@@ -251,9 +311,9 @@ export default function Overview({ data, stats }: OverviewProps) {
                 </div>
                 <div>
                   <dd className="text-[26px] font-semibold leading-none tracking-tight text-zinc-50">
-                    {stats.prs.external}
+                    {stats.prs.external_open}
                   </dd>
-                  <dt className="mt-1.5 text-[11.5px] text-zinc-400">PR envoyées</dt>
+                  <dt className="mt-1.5 text-[11.5px] text-zinc-400">en revue</dt>
                 </div>
                 <div>
                   <dd className="text-[26px] font-semibold leading-none tracking-tight text-zinc-50">
@@ -321,6 +381,11 @@ export default function Overview({ data, stats }: OverviewProps) {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-[12.5px] leading-relaxed text-zinc-400">
+            <span className="font-mono text-[11px]">2025 — 2026</span>{" "}
+            Année d&apos;activité indépendante entre les deux formations — freelance, SaaS et open
+            source.
+          </p>
         </section>
 
         {/* ── Pied de page ────────────────────────────── */}
@@ -339,7 +404,7 @@ export default function Overview({ data, stats }: OverviewProps) {
               GitHub
             </a>
             <a href="/profil" className="transition-colors hover:text-zinc-200">
-              Profil / CV
+              Profil lisible
             </a>
             <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
               <kbd className="rounded border border-white/[0.08] px-1 text-[10px]">⌘K</kbd>

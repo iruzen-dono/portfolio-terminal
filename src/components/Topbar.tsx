@@ -88,6 +88,8 @@ export default function Topbar() {
           <a
             href="/resume.pdf"
             download
+            title="Télécharger le CV en PDF (1 page)"
+            aria-label="Télécharger le CV en PDF"
             className="inline-flex h-8 items-center gap-1.5 rounded-md bg-zinc-50 px-3 text-[12px] font-medium text-zinc-950 transition-colors hover:bg-white"
           >
             CV

@@ -34,15 +34,15 @@ export interface OssStats {
 
 /** Last known-good values. Only used if the generated file cannot be read. */
 export const FALLBACK_STATS: OssStats = {
-  generated_at: "2026-12-23T11:28:31Z",
+  generated_at: "2026-12-24T11:28:36Z",
   username: "iruzen-dono",
   prs: {
-    all: 204,
-    merged: 120,
-    external: 117,
+    all: 211,
+    merged: 125,
+    external: 119,
     external_merged: 40,
-    external_open: 21,
-    external_repos: 40,
+    external_open: 23,
+    external_repos: 41,
     merged_external_repos: 12,
   },
   merged_by_repo: {
@@ -62,6 +62,7 @@ export const FALLBACK_STATS: OssStats = {
   queue_by_repo: {
     "GoDiao/dreamcoder": 4,
     "Dokploy/dokploy": 2,
+    "NousResearch/hermes-agent": 2,
     "aio-libs/aiohttp": 2,
     "github/spec-kit": 2,
     "jellyfin/jellyfin": 2,
@@ -74,7 +75,7 @@ export const FALLBACK_STATS: OssStats = {
     "langgenius/dify": 1,
     "mealie-recipes/mealie": 1,
   },
-  profile: { followers: 12, repos: 12, stars: 13, contributions: 1160 },
+  profile: { followers: 12, repos: 12, stars: 13, contributions: 1212 },
 };
 
 /** Mirrors DISPLAY_NAME in the README generator so both surfaces read alike. */
