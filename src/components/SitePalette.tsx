@@ -239,7 +239,7 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]">
       <div
-        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-overlay-in"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -247,7 +247,7 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Actions du site"
-        className="relative w-full max-w-[540px] overflow-hidden rounded-xl border border-white/[0.10] bg-[#111113] shadow-2xl"
+        className="relative w-full max-w-[540px] overflow-hidden rounded-xl animate-pop-in border border-white/[0.10] bg-[#111113] shadow-2xl"
       >
         <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-4">
           <Search size={15} strokeWidth={1.5} className="shrink-0 text-zinc-500" />

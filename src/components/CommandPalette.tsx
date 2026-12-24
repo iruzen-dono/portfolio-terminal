@@ -121,11 +121,11 @@ export default function CommandPalette({ open, onClose, onSelect }: CommandPalet
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[15vh]">
       {/* backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-overlay-in"
         onClick={onClose}
       />
       {/* palette */}
-      <div className="relative w-full max-w-lg mx-4 border border-[var(--border)] rounded-xl bg-[var(--terminal-bg)] shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg mx-4 border border-[var(--border)] rounded-xl animate-pop-in bg-[var(--terminal-bg)] shadow-2xl overflow-hidden">
         {/* search input */}
         <div className="flex items-center border-b border-[var(--border)]">
           <span className="px-4 text-[var(--prompt)] text-lg">❯</span>

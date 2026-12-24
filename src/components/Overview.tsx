@@ -2,6 +2,8 @@ import { Fragment, type ReactNode } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubMark } from "./icons";
 import SpotlightCard from "./SpotlightCard";
+import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 import type { PortfolioData } from "@/lib/data";
 import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
 
@@ -89,6 +91,7 @@ interface ProjectCardProps {
   metrics: string[];
   links: CardLink[];
   className?: string;
+  delay?: number;
   children?: ReactNode;
 }
 
@@ -100,11 +103,13 @@ function ProjectCard({
   metrics,
   links,
   className = "",
+  delay = 0,
   children,
 }: ProjectCardProps) {
   return (
     <SpotlightCard
       id={id}
+      delay={delay}
       className={`group flex scroll-mt-28 flex-col p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6 ${className}`}
     >
       <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">{title}</h3>
@@ -325,6 +330,7 @@ export default function Overview({ data, stats }: OverviewProps) {
             {/* Workless — carte large, avec aperçu du DAG */}
             <SpotlightCard
               id="workless"
+              delay={0}
               className="group flex scroll-mt-28 flex-col gap-6 p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:col-span-2 sm:p-6 lg:flex-row lg:items-stretch lg:gap-8"
             >
               <div className="flex flex-1 flex-col">
@@ -350,6 +356,7 @@ export default function Overview({ data, stats }: OverviewProps) {
 
             <ProjectCard
               id="oracle"
+              delay={0.05}
               title="hermes-project-oracle"
               description="Outil Python / CI qui détecte le context drift : règles qu'un AGENTS.md affirme et que le dépôt contredit, puis génère le fichier manquant."
               stack={["Python", "CLI", "GitHub Actions", "PyPI"]}
@@ -362,6 +369,7 @@ export default function Overview({ data, stats }: OverviewProps) {
 
             <ProjectCard
               id="xearn"
+              delay={0.1}
               title="XEARN"
               description="Plateforme panafricaine de micro-revenus digitaux : tâches rémunérées, parrainage, paiements Mobile Money (FedaPay) — monorepo web, API et app Expo."
               stack={["NestJS", "Next.js", "Prisma", "PostgreSQL", "Expo", "Docker"]}
@@ -374,6 +382,7 @@ export default function Overview({ data, stats }: OverviewProps) {
 
             <ProjectCard
               id="deckhand"
+              delay={0.15}
               title="Deckhand"
               description="Slides éditoriales pour agents de code : huit mises en page, une seule feuille CSS, zéro dépendance — HTML en entrée, PDF et PNG en sortie."
               stack={["HTML", "CSS", "JavaScript", "CLI", "PDF"]}
@@ -387,6 +396,7 @@ export default function Overview({ data, stats }: OverviewProps) {
             {/* Open Source — carte compacte alignée sur Deckhand */}
             <SpotlightCard
               id="open-source"
+              delay={0.2}
               className="group flex scroll-mt-28 flex-col p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6"
             >
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -405,19 +415,19 @@ export default function Overview({ data, stats }: OverviewProps) {
                 <div className="flex flex-col">
                   <dt className="order-2 mt-1.5 text-[11px] text-zinc-400">PR mergées</dt>
                   <dd className="order-1 font-mono text-[24px] font-semibold leading-none tabular-nums tracking-tight text-zinc-50">
-                    {stats.prs.external_merged}
+                    <CountUp to={stats.prs.external_merged} />
                   </dd>
                 </div>
                 <div className="flex flex-col">
                   <dt className="order-2 mt-1.5 text-[11px] text-zinc-400">en revue</dt>
                   <dd className="order-1 font-mono text-[24px] font-semibold leading-none tabular-nums tracking-tight text-zinc-50">
-                    {stats.prs.external_open}
+                    <CountUp to={stats.prs.external_open} />
                   </dd>
                 </div>
                 <div className="flex flex-col">
                   <dt className="order-2 mt-1.5 text-[11px] text-zinc-400">dépôts</dt>
                   <dd className="order-1 font-mono text-[24px] font-semibold leading-none tabular-nums tracking-tight text-zinc-50">
-                    {stats.prs.external_repos}
+                    <CountUp to={stats.prs.external_repos} />
                   </dd>
                 </div>
               </dl>
@@ -450,7 +460,7 @@ export default function Overview({ data, stats }: OverviewProps) {
               <div className="mt-auto pt-5">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-zinc-800/60 pt-4">
                   <span className="font-mono text-[11px] tabular-nums text-zinc-200">
-                    {stats.profile.contributions.toLocaleString("fr-FR")} contributions
+                    <CountUp to={stats.profile.contributions} /> contributions
                   </span>
                   <CardLinks links={[{ label: "GitHub", href: "https://github.com/iruzen-dono" }]} />
                 </div>
@@ -460,7 +470,8 @@ export default function Overview({ data, stats }: OverviewProps) {
         </section>
 
         {/* ── Stack & capacités ───────────────────────── */}
-        <section aria-labelledby="stack-titre" className="mt-20">
+        <Reveal className="mt-20">
+          <section aria-labelledby="stack-titre">
           <SectionLabel id="stack-titre">Stack &amp; capacités</SectionLabel>
           <dl className="mt-4 border-t border-white/[0.08]">
             {STACK_ROWS.map((row) => (
@@ -484,10 +495,12 @@ export default function Overview({ data, stats }: OverviewProps) {
               </div>
             ))}
           </dl>
-        </section>
+          </section>
+        </Reveal>
 
         {/* ── Parcours ────────────────────────────────── */}
-        <section aria-labelledby="parcours-titre" className="mt-20">
+        <Reveal className="mt-20">
+          <section aria-labelledby="parcours-titre">
           <SectionLabel id="parcours-titre">Parcours</SectionLabel>
           <ul className="mt-4 border-t border-white/[0.08]">
             {data.experience.slice(0, 3).map((item) => (
@@ -510,7 +523,8 @@ export default function Overview({ data, stats }: OverviewProps) {
             Année d&apos;activité indépendante entre les deux formations — freelance, SaaS et open
             source.
           </p>
-        </section>
+          </section>
+        </Reveal>
 
         {/* ── Pied de page ────────────────────────────── */}
         <footer className="mt-20 flex flex-col gap-2 border-t border-white/[0.08] pt-6 text-[12px] text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
