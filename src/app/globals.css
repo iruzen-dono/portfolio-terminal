@@ -267,11 +267,47 @@ html, body {
   z-index: 1;
 }
 
-/* ── Hero dot grid (masked, very faint) ──────────────── */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 15%, transparent 72%);
-  mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 15%, transparent 72%);
-  opacity: 0.5;
+/* ── Backgrounds : blueprint grid (GUI) ──────────────── */
+:root {
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --hero-glow: rgba(255, 255, 255, 0.06);
+  --scan-line: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] {
+  --scan-line: rgba(0, 0, 0, 0.035);
+}
+
+[data-theme="terminal"] {
+  --scan-line: rgba(0, 255, 65, 0.05);
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 85% 95% at 50% 0%, #000 5%, transparent 72%);
+  mask-image: radial-gradient(ellipse 85% 95% at 50% 0%, #000 5%, transparent 72%);
+}
+
+.bg-hero-glow {
+  background: radial-gradient(60% 55% at 50% 0%, var(--hero-glow), transparent 70%);
+}
+
+/* ── Backgrounds : CRT scanlines (TUI) ───────────────── */
+.terminal-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    var(--scan-line) 2px,
+    var(--scan-line) 3px
+  );
 }

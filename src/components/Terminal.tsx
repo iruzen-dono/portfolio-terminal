@@ -355,7 +355,7 @@ export default function Terminal({
   /* ── Render ────────────────────────────────────────── */
   return (
     <div
-      className="relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
+      className="terminal-scan relative flex h-full min-h-0 flex-1 flex-col overflow-hidden bg-[var(--terminal-bg)] font-mono sm:rounded-lg sm:border sm:border-white/[0.08]"
       style={{ fontSize: `${fontSize}%` }}
       onClick={focusInput}
     >
