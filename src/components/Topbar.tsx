@@ -43,8 +43,8 @@ export default function Topbar() {
   }, [active, router]);
 
   const tab =
-    "inline-flex h-7 items-center rounded-[5px] px-3 text-[12.5px] transition-colors";
-  const tabActive = "bg-white/[0.08] text-zinc-50";
+    "relative z-10 inline-flex h-7 items-center justify-center rounded-[5px] px-3 text-[12.5px] transition-colors";
+  const tabActive = "text-zinc-50";
   const tabIdle = "text-zinc-400 hover:text-zinc-200";
 
   return (
@@ -58,7 +58,13 @@ export default function Topbar() {
         </Link>
 
         <nav className="flex items-center gap-1.5 sm:gap-2" aria-label="Navigation principale">
-          <div className="flex items-center rounded-md border border-white/[0.08] bg-[#111113] p-[2px]">
+          <div className="relative grid grid-cols-2 items-center rounded-md border border-white/[0.08] bg-[#111113] p-[2px]">
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-[2px] left-[2px] top-[2px] w-[calc(50%-2px)] rounded-[5px] bg-white/[0.08] transition-transform duration-200 ease-out ${
+                active === "terminal" ? "translate-x-full" : "translate-x-0"
+              }`}
+            />
             <Link
               href="/"
               aria-current={active === "overview" ? "page" : undefined}
