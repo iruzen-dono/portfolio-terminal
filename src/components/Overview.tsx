@@ -4,6 +4,9 @@ import { GithubMark } from "./icons";
 import SpotlightCard from "./SpotlightCard";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
+import Aurora from "./Aurora";
+import BlurText from "./BlurText";
+import ClickSpark from "./ClickSpark";
 import type { PortfolioData } from "@/lib/data";
 import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
 
@@ -227,6 +230,7 @@ export default function Overview({ data, stats }: OverviewProps) {
     `https://github.com/${full}/pulls?q=is%3Apr+author%3Airuzen-dono`;
 
   return (
+    <ClickSpark sparkColor="#d4d4d8" sparkSize={10} sparkRadius={16} sparkCount={8} duration={420} glow={0.35}>
     <main className="relative overflow-hidden bg-[#09090b]">
       <div
         aria-hidden="true"
@@ -234,14 +238,32 @@ export default function Overview({ data, stats }: OverviewProps) {
       />
       <div
         aria-hidden="true"
-        className="bg-hero-glow pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-      />
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
+      >
+        <Aurora
+          colorStops={["#a1a1aa", "#52525b", "#71717a"]}
+          amplitude={0.95}
+          blend={0.55}
+          speed={0.75}
+          height={0.46}
+          glow={0.6}
+          brightness={1.15}
+          opacity={0.85}
+          mouseInteraction
+        />
+      </div>
 
       <div className="relative mx-auto w-full max-w-[1080px] px-4 pb-10 sm:px-6">
         {/* ── En-tête compact ─────────────────────────── */}
         <header className="pb-12 pt-16 sm:pb-14 sm:pt-24">
-          <h1 className="text-[34px] font-semibold leading-none tracking-tight text-zinc-50 sm:text-[42px]">
-            {data.name}
+          <h1 className="m-0">
+            <BlurText
+              text={data.name}
+              animateBy="words"
+              direction="top"
+              delay={120}
+              className="text-[34px] font-semibold leading-none tracking-tight text-zinc-50 sm:text-[42px]"
+            />
           </h1>
           <p className="mt-4 text-[15px] text-zinc-300 sm:text-[16px]">
             Full-Stack Developer &amp; AI Agent Tooling
@@ -558,5 +580,6 @@ export default function Overview({ data, stats }: OverviewProps) {
         </footer>
       </div>
     </main>
+    </ClickSpark>
   );
 }

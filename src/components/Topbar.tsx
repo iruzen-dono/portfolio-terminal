@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import SitePalette from "./SitePalette";
+import StarBorder from "./StarBorder";
 
 export default function Topbar() {
   const pathname = usePathname();
@@ -104,15 +105,27 @@ export default function Topbar() {
           </button>
         </nav>
 
-        <a
+        <StarBorder
+          as="a"
           href="/resume.pdf"
           download
           title="Télécharger le CV en PDF (1 page)"
           aria-label="Télécharger le CV en PDF"
-          className="inline-flex h-8 items-center justify-self-end rounded-full bg-zinc-50 px-3 text-[12px] font-medium text-zinc-950 transition-colors hover:bg-white sm:px-3.5"
+          className="justify-self-end !h-8 !px-3 !py-0 !text-[12px] !font-medium sm:!px-3.5"
+          theme="light"
+          color="#18181b"
+          trailColor="#18181b"
+          backgroundColor="#fafafa"
+          textColor="#09090b"
+          borderColor="rgba(0,0,0,0.14)"
+          duration={3.2}
+          thickness={1}
+          radius={999}
+          trailLength={0.22}
+          glow={0.35}
         >
           CV<span className="hidden sm:inline">&nbsp;(PDF)</span>
-        </a>
+        </StarBorder>
       </div>
 
       <SitePalette open={open} onClose={close} />
