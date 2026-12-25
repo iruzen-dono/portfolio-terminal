@@ -456,7 +456,7 @@ export default function Terminal({
         role="log"
         aria-live="polite"
         aria-label={lang === "fr" ? "Sortie du terminal" : "Terminal output"}
-        className="flex-1 overflow-y-auto p-3 sm:p-6 min-h-0"
+        className="terminal-scroll flex-1 overflow-y-auto p-3 sm:p-6 min-h-0"
       >
         {/* Welcome — compact header (no ASCII banner) */}
         {showWelcome && (
@@ -565,8 +565,8 @@ export default function Terminal({
             onChange={(e) => { setInput(e.target.value); playKey(); }}
             onKeyDown={handleKeyDown}
             aria-label={lang === "fr" ? "Commande du terminal" : "Terminal command"}
-            placeholder={lang === "fr" ? "tapez une commande… (help)" : "type a command… (help)"}
-            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0 placeholder:text-[var(--text-dim)] placeholder:opacity-70"
+            placeholder={lang === "fr" ? (isMobile ? "commande…" : "tapez une commande… (help)") : (isMobile ? "command…" : "type a command… (help)")}
+            className="flex-1 bg-transparent outline-none text-[var(--text)] caret-[var(--prompt)] font-mono text-sm min-w-0 placeholder:text-[var(--text-dim)]"
             spellCheck={false}
             autoComplete="off"
             autoCapitalize="off"

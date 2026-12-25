@@ -58,7 +58,7 @@ export default function Topbar() {
           <span className="text-[13.5px] font-semibold tracking-tight text-zinc-50 transition-colors group-hover:text-white">
             Jules Zhou
           </span>
-          <span className="mt-1 inline-flex items-center gap-1.5 text-[10.5px] leading-none text-zinc-400">
+          <span className="mt-1 hidden items-center gap-1.5 text-[10.5px] leading-none text-zinc-400 sm:inline-flex">
             <span
               aria-hidden="true"
               className="inline-block h-1.5 w-1.5 rounded-full bg-[#22c55e]"

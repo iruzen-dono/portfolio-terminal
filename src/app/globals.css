@@ -581,3 +581,15 @@ html, body {
 [data-theme="light"] .terminal-aurora {
   display: none;
 }
+
+/* Fade the bottom of the terminal log so scrolled content hints at more below. */
+.terminal-scroll {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), transparent);
+}
+
+/* Mobile: keep the off-canvas glows (StarBorder, Aurora) from widening the page. */
+html,
+body {
+  overflow-x: clip;
+}
