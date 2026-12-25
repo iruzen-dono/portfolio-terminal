@@ -344,182 +344,7 @@ html, body {
   background-size: 140px 140px;
 }
 
-/* ── Terminal scene : matte spheres + wave (decor) ───── */
-.terminal-scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.terminal-scene span {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-}
-
-.ts-s1 {
-  width: 420px;
-  height: 420px;
-  top: -190px;
-  right: -110px;
-  background: radial-gradient(
-    circle at 34% 30%,
-    rgba(255, 255, 255, 0.16),
-    rgba(255, 255, 255, 0.04) 46%,
-    rgba(0, 0, 0, 0.22) 100%
-  );
-  box-shadow:
-    inset 3px 4px 0 -1px rgba(255, 255, 255, 0.10),
-    inset -28px -36px 64px rgba(0, 0, 0, 0.55),
-    inset 16px 20px 44px rgba(255, 255, 255, 0.06);
-}
-
-.ts-s2 {
-  width: 110px;
-  height: 110px;
-  top: 31%;
-  right: 24%;
-  background: radial-gradient(
-    circle at 34% 30%,
-    rgba(255, 255, 255, 0.19),
-    rgba(255, 255, 255, 0.05) 48%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  box-shadow:
-    inset 2px 2px 0 -0.5px rgba(255, 255, 255, 0.12),
-    inset -8px -10px 22px rgba(0, 0, 0, 0.5),
-    inset 5px 6px 14px rgba(255, 255, 255, 0.07);
-}
-
-.ts-s3 {
-  width: 240px;
-  height: 240px;
-  bottom: -95px;
-  left: -70px;
-  background: radial-gradient(
-    circle at 36% 30%,
-    rgba(255, 255, 255, 0.12),
-    rgba(255, 255, 255, 0.03) 48%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  box-shadow:
-    inset 2px 3px 0 -1px rgba(255, 255, 255, 0.08),
-    inset -18px -24px 42px rgba(0, 0, 0, 0.5),
-    inset 10px 14px 30px rgba(255, 255, 255, 0.05);
-}
-
-.ts-wave {
-  left: 36%;
-  right: -20%;
-  bottom: -48%;
-  height: 78%;
-  border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0) 58%);
-  transform: rotate(-7deg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-[data-theme="light"] .ts-s1,
-[data-theme="light"] .ts-s2,
-[data-theme="light"] .ts-s3 {
-  background: radial-gradient(
-    circle at 34% 30%,
-    rgba(0, 0, 0, 0.055),
-    rgba(0, 0, 0, 0.015) 46%,
-    rgba(0, 0, 0, 0.02) 100%
-  );
-  box-shadow:
-    inset -20px -28px 50px rgba(0, 0, 0, 0.08),
-    inset 12px 16px 36px rgba(255, 255, 255, 0.5);
-}
-
-[data-theme="light"] .ts-wave {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0) 58%);
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="terminal"] .ts-s1,
-[data-theme="terminal"] .ts-s2,
-[data-theme="terminal"] .ts-s3 {
-  background: radial-gradient(
-    circle at 34% 30%,
-    rgba(0, 255, 65, 0.085),
-    rgba(0, 255, 65, 0.018) 46%,
-    rgba(0, 0, 0, 0.2) 100%
-  );
-  box-shadow:
-    inset -24px -32px 56px rgba(0, 0, 0, 0.5),
-    inset 14px 18px 38px rgba(0, 255, 65, 0.045);
-}
-
-[data-theme="terminal"] .ts-wave {
-  background: linear-gradient(180deg, rgba(0, 255, 65, 0.05), rgba(0, 255, 65, 0) 58%);
-  box-shadow: inset 0 1px 0 rgba(0, 255, 65, 0.14);
-}
-
-/* ── Terminal rework : relief, dots, kbd, frame ──────── */
-:root {
-  --relief-a: #2b2b2f;
-  --relief-b: #17171b;
-  --relief-c: #232327;
-  --relief-d: #121215;
-  --relief-e: #19191d;
-  --relief-f: #0d0d0f;
-  --kbd-bg: rgba(255, 255, 255, 0.04);
-  --kbd-bd: rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="light"] {
-  --relief-a: #e4e4e7;
-  --relief-b: #efeff1;
-  --relief-c: #ececef;
-  --relief-d: #f4f4f5;
-  --relief-e: #f1f1f3;
-  --relief-f: #fafafa;
-  --kbd-bg: rgba(0, 0, 0, 0.05);
-  --kbd-bd: rgba(0, 0, 0, 0.12);
-}
-
-[data-theme="terminal"] {
-  --relief-a: #0f2a18;
-  --relief-b: #071109;
-  --relief-c: #0c1f12;
-  --relief-d: #050c07;
-  --relief-e: #0a180e;
-  --relief-f: #030804;
-  --kbd-bg: rgba(0, 255, 65, 0.06);
-  --kbd-bd: rgba(0, 255, 65, 0.2);
-}
-
-.terminal-relief {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.terminal-dots {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 62%;
-  height: 72%;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-  background-size: 20px 20px;
-  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 72% 30%, #000 0%, transparent 74%);
-  mask-image: radial-gradient(ellipse 70% 75% at 72% 30%, #000 0%, transparent 74%);
-}
-
-[data-theme="light"] .terminal-dots {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
-}
-
-[data-theme="terminal"] .terminal-dots {
-  background-image: radial-gradient(rgba(0, 255, 65, 0.1) 1px, transparent 1px);
-}
+/* ── Terminal : kbd + frame ─────────────────────────── */
 
 .term-kbd {
   display: inline-flex;
@@ -557,25 +382,12 @@ html, body {
 .animate-overlay-in { animation: overlayIn 0.16s ease-out both; }
 .animate-pop-in { animation: popIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-@keyframes tsFloatA {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-10px, 12px, 0); }
-}
-
-@keyframes tsFloatB {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(7px, -9px, 0); }
-}
-
-.ts-s1 { animation: tsFloatA 18s ease-in-out infinite; }
-.ts-s2 { animation: tsFloatB 14s ease-in-out infinite; }
-.ts-s3 { animation: tsFloatA 22s ease-in-out infinite reverse; }
-
 /* ── Terminal : Aurora layer (dark / terminal themes) ── */
 .terminal-aurora {
   position: absolute;
-  inset: 0;
-  opacity: 0.9;
+  inset: -4% -2%;
+  opacity: 0.85;
+  will-change: transform;
 }
 
 [data-theme="light"] .terminal-aurora {
@@ -592,4 +404,90 @@ html, body {
 html,
 body {
   overflow-x: clip;
+}
+
+/* ── Terminal 3.0 : glyph field, light dots, scan band, badges ─────── */
+[data-theme="light"] .terminal-ambient > canvas {
+  display: none;
+}
+
+.terminal-dots-light {
+  display: none;
+}
+[data-theme="light"] .terminal-dots-light {
+  display: block;
+  position: absolute;
+  inset: 0;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 50% 0%, #000 15%, transparent 88%);
+  mask-image: radial-gradient(ellipse 95% 90% at 50% 0%, #000 15%, transparent 88%);
+}
+
+.terminal-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 26%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.045) 45%,
+    rgba(255, 255, 255, 0.045) 55%,
+    transparent
+  );
+  animation: terminalScan 9s linear infinite;
+}
+[data-theme="light"] .terminal-scan {
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.025) 45%, rgba(0, 0, 0, 0.025) 55%, transparent);
+}
+[data-theme="terminal"] .terminal-scan {
+  background: linear-gradient(to bottom, transparent, rgba(0, 255, 65, 0.05) 45%, rgba(0, 255, 65, 0.05) 55%, transparent);
+}
+@keyframes terminalScan {
+  from { transform: translateY(0); }
+  to { transform: translateY(520%); }
+}
+
+/* block caret used by the rotating input hint */
+@keyframes terminalCaretBlink {
+  0%, 45% { opacity: 1; }
+  55%, 100% { opacity: 0; }
+}
+.terminal-caret {
+  display: inline-block;
+  width: 0.48em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.14em;
+  background: var(--prompt);
+  animation: terminalCaretBlink 1.05s steps(1) infinite;
+}
+
+/* small status badge in the hero */
+.term-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.term-badge-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal-scan,
+  .terminal-caret {
+    animation: none;
+  }
 }
