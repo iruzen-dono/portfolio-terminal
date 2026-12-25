@@ -2,28 +2,25 @@ import { Fragment, type ReactNode } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubMark } from "./icons";
 import SpotlightCard from "./SpotlightCard";
-import Reveal from "./Reveal";
 import CountUp from "./CountUp";
-import Aurora from "./Aurora";
 import BlurText from "./BlurText";
 import ClickSpark from "./ClickSpark";
+import {
+  FooterFinale,
+  OverviewAtmosphere,
+  ParcoursList,
+  ScrollCue,
+  ScrollDrift,
+  ScrollProgress,
+  SectionHeading,
+  StackList,
+} from "./OverviewScroll";
 import type { PortfolioData } from "@/lib/data";
 import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
 
 interface OverviewProps {
   data: PortfolioData;
   stats: OssStats;
-}
-
-function SectionLabel({ children, id }: { children: ReactNode; id?: string }) {
-  return (
-    <h2
-      id={id}
-      className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400"
-    >
-      {children}
-    </h2>
-  );
 }
 
 interface CardLink {
@@ -230,31 +227,15 @@ export default function Overview({ data, stats }: OverviewProps) {
     `https://github.com/${full}/pulls?q=is%3Apr+author%3Airuzen-dono`;
 
   return (
+    <>
+    <ScrollProgress />
     <ClickSpark sparkColor="#d4d4d8" sparkSize={10} sparkRadius={16} sparkCount={8} duration={420} glow={0.35}>
-    <main className="relative overflow-hidden bg-[#09090b]">
-      <div
-        aria-hidden="true"
-        className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[640px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px]"
-      >
-        <Aurora
-          colorStops={["#a1a1aa", "#52525b", "#71717a"]}
-          amplitude={0.95}
-          blend={0.55}
-          speed={0.75}
-          height={0.46}
-          glow={0.6}
-          brightness={1.15}
-          opacity={0.85}
-          mouseInteraction
-        />
-      </div>
+    <main id="top" className="relative overflow-hidden bg-[#09090b]">
+      <OverviewAtmosphere />
 
       <div className="relative mx-auto w-full max-w-[1080px] px-4 pb-10 sm:px-6">
         {/* ── En-tête compact ─────────────────────────── */}
+        <ScrollDrift>
         <header className="pb-12 pt-16 sm:pb-14 sm:pt-24">
           <h1 className="m-0">
             <BlurText
@@ -327,26 +308,35 @@ export default function Overview({ data, stats }: OverviewProps) {
               ) : null}
             </span>
           </div>
+          <div className="mt-9 hidden sm:block">
+            <ScrollCue />
+          </div>
         </header>
+        </ScrollDrift>
 
         {/* ── Projets phares : bento asymétrique ──────── */}
         <section aria-labelledby="projets-titre">
-          <div className="flex items-center justify-between gap-4">
-            <SectionLabel id="projets-titre">Projets phares</SectionLabel>
-            <a
-              href="https://github.com/iruzen-dono"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/link inline-flex items-center gap-1 text-[12px] text-zinc-400 transition-colors hover:text-zinc-100"
-            >
-              Tous les dépôts
-              <ArrowUpRight
-                size={12}
-                strokeWidth={1.5}
-                className="transition-transform duration-150 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-              />
-            </a>
-          </div>
+          <SectionHeading
+            id="projets-titre"
+            n="01"
+            right={
+              <a
+                href="https://github.com/iruzen-dono"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/link inline-flex items-center gap-1 text-[12px] text-zinc-400 transition-colors hover:text-zinc-100"
+              >
+                Tous les dépôts
+                <ArrowUpRight
+                  size={12}
+                  strokeWidth={1.5}
+                  className="transition-transform duration-150 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                />
+              </a>
+            }
+          >
+            Projets phares
+          </SectionHeading>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {/* Workless — carte large, avec aperçu du DAG */}
@@ -492,94 +482,32 @@ export default function Overview({ data, stats }: OverviewProps) {
         </section>
 
         {/* ── Stack & capacités ───────────────────────── */}
-        <Reveal className="mt-20">
-          <section aria-labelledby="stack-titre">
-          <SectionLabel id="stack-titre">Stack &amp; capacités</SectionLabel>
-          <dl className="mt-4 border-t border-white/[0.08]">
-            {STACK_ROWS.map((row) => (
-              <div
-                key={row.label}
-                className="grid grid-cols-1 gap-x-6 gap-y-2 border-b border-zinc-800/60 py-4 sm:grid-cols-[190px_1fr]"
-              >
-                <dt className="text-[13px] text-zinc-400">{row.label}</dt>
-                <dd className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                  {row.items.map((item, i) => (
-                    <Fragment key={item}>
-                      {i > 0 && (
-                        <span aria-hidden="true" className="text-zinc-500">
-                          ·
-                        </span>
-                      )}
-                      <span className="font-mono text-[12px] text-zinc-300">{item}</span>
-                    </Fragment>
-                  ))}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          </section>
-        </Reveal>
+        <section aria-labelledby="stack-titre" className="mt-20">
+          <SectionHeading id="stack-titre" n="02">
+            Stack &amp; capacités
+          </SectionHeading>
+          <StackList rows={STACK_ROWS} />
+        </section>
 
         {/* ── Parcours ────────────────────────────────── */}
-        <Reveal className="mt-20">
-          <section aria-labelledby="parcours-titre">
-          <SectionLabel id="parcours-titre">Parcours</SectionLabel>
-          <ul className="mt-4 border-t border-white/[0.08]">
-            {data.experience.slice(0, 3).map((item) => (
-              <li
-                key={`${item.role}-${item.period}`}
-                className="flex flex-col gap-1 border-b border-zinc-800/60 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-              >
-                <div>
-                  <p className="text-[13.5px] text-zinc-200">{item.role}</p>
-                  <p className="mt-0.5 text-[12.5px] text-zinc-400">{item.company}</p>
-                </div>
-                <span className="shrink-0 font-mono text-[11px] tabular-nums text-zinc-400">
-                  {item.period}
-                </span>
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="parcours-titre" className="mt-20">
+          <SectionHeading id="parcours-titre" n="03">
+            Parcours
+          </SectionHeading>
+          <ParcoursList items={data.experience.slice(0, 3)} />
           <p className="mt-4 text-[12.5px] leading-relaxed text-zinc-400">
             <span className="font-mono text-[11px]">2025 — 2026</span>{" "}
             Année d&apos;activité indépendante entre les deux formations — freelance, SaaS et open
             source.
           </p>
-          </section>
-        </Reveal>
+        </section>
 
-        {/* ── Pied de page ────────────────────────────── */}
-        <footer className="mt-20 flex flex-col gap-2 border-t border-white/[0.08] pt-6 text-[12px] text-zinc-400 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 {data.name} — Lomé, Togo</span>
-          <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a href={`mailto:${data.email}`} className="transition-colors hover:text-zinc-200">
-              {data.email}
-            </a>
-            <a
-              href="https://github.com/iruzen-dono"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-zinc-200"
-            >
-              GitHub
-            </a>
-            <a href="/profil" className="transition-colors hover:text-zinc-200">
-              Profil lisible
-            </a>
-            <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
-              <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
-                ⌘K
-              </kbd>
-              actions
-              <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
-                `
-              </kbd>
-              terminal
-            </span>
-          </span>
-        </footer>
+        {/* ── Finale : contact + signature + bande défilante ── */}
+        <FooterFinale name={data.name} email={data.email} />
+
       </div>
     </main>
     </ClickSpark>
+    </>
   );
 }
