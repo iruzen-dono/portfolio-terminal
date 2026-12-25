@@ -5,6 +5,7 @@ import SpotlightCard from "./SpotlightCard";
 import CountUp from "./CountUp";
 import BlurText from "./BlurText";
 import ClickSpark from "./ClickSpark";
+import DagPreview from "./DagPreview";
 import {
   FooterFinale,
   OverviewAtmosphere,
@@ -13,6 +14,7 @@ import {
   ScrollDrift,
   ScrollProgress,
   SectionHeading,
+  SectionSpy,
   StackList,
 } from "./OverviewScroll";
 import type { PortfolioData } from "@/lib/data";
@@ -121,69 +123,6 @@ function ProjectCard({
   );
 }
 
-/* Abstract monochrome preview of a Workless run: the DAG of a workflow. */
-function DagPreview() {
-  return (
-    <svg
-      viewBox="0 0 340 190"
-      className="h-auto w-full max-w-[340px]"
-      role="img"
-      aria-label="Schéma d'un workflow Workless : webhook vers transform, puis slack, http_request et condition"
-    >
-      <defs>
-        <marker
-          id="dag-arrow"
-          viewBox="0 0 8 8"
-          refX="7"
-          refY="4"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
-          <path d="M0 0 L8 4 L0 8 z" fill="rgba(255,255,255,0.45)" />
-        </marker>
-      </defs>
-
-      {/* connectors */}
-      <g stroke="rgba(255,255,255,0.24)" strokeWidth="1.2" fill="none">
-        <path d="M86 54 H118" markerEnd="url(#dag-arrow)" />
-        <path d="M216 54 H236 V24 H244" markerEnd="url(#dag-arrow)" />
-        <path d="M171 74 V104" markerEnd="url(#dag-arrow)" />
-        <path d="M216 132 H236 V106 H244" markerEnd="url(#dag-arrow)" />
-      </g>
-
-      {/* nodes */}
-      <g fill="#151518" stroke="rgba(255,255,255,0.22)">
-        <rect x="2" y="34" width="84" height="40" rx="7" />
-        <rect x="126" y="34" width="90" height="40" rx="7" />
-        <rect x="252" y="4" width="86" height="40" rx="7" />
-        <rect x="126" y="112" width="90" height="40" rx="7" />
-        <rect x="252" y="86" width="86" height="40" rx="7" />
-      </g>
-
-      {/* labels */}
-      <g className="font-mono" fontSize="10.5" fill="#f4f4f5">
-        <text x="12" y="51">webhook</text>
-        <text x="136" y="51">transform</text>
-        <text x="262" y="29">slack</text>
-        <text x="136" y="129">http_request</text>
-        <text x="262" y="103">condition</text>
-      </g>
-      <g className="font-mono" fontSize="8.5" fill="#a1a1aa">
-        <text x="12" y="64">trigger</text>
-        <text x="136" y="64">json_path</text>
-        <text x="262" y="141">200 OK</text>
-        <text x="262" y="115">status != 200</text>
-      </g>
-
-      {/* step status moved into the node corners */}
-      <circle cx="76" cy="44" r="2.5" fill="rgba(255,255,255,0.65)" />
-      <circle cx="206" cy="44" r="2.5" fill="rgba(255,255,255,0.65)" />
-      <circle cx="328" cy="14" r="2.5" fill="rgba(255,255,255,0.28)" />
-    </svg>
-  );
-}
-
 const STACK_ROWS: { label: string; items: string[] }[] = [
   {
     label: "Front & mobile",
@@ -229,6 +168,7 @@ export default function Overview({ data, stats }: OverviewProps) {
   return (
     <>
     <ScrollProgress />
+    <SectionSpy />
     <ClickSpark sparkColor="#d4d4d8" sparkSize={10} sparkRadius={16} sparkCount={8} duration={420} glow={0.35}>
     <main id="top" className="relative overflow-hidden bg-[#09090b]">
       <OverviewAtmosphere />

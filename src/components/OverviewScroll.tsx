@@ -14,7 +14,7 @@
    Everything is turned off under prefers-reduced-motion (content reads statically).
    ───────────────────────────────────────────────────── */
 
-import { Fragment, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   motion,
   useReducedMotion,
@@ -155,7 +155,7 @@ export function SectionHeading({
       <div className="flex items-center justify-between gap-4">
         <motion.h2
           id={id}
-          className="flex items-baseline gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400"
+          className="flex scroll-mt-24 items-baseline gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400"
           initial={reduce ? false : { opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -12% 0px" }}
@@ -294,7 +294,7 @@ export function FooterFinale({
       <div className="relative">
         <motion.p
           id="contact-titre"
-          className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400"
+          className="scroll-mt-24 font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-zinc-400"
           initial={reduce ? false : { opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "0px 0px -12% 0px" }}
@@ -443,5 +443,82 @@ export function FooterFinale({
         </span>
       </div>
     </section>
+  );
+}
+
+/* ── 9. Section spy rail (xl) ───────────────────────── */
+const SPY_SECTIONS = [
+  { id: "projets-titre", label: "Projets" },
+  { id: "stack-titre", label: "Stack" },
+  { id: "parcours-titre", label: "Parcours" },
+  { id: "contact-titre", label: "Contact" },
+];
+
+export function SectionSpy() {
+  const [active, setActive] = useState<string | null>(null);
+  const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    const visible: Record<string, boolean> = {};
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.getAttribute("data-spy");
+          if (id) visible[id] = entry.isIntersecting;
+        }
+        setActive(SPY_SECTIONS.find((s) => visible[s.id])?.id ?? null);
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    /* watch the whole <section> around each heading, so the rail stays lit while reading */
+    for (const s of SPY_SECTIONS) {
+      const el = document.getElementById(s.id);
+      const target = (el?.closest("section") ?? el) as HTMLElement | null;
+      if (target) {
+        target.setAttribute("data-spy", s.id);
+        observer.observe(target);
+      }
+    }
+    const onScroll = () => setPastHero(window.scrollY > 320);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <nav
+      aria-label="Sections de la page"
+      className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-4 transition-opacity duration-300 xl:flex"
+      style={{ opacity: pastHero ? 1 : 0, pointerEvents: pastHero ? "auto" : "none" }}
+    >
+      {SPY_SECTIONS.map((s) => {
+        const isActive = active === s.id;
+        return (
+          <a
+            key={s.id}
+            href={`#${s.id}`}
+            aria-current={isActive ? "location" : undefined}
+            className="group flex items-center gap-2.5"
+          >
+            <span
+              className={`font-mono text-[10px] uppercase tracking-[0.18em] transition-all duration-200 ${
+                isActive ? "text-zinc-300" : "text-zinc-500 opacity-0 group-hover:opacity-100"
+              }`}
+            >
+              {s.label}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`block h-px transition-all duration-300 ${
+                isActive ? "w-6 bg-zinc-100" : "w-3.5 bg-zinc-600 group-hover:bg-zinc-400"
+              }`}
+            />
+          </a>
+        );
+      })}
+    </nav>
   );
 }
