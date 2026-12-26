@@ -18,7 +18,8 @@
 
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import { ArrowUpRight } from "lucide-react";
 import CountUp from "./CountUp";
 import Magnet from "./Magnet";
@@ -31,7 +32,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function StudyProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   if (reduce) return null;
   return (
     <motion.div
@@ -44,7 +45,7 @@ export function StudyProgress() {
 
 /* ── 2. Backdrop: grid + glow ───────────────────────── */
 export function StudyBackdrop() {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 900], [0, 160]);
   const gridOpacity = useTransform(scrollY, [0, 800], [1, 0.25]);
@@ -62,7 +63,7 @@ export function StudyBackdrop() {
 
 /* ── 3. Section label + drawn rule ──────────────────── */
 export function SectionLabel({ id, children }: { id?: string; children: ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <div>
       <h2 id={id} className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-400">
@@ -82,9 +83,19 @@ export function SectionLabel({ id, children }: { id?: string; children: ReactNod
 }
 
 /* ── 4. Cover frame with parallax ───────────────────── */
-export function CoverFrame({ src, alt }: { src: string; alt: string }) {
+export function CoverFrame({
+  src,
+  alt,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], ["-3.2%", "3.2%"]);
 
@@ -100,7 +111,10 @@ export function CoverFrame({ src, alt }: { src: string; alt: string }) {
       <motion.img
         src={src}
         alt={alt}
-        className="block w-full will-change-transform"
+        width={width}
+        height={height}
+        decoding="async"
+        className="block h-auto w-full will-change-transform"
         style={reduce ? undefined : { y, scale: 1.07 }}
       />
     </motion.figure>
@@ -120,7 +134,7 @@ function StatValue({ value }: { value: string }) {
 }
 
 export function StatGrid({ stats }: { stats: { value: string; label: string }[] }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
       {stats.map((stat, i) => (
@@ -152,7 +166,19 @@ export function StatGrid({ stats }: { stats: { value: string; label: string }[] 
 }
 
 /* ── 6. Demo frame ──────────────────────────────────── */
-export function DemoFrame({ src, alt, caption }: { src: string; alt: string; caption: string }) {
+export function DemoFrame({
+  src,
+  alt,
+  caption,
+  width,
+  height,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}) {
   const file = src.split("/").pop() ?? src;
   return (
     <Reveal y={18}>
@@ -163,13 +189,21 @@ export function DemoFrame({ src, alt, caption }: { src: string; alt: string; cap
             <span className="block h-2 w-2 rounded-full bg-zinc-700" />
             <span className="block h-2 w-2 rounded-full bg-zinc-700" />
           </span>
-          <span className="ml-1 truncate font-mono text-[10.5px] text-zinc-500">{file}</span>
-          <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">
+          <span className="ml-1 truncate font-mono text-[10.5px] text-zinc-400">{file}</span>
+          <span className="ml-auto inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
             <span aria-hidden="true" className="block h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-400" />
             rec
           </span>
         </div>
-        <img src={src} alt={alt} className="block w-full" loading="lazy" />
+        <img
+          src={src}
+          alt={alt}
+          width={width}
+          height={height}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full"
+        />
       </figure>
       <figcaption className="mt-2 font-mono text-[11px] leading-relaxed text-zinc-400">
         {caption}
@@ -180,7 +214,7 @@ export function DemoFrame({ src, alt, caption }: { src: string; alt: string; cap
 
 /* ── 7. Numbered points ─────────────────────────────── */
 export function PointList({ points }: { points: { title: string; body: string }[] }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <ul className="mt-4 border-t border-white/[0.08]">
       {points.map((point, i) => (
@@ -211,7 +245,7 @@ export function PointList({ points }: { points: { title: string; body: string }[
 
 /* ── 8. Stack chips ─────────────────────────────────── */
 export function StackChips({ items }: { items: string[] }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <ul className="mt-4 flex flex-wrap gap-2">
       {items.map((item, i) => (
@@ -265,7 +299,7 @@ export function NextStudy({ slug, name, kicker }: { slug: string; name: string; 
 
 /* ── 10. Name band ──────────────────────────────────── */
 export function NameBand({ name }: { name: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   if (reduce) return null;
   const word = name.toUpperCase();
   return (

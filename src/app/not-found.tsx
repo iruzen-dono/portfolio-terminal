@@ -1,61 +1,80 @@
-"use client";
-
 /* ─────────────────────────────────────────────────────
-   404 Page – Terminal-style "command not found"
+   404 — monochrome zinc, same language as the rest.
    ───────────────────────────────────────────────────── */
 
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Topbar from "@/components/Topbar";
+
+export const metadata = {
+  title: "404 — Page introuvable · Jules Zhou",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
-    <div className="h-screen bg-[var(--bg)] flex items-center justify-center p-6">
-      <div className="max-w-lg w-full">
-        <div className="border border-[var(--border)] rounded-xl overflow-hidden">
-          {/* Title bar */}
-          <div className="flex items-center px-4 py-2.5 bg-[var(--terminal-bg)] border-b border-[var(--border)]">
-            <div className="flex gap-2">
-              <div className="w-3 h-3 rounded-full bg-[#ff5f57]" />
-              <div className="w-3 h-3 rounded-full bg-[#febc2e]" />
-              <div className="w-3 h-3 rounded-full bg-[#28c840]" />
-            </div>
-            <span className="flex-1 text-center text-[var(--text)] opacity-40 text-sm">
-              error@portfolio: 404
-            </span>
+    <>
+      <Topbar />
+      <main className="relative flex min-h-[calc(100vh-52px)] items-center justify-center overflow-hidden px-5 py-16">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
+          <div className="bg-grid absolute inset-x-0 top-0 h-[520px] opacity-70" />
+          <div className="bg-hero-glow absolute inset-x-0 top-0 h-[420px]" />
+        </div>
+
+        <div className="relative w-full max-w-[580px]">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+            erreur 404 — page introuvable
+          </p>
+
+          <p className="mt-6 font-mono text-[clamp(78px,18vw,150px)] font-semibold leading-[0.82] tracking-[-0.06em] text-zinc-50">
+            404
+          </p>
+
+          <div className="mt-7 border-t border-white/[0.08] pt-5 font-mono text-[13px] leading-relaxed">
+            <p className="text-zinc-300">
+              <span className="text-zinc-500">$</span> jules@portfolio{" "}
+              <span className="text-zinc-500">—</span> open /cette-page
+            </p>
+            <p className="mt-1 text-zinc-400">open: no such file or directory</p>
           </div>
 
-          {/* Body */}
-          <div className="bg-[var(--terminal-bg)] p-6 space-y-4">
-            <pre className="text-[var(--error)] text-xs sm:text-sm leading-tight whitespace-pre">{`
-  ██╗  ██╗ ██████╗ ██╗  ██╗
-  ██║  ██║██╔═══██╗██║  ██║
-  ███████║██║   ██║███████║
-  ╚════██║██║   ██║╚════██║
-       ██║╚██████╔╝     ██║
-       ╚═╝ ╚═════╝      ╚═╝`}</pre>
+          <p className="mt-5 max-w-[440px] text-[14px] leading-relaxed text-zinc-400">
+            L&apos;adresse demandée n&apos;existe pas — ou plus. Reprends par la vue
+            d&apos;ensemble, ou passe par le terminal.
+          </p>
 
-            <div className="space-y-2 text-sm">
-              <p className="text-[var(--text)]">
-                <span className="text-[var(--prompt)]">jules@portfolio:~$</span>{" "}
-                cd /this-page
-              </p>
-              <p className="text-[var(--error)]">
-                bash: cd: /this-page: No such file or directory
-              </p>
-              <p className="text-[var(--text)] opacity-60 mt-4">
-                The page you&apos;re looking for doesn&apos;t exist in this
-                filesystem.
-              </p>
-            </div>
-
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-block mt-4 px-4 py-2 rounded border border-[var(--accent)] text-[var(--accent)] text-sm hover:bg-[var(--accent)] hover:text-white transition-all"
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-zinc-50 px-4 text-[12.5px] font-medium text-zinc-950 transition-colors hover:bg-white"
             >
-              cd ~ (Go Home)
+              <ArrowLeft size={13} strokeWidth={1.75} />
+              Vue d&apos;ensemble
+            </Link>
+            <Link
+              href="/terminal"
+              className="group inline-flex h-9 items-center gap-1 rounded-full border border-white/[0.14] px-4 text-[12.5px] text-zinc-200 transition-colors hover:border-white/[0.3] hover:text-white"
+            >
+              Terminal
+              <ArrowUpRight
+                size={13}
+                strokeWidth={1.5}
+                className="text-zinc-500 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </Link>
+            <Link
+              href="/profil"
+              className="inline-flex h-9 items-center rounded-full px-3 text-[12.5px] text-zinc-400 transition-colors hover:text-zinc-100"
+            >
+              Profil
             </Link>
           </div>
+
+          <p className="mt-10 font-mono text-[11px] text-zinc-400">
+            code 404 · <span className="text-zinc-300">portfolio-terminal</span>
+          </p>
         </div>
-      </div>
-    </div>
+      </main>
+    </>
   );
 }

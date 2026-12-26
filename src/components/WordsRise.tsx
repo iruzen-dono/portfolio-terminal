@@ -7,7 +7,8 @@
    Respects prefers-reduced-motion (renders flat text).
    ───────────────────────────────────────────────────── */
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -29,7 +30,7 @@ export default function WordsRise({
   stagger = 0.06,
   inView = false,
 }: WordsRiseProps) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const words = text.split(" ");
 
   if (reduce) return <span className={className}>{text}</span>;

@@ -14,6 +14,7 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  devIndicators: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

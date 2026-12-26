@@ -7,7 +7,8 @@
    visitor prefers reduced motion.
    ───────────────────────────────────────────────────── */
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -35,7 +36,7 @@ const NODES = [
 ];
 
 export default function DagPreview() {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   const viewport = { once: true, margin: "0px 0px -12% 0px" } as const;
 

@@ -12,7 +12,8 @@
    ───────────────────────────────────────────────────── */
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
+import { motion, useScroll, useSpring } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import CountUp from "@/components/CountUp";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -22,7 +23,7 @@ const ACCENT = "#14524b";
 export function SheetProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   if (reduce) return null;
   return (
     <motion.div
@@ -106,7 +107,7 @@ export function IndexRail({ items }: { items: { id: string; label: string }[] })
 
 /* ── 3. Rule that draws in ──────────────────────────── */
 export function RuleDraw({ className = "", delay = 0 }: { className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <motion.span
       aria-hidden="true"
@@ -122,7 +123,7 @@ export function RuleDraw({ className = "", delay = 0 }: { className?: string; de
 
 /* ── 4. Accent bar of the callout ───────────────────── */
 export function AccentBar() {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <motion.span
       aria-hidden="true"
@@ -152,7 +153,7 @@ export function Figure({
   labelClassName?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const numeric = /^\d+$/.test(value);
   return (
     <motion.div
@@ -180,7 +181,7 @@ export function SkillRow({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <motion.div
       className={className}

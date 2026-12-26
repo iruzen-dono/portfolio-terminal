@@ -15,13 +15,9 @@
    ───────────────────────────────────────────────────── */
 
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Aurora from "./Aurora";
 import { DotPattern } from "./DotPattern";
@@ -34,7 +30,7 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 });
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   if (reduce) return null;
   return (
     <motion.div
@@ -47,7 +43,7 @@ export function ScrollProgress() {
 
 /* ── 2. Atmosphere: cloud + grid react to scroll ────── */
 export function OverviewAtmosphere() {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 1000], [0, 220]);
   const scale = useTransform(scrollY, [0, 1000], [1, 1.08]);
@@ -94,7 +90,7 @@ export function ScrollDrift({
   distance?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -117,7 +113,7 @@ export function ScrollDrift({
 export function ScrollCue() {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 140], [1, 0]);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   if (reduce) return null;
   return (
     <motion.span
@@ -149,7 +145,7 @@ export function SectionHeading({
   children: ReactNode;
   right?: ReactNode;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
@@ -184,7 +180,7 @@ export function StackList({
 }: {
   rows: { label: string; items: string[] }[];
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   return (
     <dl className="mt-4">
       {rows.map((row, i) => (
@@ -222,7 +218,7 @@ export function ParcoursList({
   items: { role: string; company: string; period: string }[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 0.85", "end 0.55"],
@@ -276,7 +272,7 @@ export function FooterFinale({
   name: string;
   email: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   return (
     <section
@@ -340,12 +336,12 @@ export function FooterFinale({
               className="transition-transform duration-150 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
             />
           </a>
-          <a
+          <Link
             href="/profil"
             className="inline-flex h-10 items-center rounded-full border border-white/[0.14] px-5 text-[13px] text-zinc-200 transition-colors hover:border-white/[0.3] hover:text-white"
           >
             CV lisible
-          </a>
+          </Link>
           <a
             href="https://github.com/iruzen-dono"
             target="_blank"
@@ -424,9 +420,9 @@ export function FooterFinale({
           >
             GitHub
           </a>
-          <a href="/profil" className="transition-colors hover:text-zinc-200">
+          <Link href="/profil" className="transition-colors hover:text-zinc-200">
             Profil lisible
-          </a>
+          </Link>
           <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
               ⌘K

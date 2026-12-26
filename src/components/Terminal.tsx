@@ -21,14 +21,9 @@ import {
   useCallback,
   type KeyboardEvent,
 } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import Link from "next/link";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import {
   executeCommand,
   AVAILABLE_COMMANDS,
@@ -128,7 +123,7 @@ function SessionClock() {
 function RotatingHint({ words, className }: { words: string[]; className?: string }) {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState("");
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   useEffect(() => {
     if (reduce) return;
@@ -203,7 +198,7 @@ export default function Terminal({
   const { enabled: soundOn, setEnabled: setSoundOn, playKey, playExec } = useSound();
   const { data: portfolioData } = usePortfolio();
   const [isMobile, setIsMobile] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   const maxCounterRef = useRef(0);
   const demoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -680,20 +675,20 @@ export default function Terminal({
             </motion.p>
             <motion.p variants={heroItem} className="mt-1.5 text-[12px] text-[var(--text-dim)]">
               {lang === "fr" ? "Vue d'ensemble : " : "Overview: "}
-              <a
+              <Link
                 href="/"
                 className="font-mono text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:underline"
               >
                 /
-              </a>
+              </Link>
               <span className="mx-1.5" aria-hidden="true">·</span>
               {lang === "fr" ? "CV lisible : " : "Readable CV: "}
-              <a
+              <Link
                 href="/profil"
                 className="font-mono text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:underline"
               >
                 /profil
-              </a>
+              </Link>
             </motion.p>
 
             {/* status badges */}

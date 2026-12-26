@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import s from "./profil.module.css";
 import { byRepoLine, getOssStats, measuredOn, topRepoNames, type OssStats } from "@/lib/ossStats";
 import Reveal from "@/components/Reveal";
@@ -133,8 +134,8 @@ export default async function Profil() {
         <nav className={s.topbar}>
           <span>Profil · CV</span>
           <span style={{ display: "flex", gap: 16 }}>
-            <a href="/">vue d&apos;ensemble →</a>
-            <a href="/terminal">terminal →</a>
+            <Link href="/">vue d&apos;ensemble →</Link>
+            <Link href="/terminal">terminal →</Link>
           </span>
         </nav>
 

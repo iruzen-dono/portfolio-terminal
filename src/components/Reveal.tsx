@@ -6,7 +6,8 @@
    Respects prefers-reduced-motion.
    ───────────────────────────────────────────────────── */
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import type { ReactNode } from "react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -27,7 +28,7 @@ export default function Reveal({
   y = 16,
   mount = false,
 }: RevealProps) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   if (reduce) {
     return <div className={className}>{children}</div>;

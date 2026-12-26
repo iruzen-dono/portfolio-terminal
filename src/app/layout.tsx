@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import IntroCurtain from "@/components/IntroCurtain";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -70,7 +71,14 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <IntroCurtain />
+        <noscript
+          // No JS → the curtain would never leave: hide it (same for reduced motion, in CSS).
+          dangerouslySetInnerHTML={{ __html: "<style>.intro-curtain{display:none!important}</style>" }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

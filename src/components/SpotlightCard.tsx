@@ -7,7 +7,8 @@
    Styling comes from .card and .spotlight in globals.css.
    ───────────────────────────────────────────────────── */
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 import type { ReactNode } from "react";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -26,7 +27,7 @@ export default function SpotlightCard({
   children,
   delay = 0,
 }: SpotlightCardProps) {
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
 
   const handleMove = (e: React.MouseEvent<HTMLElement>) => {
     const el = e.currentTarget;

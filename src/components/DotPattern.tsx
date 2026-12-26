@@ -9,7 +9,8 @@
 */
 
 import * as React from "react";
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 
 import { cn } from "@/lib/utils";
 
@@ -56,7 +57,7 @@ function DotPattern({
   const id = React.useId();
   const ref = React.useRef<SVGSVGElement>(null);
   const inView = useInView(ref);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useCalmMotion();
   const [size, setSize] = React.useState({ width: 0, height: 0 });
 
   React.useEffect(() => {

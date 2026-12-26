@@ -32,7 +32,9 @@ interface Study {
   intro: string;
   image: string;
   imageAlt: string;
-  demo?: { src: string; alt: string; caption: string };
+  imageWidth: number;
+  imageHeight: number;
+  demo?: { src: string; alt: string; caption: string; width: number; height: number };
   stats: { value: string; label: string }[];
   points: { title: string; body: string }[];
   stack: string[];
@@ -47,6 +49,8 @@ const STUDIES: Record<string, Study> = {
     intro:
       "Workless est un moteur d'orchestration open source que l'on héberge soi-même. Chaque exécution enregistre la définition exacte qu'elle a utilisée et l'étape où elle s'est arrêtée — avec son entrée et sa tentative — pour repartir de cette étape au lieu de rejouer tout le workflow. Une alternative auditable à Zapier, Make ou n8n.",
     image: "/projects/workless-cover.png",
+    imageWidth: 2560,
+    imageHeight: 1280,
     imageAlt:
       "Bannière Workless : titre, promesse, badges 627 tests / 78 routes et schéma de workflow webhook → transform → slack / http_request",
     demo: {
@@ -55,6 +59,8 @@ const STUDIES: Record<string, Study> = {
         "Démonstration animée de Workless : connexion, tableau de bord, workflow, builder, exécutions, détail d'un run, approbations, analytique",
       caption:
         "Enregistré sur la stack de démonstration (php artisan workless:demo) : login, dashboard, builder, exécutions, analytique.",
+      width: 1000,
+      height: 562,
     },
     stats: [
       { value: "78", label: "routes HTTP" },
@@ -98,6 +104,8 @@ const STUDIES: Record<string, Study> = {
     intro:
       "XEARN est une plateforme de micro-revenus : des micro-tâches payées en FCFA, réglées par Mobile Money sans compte bancaire. Un monorepo — API NestJS, web Next.js, app mobile Expo — avec parrainage, gamification et tableau de bord admin.",
     image: "/projects/xearn.png",
+    imageWidth: 1280,
+    imageHeight: 640,
     imageAlt:
       "Bannière XEARN : « Des micro-tâches payées en FCFA », sans compte bancaire, Mobile Money direct — NestJS 11, Next.js 15, Expo, FedaPay",
     stats: [
@@ -219,14 +227,25 @@ export default async function ProjectStudyPage({
             </Reveal>
           </header>
 
-          <CoverFrame src={study.image} alt={study.imageAlt} />
+          <CoverFrame
+            src={study.image}
+            alt={study.imageAlt}
+            width={study.imageWidth}
+            height={study.imageHeight}
+          />
 
           <StatGrid stats={study.stats} />
 
           {study.demo && (
             <section aria-labelledby="demo-titre" className="mt-14">
               <SectionLabel id="demo-titre">En mouvement</SectionLabel>
-              <DemoFrame src={study.demo.src} alt={study.demo.alt} caption={study.demo.caption} />
+              <DemoFrame
+                src={study.demo.src}
+                alt={study.demo.alt}
+                caption={study.demo.caption}
+                width={study.demo.width}
+                height={study.demo.height}
+              />
             </section>
           )}
 
