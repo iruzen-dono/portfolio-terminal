@@ -118,7 +118,7 @@ export function ScrollCue() {
   return (
     <motion.span
       aria-hidden="true"
-      className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 sm:inline-flex"
+      className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400 sm:inline-flex"
       style={{ opacity }}
     >
       défiler
@@ -157,7 +157,7 @@ export function SectionHeading({
           viewport={{ once: true, margin: "0px 0px -12% 0px" }}
           transition={{ duration: 0.45, ease: EASE }}
         >
-          <span className="text-[10px] tabular-nums text-zinc-600">{n}</span>
+          <span className="text-[10px] tabular-nums text-zinc-400">{n}</span>
           <span>{children}</span>
         </motion.h2>
         {right}

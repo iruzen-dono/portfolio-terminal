@@ -7,8 +7,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${BASE}/`, lastModified: now, changeFrequency: "monthly", priority: 1 },
     { url: `${BASE}/profil`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/profil/en`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/terminal`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/projects/workless`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/projects/xearn`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/projects/deckhand`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/projects/project-oracle`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
   ];
 }

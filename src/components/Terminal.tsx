@@ -71,6 +71,8 @@ interface HistoryEntry {
 interface TerminalProps {
   onThemeChange: (theme: string) => void;
   onGUISwitch: () => void;
+  /** client-side navigation to an internal route (case studies) */
+  onOpenPath?: (path: string) => void;
   lang: Lang;
   onLangChange: (lang: Lang) => void;
   onReady?: (execute: (cmd: string) => void) => void;
@@ -168,6 +170,7 @@ function RotatingHint({ words, className }: { words: string[]; className?: strin
 export default function Terminal({
   onThemeChange,
   onGUISwitch,
+  onOpenPath,
   lang,
   onLangChange,
   onReady,
@@ -311,6 +314,7 @@ export default function Terminal({
 
       if (result.newTheme) onThemeChange(result.newTheme);
       if (result.showGUI) { onGUISwitch(); return; }
+      if (result.openPath) { onOpenPath?.(result.openPath); return; }
       if (result.newPath) setCurrentPath(result.newPath);
 
       const id = maxCounterRef.current++;
@@ -331,7 +335,7 @@ export default function Terminal({
         processNext();
       }
     },
-    [currentPath, commandHistory, onThemeChange, onGUISwitch, playExec, setSoundOn, portfolioData, lang, onLangChange]
+    [currentPath, commandHistory, onThemeChange, onGUISwitch, onOpenPath, playExec, setSoundOn, portfolioData, lang, onLangChange]
   );
 
   /* ── Mobile: navigate history ──────────────────────── */

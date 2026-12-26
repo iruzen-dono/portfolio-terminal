@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "Jules Zhou | Full-Stack & AI Agent Tooling",
     description:
       "Développeur full-stack et ingénieur en outils d'agents IA. Profil structuré et terminal interactif.",
-    creator: "@iruzen_dono",
+    creator: "@iruzendono",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
@@ -65,13 +65,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className={`${inter.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html
+      lang="fr"
+      data-scroll-behavior="smooth"
+      className={`${inter.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body className="font-sans antialiased">
+        <a href="#contenu" className="skip-link">
+          Aller au contenu
+        </a>
         <IntroCurtain />
         <noscript
           // No JS → the curtain would never leave: hide it (same for reduced motion, in CSS).

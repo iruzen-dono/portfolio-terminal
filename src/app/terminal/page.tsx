@@ -17,6 +17,23 @@ export const metadata: Metadata = {
   description:
     "Terminal interactif du portfolio de Jules Zhou : commandes, projets, contributions open source, CV.",
   alternates: { canonical: "https://portfolio-terminal-lake.vercel.app/terminal" },
+  openGraph: {
+    title: "Terminal — Jules Zhou",
+    description:
+      "Terminal interactif du portfolio de Jules Zhou : commandes, projets, contributions open source, CV.",
+    url: "https://portfolio-terminal-lake.vercel.app/terminal",
+    type: "website",
+    locale: "fr_FR",
+    siteName: "Jules Zhou",
+    images: [{ url: "/og-terminal.png", width: 1280, height: 640, alt: "Terminal — jules@portfolio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terminal — Jules Zhou",
+    description: "Terminal interactif du portfolio : commandes, projets, open source, CV.",
+    creator: "@iruzendono",
+    images: ["/og-terminal.png"],
+  },
 };
 
 interface TerminalPageProps {

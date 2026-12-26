@@ -86,7 +86,7 @@ export function IndexRail({ items }: { items: { id: string; label: string }[] })
             />
             <span
               className="font-mono text-[10px] tabular-nums transition-colors duration-200"
-              style={{ color: isActive ? ACCENT : "#a8a8a8" }}
+              style={{ color: isActive ? ACCENT : "#767676" }}
             >
               {String(i + 1).padStart(2, "0")}
             </span>

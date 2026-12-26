@@ -21,6 +21,8 @@ export interface CommandResult {
   soundToggle?: boolean; // toggle sound on/off
   newLang?: Lang;
   demoMode?: string[]; // queue of commands for auto-presentation
+  /** client-side navigation to an internal route (e.g. /projects/workless) */
+  openPath?: string;
 }
 
 /* ── ASCII banner ────────────────────────────────────── */
@@ -67,6 +69,7 @@ export const AVAILABLE_COMMANDS = [
   "about",
   "skills",
   "projects",
+  "case",
   "open",
   "experience",
   "contact",
@@ -141,6 +144,9 @@ export function executeCommand(
       return skillsCmd(data);
     case "projects":
       return projectsCmd(data);
+    case "case":
+    case "study":
+      return caseCmd(args[0], lang);
     case "open":
       return openCmd(args[0], data);
     case "contact":
@@ -282,6 +288,7 @@ function helpCmd(): CommandResult {
     ["/about", "Learn about me"],
     ["/skills", "View my technical skills"],
     ["/projects", "Browse my projects"],
+    ["/case <slug>", "Open a case study (/projects/…)"],
     ["/open <id>", "View project details"],
     ["/experience", "Work history"],
     ["/contact", "Get my contact info"],
@@ -500,6 +507,68 @@ function projectsCmd(portfolioData: PortfolioData): CommandResult {
         </div>
       </div>
     ),
+  };
+}
+
+const CASE_STUDIES = [
+  { slug: "workless", name: "Workless", fr: "moteur de workflow auto-hébergé", en: "self-hosted workflow engine" },
+  { slug: "xearn", name: "XEARN", fr: "micro-revenus en FCFA (Mobile Money)", en: "micro-earnings in FCFA (Mobile Money)" },
+  { slug: "deckhand", name: "Deckhand", fr: "slides éditoriales pour agents de code", en: "editorial slides for coding agents" },
+  { slug: "project-oracle", name: "Project Oracle", fr: "audit des AGENTS.md / CLAUDE.md", en: "AGENTS.md / CLAUDE.md audit" },
+];
+
+function caseCmd(slug?: string, lang: Lang = "fr"): CommandResult {
+  const isEn = lang === "en";
+  if (!slug) {
+    return {
+      output: (
+        <div className="animate-fade-in space-y-2 text-sm">
+          <p className="text-[var(--text)]">
+            {isEn ? "Case studies — type “case <slug>”:" : "Études de cas — tape « case <slug> » :"}
+          </p>
+          <ul className="space-y-1">
+            {CASE_STUDIES.map((c) => (
+              <li key={c.slug} className="text-[var(--text-dim)]">
+                <CommandLink command={`case ${c.slug}`} variant="success">
+                  {c.slug}
+                </CommandLink>
+                <span className="opacity-70"> — {isEn ? c.en : c.fr}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    };
+  }
+
+  const found = CASE_STUDIES.find((c) => c.slug === slug);
+  if (!found) {
+    return {
+      output: (
+        <p className="text-[var(--error)] text-sm">
+          case: unknown study “{slug}”. {isEn ? "Try" : "Essaie"}{" "}
+          <CommandLink command="/case" variant="success">
+            /case
+          </CommandLink>{" "}
+          {isEn ? "for the list." : "pour la liste."}
+        </p>
+      ),
+    };
+  }
+
+  return {
+    output: (
+      <p className="text-[var(--text)] text-sm">
+        {isEn ? "Opening" : "Ouverture de"} /projects/{found.slug} …{" "}
+        <a
+          href={`/projects/${found.slug}`}
+          className="text-[var(--text-secondary)] underline underline-offset-2 hover:text-[var(--text)]"
+        >
+          {found.name}
+        </a>
+      </p>
+    ),
+    openPath: `/projects/${found.slug}`,
   };
 }
 

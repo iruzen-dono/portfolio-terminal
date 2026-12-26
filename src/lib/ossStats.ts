@@ -115,10 +115,10 @@ export function topRepoNames(counts: Record<string, number>, n = 3): string[] {
     .map(([full]) => repoName(full));
 }
 
-export function measuredOn(iso: string): string {
+export function measuredOn(iso: string, locale = "fr-FR"): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("fr-FR", {
+  return d.toLocaleDateString(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",

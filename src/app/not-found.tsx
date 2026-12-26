@@ -15,7 +15,7 @@ export default function NotFound() {
   return (
     <>
       <Topbar />
-      <main className="relative flex min-h-[calc(100vh-52px)] items-center justify-center overflow-hidden px-5 py-16">
+      <main id="contenu" tabIndex={-1} className="relative flex min-h-[calc(100vh-52px)] items-center justify-center overflow-hidden px-5 py-16 outline-none">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[520px] overflow-hidden">
           <div className="bg-grid absolute inset-x-0 top-0 h-[520px] opacity-70" />
           <div className="bg-hero-glow absolute inset-x-0 top-0 h-[420px]" />
@@ -32,8 +32,8 @@ export default function NotFound() {
 
           <div className="mt-7 border-t border-white/[0.08] pt-5 font-mono text-[13px] leading-relaxed">
             <p className="text-zinc-300">
-              <span className="text-zinc-500">$</span> jules@portfolio{" "}
-              <span className="text-zinc-500">—</span> open /cette-page
+              <span className="text-zinc-400">$</span> jules@portfolio{" "}
+              <span className="text-zinc-400">—</span> open /cette-page
             </p>
             <p className="mt-1 text-zinc-400">open: no such file or directory</p>
           </div>

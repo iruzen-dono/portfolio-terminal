@@ -170,7 +170,8 @@ export default function Overview({ data, stats }: OverviewProps) {
     <ScrollProgress />
     <SectionSpy />
     <ClickSpark sparkColor="#d4d4d8" sparkSize={10} sparkRadius={16} sparkCount={8} duration={420} glow={0.35}>
-    <main id="top" className="relative overflow-hidden bg-[#09090b]">
+    <main id="contenu" tabIndex={-1} className="relative overflow-hidden bg-[#09090b] outline-none">
+      <span id="top" aria-hidden="true" className="absolute left-0 top-0" />
       <OverviewAtmosphere />
 
       <div className="relative mx-auto w-full max-w-[1080px] px-4 pb-10 sm:px-6">
@@ -309,11 +310,12 @@ export default function Overview({ data, stats }: OverviewProps) {
             <ProjectCard
               id="oracle"
               delay={0.05}
-              title="hermes-project-oracle"
+              title="Project Oracle"
               description="Outil Python / CI qui détecte le context drift : règles qu'un AGENTS.md affirme et que le dépôt contredit, puis génère le fichier manquant."
               stack={["Python", "CLI", "GitHub Actions", "PyPI"]}
               metrics={["0 dépendance", "28 langages", "PyPI"]}
               links={[
+                { label: "Étude de cas", href: "/projects/project-oracle" },
                 { label: "Repo", href: "https://github.com/iruzen-dono/project-oracle" },
                 { label: "PyPI", href: "https://pypi.org/project/project-oracle/" },
               ]}
@@ -340,6 +342,7 @@ export default function Overview({ data, stats }: OverviewProps) {
               stack={["HTML", "CSS", "JavaScript", "CLI", "PDF"]}
               metrics={["v0.5.0", "8 layouts", "0 dépendance"]}
               links={[
+                { label: "Étude de cas", href: "/projects/deckhand" },
                 { label: "Repo", href: "https://github.com/iruzen-dono/deckhand" },
                 { label: "Live", href: "https://iruzen-dono.github.io/deckhand/" },
               ]}

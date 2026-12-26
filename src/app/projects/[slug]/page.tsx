@@ -139,6 +139,98 @@ const STUDIES: Record<string, Study> = {
     stack: ["NestJS 11", "Next.js 15", "Prisma", "PostgreSQL", "Expo", "FedaPay", "Docker"],
     links: [{ label: "GitHub", href: "https://github.com/iruzen-dono/XEARN" }],
   },
+
+  deckhand: {
+    slug: "deckhand",
+    kicker: "Slides éditoriales pour agents de code · v0.5.0",
+    name: "Deckhand",
+    intro:
+      "Deckhand est la couche qui manque aux présentations générées par un agent : tu écris un petit fragment HTML par slide dans l'une des huit mises en page, le build assemble un fichier autonome (polices incluses, ~327 Ko, lisible hors ligne) puis exporte le PDF et un PNG 1600×900 par slide. Typographie, grille, accent et espacements sont déjà décidés — l'agent ne remplit que le contenu.",
+    image: "/projects/deckhand-cover.png",
+    imageWidth: 1280,
+    imageHeight: 640,
+    imageAlt:
+      "Bannière Deckhand : titre, promesse « editorial slides for coding agents », badges 8 mises en page / 3 thèmes / 0 dépendance et aperçu de slides empilées",
+    stats: [
+      { value: "8", label: "mises en page" },
+      { value: "3", label: "thèmes : paper, ink, night" },
+      { value: "0", label: "dépendance" },
+      { value: "v0.5.0", label: "version" },
+    ],
+    points: [
+      {
+        title: "Huit mises en page, zéro choix de style",
+        body: "cover, section, list, data, quote, two-col, full, end : l'agent choisit la mise en page selon la forme du contenu (une idée par slide, six lignes maximum, un seul accent) et n'a jamais à toucher au CSS.",
+      },
+      {
+        title: "Un fichier autonome en sortie",
+        body: "Un seul deck.html — polices Instrument Serif, Instrument Sans et JetBrains Mono embarquées en base64, grille 1600×900, marges 96 px — plus deck.pdf (une page par slide) et un PNG par slide, sans réseau ni dépendance.",
+      },
+      {
+        title: "Audit éditorial bloquant",
+        body: "deckhand audit vérifie la mise en page et le contrat éditorial : un défaut et le build échoue. C'est ce qui empêche l'agent de retomber sur le hero dégradé, les deux colonnes égales et l'emoji en guise d'icône.",
+      },
+      {
+        title: "Playground et API HTTP",
+        body: "Un serveur sans dépendance : playground navigateur (plan, aperçu live au ratio 1600×900, audit, plates) et API pour agents (build async, thèmes, images, ZIP), token en Bearer ou X-Deckhand-Token.",
+      },
+      {
+        title: "Skill et thèmes",
+        body: "deckhand install pose un SKILL.md pour Claude Code, Codex ou tout agent qui lit le format ; trois thèmes (paper, ink, night) et un seul accent, terracotta #b4451f — pas de dégradé, pas de verre, pas de glow.",
+      },
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Node 18+", "CLI", "PDF"],
+    links: [
+      { label: "GitHub", href: "https://github.com/iruzen-dono/deckhand" },
+      { label: "Démo live", href: "https://iruzen-dono.github.io/deckhand/" },
+    ],
+  },
+
+  "project-oracle": {
+    slug: "project-oracle",
+    kicker: "Audit de la documentation d'agents · v3, sur PyPI",
+    name: "Project Oracle",
+    intro:
+      "Project Oracle audite le fichier que lisent les agents de code. oracle-lint juge chaque règle d'un AGENTS.md contre le dépôt — contredite, bruit, ou vérifiée — et sort en erreur quand le fichier dérive ; oracle-scan et oracle-generate l'écrivent quand il n'existe pas encore, et oracle-check fait échouer la CI dès que le contexte ne correspond plus au code.",
+    image: "/projects/project-oracle.png",
+    imageWidth: 1280,
+    imageHeight: 640,
+    imageAlt:
+      "Bannière Project Oracle : titre, promesse et verdicts d'audit — contradicted / noise / verified — sur fond sombre avec accent ambre",
+    stats: [
+      { value: "5", label: "commandes CLI" },
+      { value: "28", label: "langages détectés" },
+      { value: "0", label: "dépendance" },
+      { value: "v3", label: "version, Python 3.11+" },
+    ],
+    points: [
+      {
+        title: "Trois verdicts, chacun prouvé par le dépôt",
+        body: "contredite : le script cité n'existe pas (scripts: build, lint, start) ; bruit : rien de vérifiable dans la règle ; vérifiée : package.json, manifeste d'outil ou fichier cité l'attestent. Une citation introduite par « add » ou « create » n'est pas comptée comme fausse.",
+      },
+      {
+        title: "Audite un fichier que tu n'as pas écrit",
+        body: "AGENTS.md copié d'un autre projet, CLAUDE.md laissé à l'abandon : oracle-lint sort en erreur au-delà d'un seuil de bruit (--max-noise 20, --strict), en JSON, avec un badge local sans service tiers.",
+      },
+      {
+        title: "Garde-fou CI",
+        body: "oracle-check relit le dépôt et échoue quand le contexte généré ne correspond plus ; l'action GitHub iruzen-dono/project-oracle@v3 tourne sans étape d'installation et accepte lint + max-noise.",
+      },
+      {
+        title: "Scanner : 28 langages, zéro secret",
+        body: "Frameworks multiples détectés, scripts npm avec leur commande réelle, variables d'env lues depuis .env.example (jamais le .env), git dé-identifié, monorepos sur 2 niveaux, node_modules et .venv ignorés pendant la marche — 0,30 s sur un fixture de 4 000 fichiers.",
+      },
+      {
+        title: "Génère sans écraser",
+        body: "Quatre modèles (AGENTS.md, CLAUDE.md, note Obsidian, tout en un) plus une interview d'intention et de pièges ; la régénération ne rafraîchit qu'entre les marqueurs oracle:start/end, le reste exige --force et garde un .bak.",
+      },
+    ],
+    stack: ["Python 3.11+", "stdlib", "CLI", "GitHub Actions", "PyPI"],
+    links: [
+      { label: "GitHub", href: "https://github.com/iruzen-dono/project-oracle" },
+      { label: "PyPI", href: "https://pypi.org/project/project-oracle/" },
+    ],
+  },
 };
 
 export function generateStaticParams() {
@@ -153,11 +245,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = STUDIES[slug];
   if (!study) return { title: "Projet — Jules Zhou" };
+  const url = `https://portfolio-terminal-lake.vercel.app/projects/${study.slug}`;
+  const description = study.intro.slice(0, 158);
   return {
     title: `${study.name} — étude de cas · Jules Zhou`,
-    description: study.intro.slice(0, 158),
-    alternates: {
-      canonical: `https://portfolio-terminal-lake.vercel.app/projects/${study.slug}`,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${study.name} — étude de cas · Jules Zhou`,
+      description,
+      url,
+      type: "article",
+      locale: "fr_FR",
+      siteName: "Jules Zhou",
+      images: [{ url: study.image, width: 1280, height: 640, alt: study.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${study.name} — étude de cas · Jules Zhou`,
+      description,
+      creator: "@iruzendono",
+      images: [study.image],
     },
   };
 }
@@ -173,11 +281,28 @@ export default async function ProjectStudyPage({
 
   const slugs = Object.keys(STUDIES);
   const next = STUDIES[slugs[(slugs.indexOf(slug) + 1) % slugs.length]];
+  const url = `https://portfolio-terminal-lake.vercel.app/projects/${study.slug}`;
+  const repo = study.links.find((l) => l.href.includes("github.com"));
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: study.name,
+    description: study.intro,
+    url,
+    codeRepository: repo ? repo.href : undefined,
+    programmingLanguage: study.stack,
+    keywords: study.stack.join(", "),
+    author: { "@type": "Person", name: "Jules Zhou", url: "https://portfolio-terminal-lake.vercel.app" },
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Topbar />
-      <main className="relative bg-[#09090b]">
+      <main id="contenu" tabIndex={-1} className="relative bg-[#09090b] outline-none">
         <StudyBackdrop />
         <StudyProgress />
         <div className="relative mx-auto w-full max-w-[880px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12">

@@ -72,7 +72,7 @@ export default function TerminalView({
         className="flex flex-col overflow-hidden bg-[#09090b] text-zinc-100"
       >
         <Topbar />
-        <div className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 sm:px-6 sm:pb-4 sm:pt-4">
+        <div id="contenu" tabIndex={-1} className="mx-auto flex min-h-0 w-full max-w-[1080px] flex-1 flex-col px-0 outline-none sm:px-6 sm:pb-4 sm:pt-4">
           <ClickSpark
             sparkColor="#d4d4d8"
             sparkSize={10}
@@ -85,6 +85,7 @@ export default function TerminalView({
           <Terminal
             onThemeChange={setTheme}
             onGUISwitch={() => router.push("/")}
+            onOpenPath={(path) => router.push(path)}
             lang={lang}
             onLangChange={setLang}
             onReady={handleReady}

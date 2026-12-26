@@ -622,3 +622,25 @@ body {
   .intro-bar { bottom: 40px; }
   .intro-status { min-width: 18ch; font-size: 9.5px; }
 }
+
+/* ── Skip link (keyboard: first tab stop) ────────────────── */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -64px;
+  z-index: 200;
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  border-radius: 9999px;
+  background: #fafafa;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #09090b;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 12px;
+}

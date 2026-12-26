@@ -16,7 +16,7 @@
    Everything is off under prefers-reduced-motion.
    ───────────────────────────────────────────────────── */
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useCalmMotion } from "@/lib/useCalmMotion";
@@ -180,6 +180,20 @@ export function DemoFrame({
   height: number;
 }) {
   const file = src.split("/").pop() ?? src;
+  const base = src.replace(/\.gif$/, "");
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  /* Autoplay by default; under prefers-reduced-motion the visitor presses play. */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.pause();
+      v.removeAttribute("autoplay");
+      v.controls = true;
+    }
+  }, []);
+
   return (
     <Reveal y={18}>
       <figure className="mt-4 overflow-hidden rounded-lg border border-white/[0.08] bg-[#111113]">
@@ -195,15 +209,24 @@ export function DemoFrame({
             rec
           </span>
         </div>
-        <img
-          src={src}
-          alt={alt}
+        {/* webm/mp4 (≈3× lighter than the gif), poster while it loads, gif fallback */}
+        <video
+          ref={videoRef}
+          className="block h-auto w-full"
           width={width}
           height={height}
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full"
-        />
+          poster={`${base}-poster.webp`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={alt}
+        >
+          <source src={`${base}.webm`} type="video/webm" />
+          <source src={`${base}.mp4`} type="video/mp4" />
+          <img src={src} alt={alt} width={width} height={height} className="block h-auto w-full" />
+        </video>
       </figure>
       <figcaption className="mt-2 font-mono text-[11px] leading-relaxed text-zinc-400">
         {caption}
