@@ -65,11 +65,12 @@
 .contact a:hover { color: var(--accent); border-color: var(--accent); }
 
 .seeking {
+  position: relative;
   margin-top: 28px;
-  border-left: 3px solid var(--accent);
-  padding: 10px 0 10px 16px;
+  padding: 10px 0 10px 19px;
   font-size: 15px;
   color: var(--ink);
+  text-wrap: pretty;
 }
 
 .seeking strong { font-weight: 700; }
@@ -103,6 +104,7 @@
   font-size: 15.5px;
   color: var(--ink-soft);
   max-width: 68ch;
+  text-wrap: pretty;
 }
 
 .figures {
@@ -136,6 +138,11 @@
 
 .section {
   margin-top: 44px;
+  scroll-margin-top: 24px;
+}
+
+.sectionHead {
+  margin-bottom: 20px;
 }
 
 .sectionTitle {
@@ -145,8 +152,12 @@
   color: var(--ink-faint);
   font-weight: 700;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--rule);
-  margin: 0 0 20px;
+  margin: 0;
+}
+
+.rule {
+  height: 1px;
+  background: var(--rule);
 }
 
 .item {
@@ -157,7 +168,9 @@
   border-bottom: 1px solid #f2f2f2;
 }
 
-.item:last-child { border-bottom: 0; }
+.row { display: block; }
+
+.row:last-child > .item { border-bottom: 0; }
 
 .itemMeta {
   font-size: 12.5px;
@@ -187,10 +200,14 @@
 }
 
 .skills {
+  font-size: 14.5px;
+}
+
+.skillRow {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 8px 20px;
-  font-size: 14.5px;
+  padding: 4px 0;
 }
 
 .skills dt { color: var(--ink-faint); font-size: 13px; padding-top: 2px; }
@@ -216,11 +233,12 @@
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .figure:nth-child(2) { border-right: 0; }
   .figure:nth-child(3), .figure:nth-child(4) { border-top: 1px solid var(--rule); }
-  .item, .skills { grid-template-columns: 1fr; gap: 6px; }
+  .item, .skillRow { grid-template-columns: 1fr; gap: 6px; }
 }
 
 @media print {
   .topbar, .actions { display: none; }
+  .sectionHead { margin-bottom: 10px; }
   .sheet { max-width: none; padding: 0; }
   .page { font-size: 11pt; }
   .item { break-inside: avoid; }

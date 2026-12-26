@@ -491,3 +491,17 @@ body {
     animation: none;
   }
 }
+
+/* Print: motion components render initial states inline (opacity 0, translate…)
+   → force anything inside .print-reset visible on paper. */
+@media print {
+  .print-reset,
+  .print-reset * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

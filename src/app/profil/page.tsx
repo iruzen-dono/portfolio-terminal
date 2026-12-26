@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import s from "./profil.module.css";
 import { byRepoLine, getOssStats, measuredOn, topRepoNames, type OssStats } from "@/lib/ossStats";
+import Reveal from "@/components/Reveal";
+import WordsRise from "@/components/WordsRise";
+import { AccentBar, Figure, IndexRail, RuleDraw, SheetProgress, SkillRow } from "./ProfilMotion";
 
 export const metadata: Metadata = {
   title: "Profil — Jules Zhou, étudiant IA & Big Data, développeur full-stack",
@@ -13,6 +16,13 @@ export const metadata: Metadata = {
 const EMAIL = "juleszhou01@gmail.com";
 const PHONE = "+228 70 41 88 80";
 const GITHUB = "https://github.com/iruzen-dono";
+
+const INDEX = [
+  { id: "projets", label: "Projets" },
+  { id: "open-source", label: "Open source" },
+  { id: "competences", label: "Compétences" },
+  { id: "formation", label: "Formation" },
+];
 
 function buildFigures(stats: OssStats) {
   return [
@@ -116,7 +126,9 @@ export default async function Profil() {
   const topMerged = topRepoNames(stats.merged_by_repo, 3).join(", ");
 
   return (
-    <main className={s.page}>
+    <main className={`${s.page} print-reset`}>
+      <SheetProgress />
+      <IndexRail items={INDEX} />
       <div className={s.sheet}>
         <nav className={s.topbar}>
           <span>Profil · CV</span>
@@ -127,143 +139,178 @@ export default async function Profil() {
         </nav>
 
         <header>
-          <h1 className={s.name}>Jules Zhou</h1>
-          <p className={s.role}>
-            Étudiant en licence Intelligence Artificielle &amp; Big Data · développeur full-stack
-          </p>
-          <div className={s.contact}>
-            <span>Lomé, Togo</span>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a>
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-              github.com/iruzen-dono
-            </a>
-          </div>
+          <h1 className={s.name}>
+            <WordsRise text="Jules Zhou" delay={0.05} stagger={0.1} />
+          </h1>
+          <Reveal mount delay={0.22} y={10}>
+            <p className={s.role}>
+              Étudiant en licence Intelligence Artificielle &amp; Big Data · développeur full-stack
+            </p>
+          </Reveal>
+          <Reveal mount delay={0.3} y={10}>
+            <div className={s.contact}>
+              <span>Lomé, Togo</span>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`}>{PHONE}</a>
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+                github.com/iruzen-dono
+              </a>
+            </div>
+          </Reveal>
 
-          <p className={s.seeking}>
-            <strong>Recherche de stage</strong> — période et durée à convenir avec l&apos;établissement.
-            Disponible sur place à Lomé ou à distance.
-          </p>
+          <Reveal mount delay={0.38} y={10}>
+            <p className={s.seeking}>
+              <AccentBar />
+              <strong>Recherche de stage</strong> — période et durée à convenir avec l&apos;établissement.
+              Disponible sur place à Lomé ou à distance.
+            </p>
+          </Reveal>
 
-          <div className={s.actions}>
-            <a className={`${s.btn} ${s.btnSolid}`} href="/resume.pdf" download>
-              Télécharger le CV (PDF, 1 page)
-            </a>
-            <a className={s.btn} href="/resume-en.pdf" download>
-              CV en anglais
-            </a>
-            <a className={s.btn} href={GITHUB} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </div>
+          <Reveal mount delay={0.46} y={10}>
+            <div className={s.actions}>
+              <a className={`${s.btn} ${s.btnSolid}`} href="/resume.pdf" download>
+                Télécharger le CV (PDF, 1 page)
+              </a>
+              <a className={s.btn} href="/resume-en.pdf" download>
+                CV en anglais
+              </a>
+              <a className={s.btn} href={GITHUB} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </div>
+          </Reveal>
 
-          <p className={s.summary}>
-            Je développe des outils open source pour agents IA en Python — Workless, Project Oracle,
-            memory-vault — et des applications web de bout en bout : base de données, API,
-            interface. J&apos;écris le code avec des assistants IA, puis je relis, teste et corrige
-            jusqu&apos;à ce que ça tourne. Côté open source,
-            {" "}{stats.prs.external_merged} pull requests ont été mergées dans {stats.prs.merged_external_repos} des {stats.prs.external_repos} dépôts externes auxquels j&apos;ai
-            contribué, sur {stats.prs.external} envoyées — dont {topMerged} : à chaque fois une correction ciblée, un test de non-régression et la
-            justification du correctif dans le fil de revue.
-          </p>
+          <Reveal mount delay={0.54} y={10}>
+            <p className={s.summary}>
+              Je développe des outils open source pour agents IA en Python — Workless, Project Oracle,
+              memory-vault — et des applications web de bout en bout : base de données, API,
+              interface. J&apos;écris le code avec des assistants IA, puis je relis, teste et corrige
+              jusqu&apos;à ce que ça tourne. Côté open source,
+              {" "}{stats.prs.external_merged} pull requests ont été mergées dans {stats.prs.merged_external_repos} des {stats.prs.external_repos} dépôts externes auxquels j&apos;ai
+              contribué, sur {stats.prs.external} envoyées — dont {topMerged} : à chaque fois une correction ciblée, un test de non-régression et la
+              justification du correctif dans le fil de revue.
+            </p>
+          </Reveal>
 
           <div className={s.figures}>
-            {figures.map((f) => (
-              <div key={f.label} className={s.figure}>
-                <div className={s.figureValue}>{f.value}</div>
-                <div className={s.figureLabel}>{f.label}</div>
-              </div>
+            {figures.map((f, i) => (
+              <Figure
+                key={f.label}
+                value={f.value}
+                label={f.label}
+                className={s.figure}
+                valueClassName={s.figureValue}
+                labelClassName={s.figureLabel}
+                delay={i * 0.07}
+              />
             ))}
           </div>
         </header>
 
-        <section className={s.section}>
-          <h2 className={s.sectionTitle}>Projets</h2>
-          {projects.map((p) => (
-            <article key={p.title} className={s.item}>
-              <div className={s.itemMeta}>{p.period}</div>
-              <div>
-                <h3 className={s.itemTitle}>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer">
-                    {p.title}
-                  </a>
-                </h3>
-                <p className={s.itemBody}>{p.body}</p>
-                <p className={s.tags}>{p.tags}</p>
-              </div>
-            </article>
+        <section id="projets" className={s.section}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Projets</h2>
+            <RuleDraw className={s.rule} />
+          </div>
+          {projects.map((p, i) => (
+            <Reveal key={p.title} className={s.row} delay={Math.min(i, 5) * 0.05} y={14}>
+              <article className={s.item}>
+                <div className={s.itemMeta}>{p.period}</div>
+                <div>
+                  <h3 className={s.itemTitle}>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                    </a>
+                  </h3>
+                  <p className={s.itemBody}>{p.body}</p>
+                  <p className={s.tags}>{p.tags}</p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </section>
 
 
-        <section className={s.section}>
-          <h2 className={s.sectionTitle}>Contributions open source</h2>
-          <article className={s.item}>
-            <div className={s.itemMeta}>{stats.prs.external} PR · {stats.prs.external_merged} mergées</div>
-            <div>
-              <p className={s.itemBody}>
-                {stats.prs.external_repos} dépôts externes, {stats.prs.merged_external_repos} avec au moins une PR mergée. Correctifs ciblés, chacun avec un
-                test de non-régression et la justification mesurée dans le fil de revue.
-              </p>
-              <p className={s.tags}>{mergedLine}</p>
-              <p className={s.tags}>
-                {stats.prs.external_open > 0
-                  ? `En cours de revue : ${queueLine}`
-                  : "Aucune PR externe en attente."}
-              </p>
-              <p className={s.tags}>
-                Mesuré le {measuredOn(stats.generated_at)} — chiffres régénérés chaque jour depuis l&apos;API GitHub.
-              </p>
-            </div>
-          </article>
+        <section id="open-source" className={s.section}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Contributions open source</h2>
+            <RuleDraw className={s.rule} />
+          </div>
+          <Reveal className={s.row} y={14}>
+            <article className={s.item}>
+              <div className={s.itemMeta}>{stats.prs.external} PR · {stats.prs.external_merged} mergées</div>
+              <div>
+                <p className={s.itemBody}>
+                  {stats.prs.external_repos} dépôts externes, {stats.prs.merged_external_repos} avec au moins une PR mergée. Correctifs ciblés, chacun avec un
+                  test de non-régression et la justification mesurée dans le fil de revue.
+                </p>
+                <p className={s.tags}>{mergedLine}</p>
+                <p className={s.tags}>
+                  {stats.prs.external_open > 0
+                    ? `En cours de revue : ${queueLine}`
+                    : "Aucune PR externe en attente."}
+                </p>
+                <p className={s.tags}>
+                  Mesuré le {measuredOn(stats.generated_at)} — chiffres régénérés chaque jour depuis l&apos;API GitHub.
+                </p>
+              </div>
+            </article>
+          </Reveal>
         </section>
 
-        <section className={s.section}>
-          <h2 className={s.sectionTitle}>Compétences</h2>
+        <section id="competences" className={s.section}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Compétences</h2>
+            <RuleDraw className={s.rule} />
+          </div>
           <dl className={s.skills}>
-            {skills.map(([label, detail]) => (
-              <div key={label} style={{ display: "contents" }}>
-                <dt>{label}</dt>
-                <dd>{detail}</dd>
-              </div>
+            {skills.map(([label, detail], i) => (
+              <SkillRow key={label} term={label} desc={detail} className={s.skillRow} delay={i * 0.06} />
             ))}
           </dl>
         </section>
 
-        <section className={s.section}>
-          <h2 className={s.sectionTitle}>Formation</h2>
-          {education.map((e) => (
-            <article key={e.title} className={s.item}>
-              <div className={s.itemMeta}>{e.period}</div>
-              <div>
-                <h3 className={s.itemTitle}>{e.title}</h3>
-                <p className={s.itemBody}>
-                  {e.org}
-                  {e.body ? " — " + e.body : ""}
-                </p>
-              </div>
-            </article>
+        <section id="formation" className={s.section}>
+          <div className={s.sectionHead}>
+            <h2 className={s.sectionTitle}>Formation</h2>
+            <RuleDraw className={s.rule} />
+          </div>
+          {education.map((e, i) => (
+            <Reveal key={e.title} className={s.row} delay={i * 0.06} y={14}>
+              <article className={s.item}>
+                <div className={s.itemMeta}>{e.period}</div>
+                <div>
+                  <h3 className={s.itemTitle}>{e.title}</h3>
+                  <p className={s.itemBody}>
+                    {e.org}
+                    {e.body ? " — " + e.body : ""}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </section>
 
-        <footer className={s.foot}>
-          <span>
-            Contact : <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · {PHONE}
-          </span>
-          <span>
-            <a href="/resume.pdf" download>
-              CV (FR)
-            </a>{" "}
-            ·{" "}
-            <a href="/resume-en.pdf" download>
-              CV (EN)
-            </a>{" "}
-            ·{" "}
-            <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </span>
-        </footer>
+        <Reveal y={10}>
+          <footer className={s.foot}>
+            <span>
+              Contact : <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · {PHONE}
+            </span>
+            <span>
+              <a href="/resume.pdf" download>
+                CV (FR)
+              </a>{" "}
+              ·{" "}
+              <a href="/resume-en.pdf" download>
+                CV (EN)
+              </a>{" "}
+              ·{" "}
+              <a href={GITHUB} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </span>
+          </footer>
+        </Reveal>
       </div>
     </main>
   );
