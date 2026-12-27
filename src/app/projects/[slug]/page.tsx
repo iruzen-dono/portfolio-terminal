@@ -197,6 +197,15 @@ const STUDIES: Record<string, Study> = {
     imageHeight: 640,
     imageAlt:
       "Bannière Project Oracle : titre, promesse et verdicts d'audit — contradicted / noise / verified — sur fond sombre avec accent ambre",
+    demo: {
+      src: "/projects/project-oracle-demo.gif",
+      alt:
+        "Démonstration d'oracle-lint : trois règles contredites par le dépôt et deux règles invérifiables signalées dans un vrai AGENTS.md, une vérifiée, sortie 1",
+      caption:
+        "Run réel, non édité : oracle-lint sur un AGENTS.md qui avait dérivé — trois règles contredites par le dépôt, deux invérifiables, une vérifiée, exit 1.",
+      width: 780,
+      height: 474,
+    },
     stats: [
       { value: "5", label: "commandes CLI" },
       { value: "28", label: "langages détectés" },
