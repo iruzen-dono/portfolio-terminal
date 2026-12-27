@@ -182,17 +182,17 @@ export function DemoFrame({
   const file = src.split("/").pop() ?? src;
   const base = src.replace(/\.gif$/, "");
   const videoRef = useRef<HTMLVideoElement>(null);
+  const calm = useCalmMotion();
 
   /* Autoplay by default; under prefers-reduced-motion the visitor presses play. */
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (calm) {
       v.pause();
-      v.removeAttribute("autoplay");
       v.controls = true;
     }
-  }, []);
+  }, [calm]);
 
   return (
     <Reveal y={18}>
@@ -216,7 +216,8 @@ export function DemoFrame({
           width={width}
           height={height}
           poster={`${base}-poster.webp`}
-          autoPlay
+          autoPlay={!calm}
+          controls={calm}
           muted
           loop
           playsInline
