@@ -27,6 +27,8 @@ import {
 
 interface Study {
   slug: string;
+  /** Flagship project — gets the « Projet principal » badge on its study page. */
+  featured?: boolean;
   kicker: string;
   name: string;
   intro: string;
@@ -44,6 +46,7 @@ interface Study {
 const STUDIES: Record<string, Study> = {
   workless: {
     slug: "workless",
+    featured: true,
     kicker: "Moteur de workflow auto-hébergé · v1.0.0, API gelée",
     name: "Workless",
     intro:
@@ -52,7 +55,7 @@ const STUDIES: Record<string, Study> = {
     imageWidth: 2560,
     imageHeight: 1280,
     imageAlt:
-      "Bannière Workless : titre, promesse, badges 627 tests / 78 routes et schéma de workflow webhook → transform → slack / http_request",
+      "Bannière Workless : titre, promesse, badges 635 tests / 79 routes et schéma de workflow webhook → transform → slack / http_request",
     demo: {
       src: "/projects/workless-demo.gif",
       alt:
@@ -63,9 +66,9 @@ const STUDIES: Record<string, Study> = {
       height: 562,
     },
     stats: [
-      { value: "78", label: "routes HTTP" },
+      { value: "635", label: "tests (2 683 assertions)" },
+      { value: "79", label: "routes HTTP" },
       { value: "22", label: "types d'étapes" },
-      { value: "8", label: "templates" },
       { value: "v1.0.0", label: "API gelée — 23 déc. 2026" },
     ],
     points: [
@@ -79,7 +82,7 @@ const STUDIES: Record<string, Study> = {
       },
       {
         title: "API et sécurité",
-        body: "78 routes HTTP, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
+        body: "79 routes HTTP, 635 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
       },
       {
         title: "Exploitation",
@@ -324,6 +327,16 @@ export default async function ProjectStudyPage({
           </Link>
 
           <header className="pt-8 sm:pt-10">
+            {study.featured && (
+              <Reveal mount delay={0.02} y={6}>
+                <p className="mb-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-300">
+                    <span aria-hidden="true" className="inline-block h-1 w-1 rounded-full bg-zinc-50" />
+                    Projet principal
+                  </span>
+                </p>
+              </Reveal>
+            )}
             <Reveal mount delay={0.04} y={8}>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em]">
                 <ShinyText duration={3.4} repeatDelay={1.4} spread={2.2}>

@@ -23,6 +23,7 @@ export const metadata: Metadata = {
     "Développeur full-stack et ingénieur en outils d'agents IA — Lomé, Togo. Vue structurée du profil, projets open source et terminal interactif.",
   keywords: [
     "portfolio", "développeur", "full-stack", "react", "nextjs",
+    "workless", "workflow engine", "laravel",
     "typescript", "python", "nestjs", "kotlin", "java",
     "ai agents", "llm tooling", "mcp", "pypi", "open source",
     "togo", "lome", "jules zhou", "developer", "terminal",

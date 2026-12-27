@@ -1,4 +1,5 @@
 import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubMark } from "./icons";
 import SpotlightCard from "./SpotlightCard";
@@ -198,6 +199,16 @@ export default function Overview({ data, stats }: OverviewProps) {
             Outils open source pour agents IA (Python, PyPI) et applications web de bout en
             bout — React, Next.js, Laravel, PostgreSQL.
           </p>
+          <p className="mt-2 max-w-[680px] text-[14px] leading-relaxed text-zinc-400">
+            <span className="text-zinc-300">Projet principal :</span>{" "}
+            <Link
+              href="/projects/workless"
+              className="font-medium text-zinc-100 underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70"
+            >
+              Workless
+            </Link>{" "}
+            — moteur de workflow auto-hébergé, 635 tests, API v1.0.0.
+          </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
             <span className="inline-flex items-center gap-2 text-zinc-300">
@@ -287,7 +298,13 @@ export default function Overview({ data, stats }: OverviewProps) {
               className="group flex scroll-mt-28 flex-col gap-6 p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:col-span-2 sm:p-6 lg:flex-row lg:items-stretch lg:gap-8"
             >
               <div className="flex flex-1 flex-col">
-                <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">Workless</h3>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h3 className="text-[17px] font-medium tracking-tight text-zinc-50">Workless</h3>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] px-2 py-[3px] font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300">
+                    <span aria-hidden="true" className="inline-block h-1 w-1 rounded-full bg-zinc-50" />
+                    Projet principal
+                  </span>
+                </div>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-400">
                   Moteur d&apos;orchestration open source auto-hébergé : chaque exécution garde la
                   trace de l&apos;étape où elle s&apos;est arrêtée — avec son entrée et sa
@@ -295,7 +312,7 @@ export default function Overview({ data, stats }: OverviewProps) {
                 </p>
                 <StackLine stack={["Laravel 13", "Next.js 16", "PostgreSQL", "Redis", "Tauri 2"]} />
                 <CardFooter
-                  metrics={["v1.0.0", "78 routes HTTP", "22 types d'étapes"]}
+                  metrics={["635 tests", "79 routes HTTP", "22 types d'étapes", "v1.0.0"]}
                   links={[
                     { label: "Étude de cas", href: "/projects/workless" },
                     { label: "Repo", href: "https://github.com/iruzen-dono/workless" },

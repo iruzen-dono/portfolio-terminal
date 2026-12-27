@@ -78,8 +78,9 @@ export const FR: ProfilCopy = {
   },
   actions: { primary: "Télécharger le CV (PDF, 1 page)", secondary: "CV en anglais" },
   summary: ({ merged, mergedRepos, repos, sent, topMerged }) =>
-    `Je développe des outils open source pour agents IA en Python — Workless, Project Oracle, ` +
-    `memory-vault — et des applications web de bout en bout : base de données, API, ` +
+    `Mon plus grand projet est Workless, un moteur de workflow auto-hébergé (Laravel 13 + ` +
+    `Next.js 16) ; je développe aussi des outils open source en Python pour agents IA — ` +
+    `Project Oracle, memory-vault — et des applications web de bout en bout : base de données, API, ` +
     `interface. J'écris le code avec des assistants IA, puis je relis, teste et corrige ` +
     `jusqu'à ce que ça tourne. Côté open source, ${merged} pull requests ont été mergées dans ` +
     `${mergedRepos} des ${repos} dépôts externes auxquels j'ai contribué, sur ${sent} envoyées — ` +
@@ -104,6 +105,14 @@ export const FR: ProfilCopy = {
     education: "Formation",
   },
   projects: [
+    {
+      title: "Workless",
+      href: GITHUB + "/workless",
+      period: "2026 — en cours",
+      body:
+        "Moteur de workflow auto-hébergé : dispatcher DAG avec rejeu depuis l'étape en échec, builder visuel, 22 types d'étapes, 79 routes API, 635 tests, clients web et desktop Tauri. Une alternative auditable à Zapier, Make ou n8n.",
+      tags: "Laravel 13 · Next.js 16 · PostgreSQL · Redis · Tauri 2",
+    },
     {
       title: "Hermes — agent IA personnel",
       href: GITHUB + "/hermes-plugin-gen",
@@ -135,14 +144,6 @@ export const FR: ProfilCopy = {
       body:
         "Format et outil qui empaquettent une session d'agent IA en un fichier de contexte portable, réutilisable d'un modèle et d'une machine à l'autre.",
       tags: "Python · PyPI · 13 commandes",
-    },
-    {
-      title: "Workless",
-      href: GITHUB + "/workless",
-      period: "2026 — en cours",
-      body:
-        "Moteur d'automatisation auto-hébergé : éditeur visuel, exécution de graphes de tâches, webhooks et ordonnancement — une alternative installable à Zapier ou Make.",
-      tags: "Laravel 13 · Next.js 16 · PostgreSQL",
     },
     {
       title: "Deckhand",
@@ -212,7 +213,8 @@ export const EN: ProfilCopy = {
   },
   actions: { primary: "Download the CV (PDF, 1 page)", secondary: "CV in French" },
   summary: ({ merged, mergedRepos, repos, sent, topMerged }) =>
-    `I build open-source tools for AI agents in Python — Workless, Project Oracle, memory-vault — ` +
+    `My largest project is Workless, a self-hosted workflow engine (Laravel 13 + Next.js 16); ` +
+    `I also build open-source tools in Python for AI agents — Project Oracle, memory-vault — ` +
     `and end-to-end web applications: database, API, interface. I write code with AI assistants, ` +
     `then review, test and fix it until it runs. On the open-source side, ${merged} pull requests ` +
     `were merged into ${mergedRepos} of the ${repos} external repositories I contributed to, out ` +
@@ -237,6 +239,14 @@ export const EN: ProfilCopy = {
     education: "Education",
   },
   projects: [
+    {
+      title: "Workless",
+      href: GITHUB + "/workless",
+      period: "2026 — ongoing",
+      body:
+        "Self-hosted workflow engine: DAG dispatcher that replays from the failed step, visual builder, 22 step types, 79 API routes, 635 tests, web and Tauri desktop clients. An auditable alternative to Zapier, Make or n8n.",
+      tags: "Laravel 13 · Next.js 16 · PostgreSQL · Redis · Tauri 2",
+    },
     {
       title: "Hermes — personal AI agent",
       href: GITHUB + "/hermes-plugin-gen",
@@ -268,14 +278,6 @@ export const EN: ProfilCopy = {
       body:
         "Format and tool that pack an agent session into a portable context file, reusable across models and machines.",
       tags: "Python · PyPI · 13 commands",
-    },
-    {
-      title: "Workless",
-      href: GITHUB + "/workless",
-      period: "2026 — ongoing",
-      body:
-        "Self-hosted automation engine: visual editor, task-graph execution, webhooks and scheduling — an installable alternative to Zapier or Make.",
-      tags: "Laravel 13 · Next.js 16 · PostgreSQL",
     },
     {
       title: "Deckhand",
