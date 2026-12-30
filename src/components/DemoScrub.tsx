@@ -27,7 +27,7 @@ export interface DemoScrubProps {
 function PlainDemo(props: DemoScrubProps) {
   const { src, alt, caption, width, height } = props;
   return (
-    <section aria-labelledby="demo-titre" className="mt-14">
+    <section aria-labelledby="demo-titre" className="mt-14 print-hide">
       <SectionLabel id="demo-titre">En mouvement</SectionLabel>
       <DemoFrame src={src} alt={alt} caption={caption} width={width} height={height} />
     </section>
@@ -64,7 +64,7 @@ function ScrubbedDemo({ src, alt, caption, width, height, steps }: DemoScrubProp
     <section
       ref={wrapRef}
       aria-labelledby="demo-titre"
-      className="relative mt-14"
+      className="print-hide relative mt-14"
       style={{ height: `${steps.length * 46 + 60}vh` }}
     >
       <div className="sticky top-0 flex h-screen flex-col justify-center pb-8 pt-16">

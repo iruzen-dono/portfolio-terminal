@@ -320,7 +320,7 @@ export default async function ProjectStudyPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Topbar />
-      <main id="contenu" tabIndex={-1} className="relative bg-[#09090b] outline-none">
+      <main id="contenu" tabIndex={-1} className="print-reset relative bg-[#09090b] outline-none">
         <StudyBackdrop />
         <StudyProgress />
         <div className="relative mx-auto w-full max-w-[880px] px-4 pb-16 pt-8 sm:px-6 sm:pt-12">

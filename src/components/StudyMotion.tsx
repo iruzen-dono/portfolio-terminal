@@ -37,7 +37,7 @@ export function StudyProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-zinc-50"
+      className="print-hide pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-zinc-50"
       style={{ scaleX }}
     />
   );
@@ -51,7 +51,7 @@ export function StudyBackdrop() {
   const gridOpacity = useTransform(scrollY, [0, 800], [1, 0.25]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[620px] overflow-hidden">
+    <div aria-hidden="true" className="print-hide pointer-events-none absolute inset-x-0 top-0 h-[620px] overflow-hidden">
       <motion.div
         className="bg-grid absolute inset-x-0 top-0 h-[560px]"
         style={reduce ? undefined : { y, opacity: gridOpacity }}
@@ -114,6 +114,7 @@ export function CoverFrame({
         width={width}
         height={height}
         decoding="async"
+        fetchPriority="high"
         className="block h-auto w-full will-change-transform"
         style={reduce ? undefined : { y, scale: 1.07 }}
       />
@@ -275,7 +276,7 @@ export function StackChips({ items }: { items: string[] }) {
       {items.map((item, i) => (
         <motion.li
           key={item}
-          className="rounded-full border border-white/[0.1] bg-[#111113] px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+          className="rounded-full border border-white/[0.1] bg-[#111113] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors duration-200 hover:border-white/[0.24] hover:text-zinc-50"
           initial={reduce ? undefined : { opacity: 0, y: 8 }}
           whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -295,7 +296,7 @@ export function NextStudy({ slug, name, kicker }: { slug: string; name: string; 
       padding={70}
       magnetStrength={1.5}
       maxOffset={12}
-      wrapperClassName="mt-16 block"
+      wrapperClassName="mt-16 block print-hide"
       innerClassName="block"
       style={{ display: "block" }}
     >
@@ -329,7 +330,7 @@ export function NameBand({ name }: { name: string }) {
   if (reduce) return null;
   const word = name.toUpperCase();
   return (
-    <div aria-hidden="true" className="relative mt-14 border-y border-white/[0.07] py-4">
+    <div aria-hidden="true" className="print-hide relative mt-14 border-y border-white/[0.07] py-4">
       <ScrollVelocity
         texts={[word, word]}
         velocity={38}

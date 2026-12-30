@@ -663,3 +663,40 @@ body {
     animation: none !important;
   }
 }
+
+/* ── Typo : pas de veuves ni d'orphelines ─────────────────── */
+p, li, blockquote, dd, figcaption {
+  text-wrap: pretty;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* ── Print — études de cas : le papier est blanc, le site est noir ──
+   On masque le chrome (topbar, fond, barre de progression, démo, bandeau,
+   projet suivant) et on repasse le texte en encre. */
+@media print {
+  header.sticky,
+  .print-hide {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  main.print-reset {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  main.print-reset * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #d4d4d8 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+  main.print-reset img,
+  main.print-reset video {
+    max-width: 100% !important;
+  }
+}
