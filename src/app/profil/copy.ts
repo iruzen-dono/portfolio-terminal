@@ -110,7 +110,7 @@ export const FR: ProfilCopy = {
       href: GITHUB + "/workless",
       period: "2026 — en cours",
       body:
-        "Moteur de workflow auto-hébergé : dispatcher DAG avec rejeu depuis l'étape en échec, builder visuel, 22 types d'étapes, 81 routes API, 644 tests, clients web et desktop Tauri. Une alternative auditable à Zapier, Make ou n8n.",
+        "Moteur de workflow auto-hébergé : dispatcher DAG avec rejeu depuis l'étape en échec, builder visuel, 22 types d'étapes, 87 routes API, 656 tests, clients web et desktop Tauri. Une alternative auditable à Zapier, Make ou n8n.",
       tags: "Laravel 13 · Next.js 16 · PostgreSQL · Redis · Tauri 2",
     },
     {
@@ -244,7 +244,7 @@ export const EN: ProfilCopy = {
       href: GITHUB + "/workless",
       period: "2026 — ongoing",
       body:
-        "Self-hosted workflow engine: DAG dispatcher that replays from the failed step, visual builder, 22 step types, 81 API routes, 644 tests, web and Tauri desktop clients. An auditable alternative to Zapier, Make or n8n.",
+        "Self-hosted workflow engine: DAG dispatcher that replays from the failed step, visual builder, 22 step types, 87 API routes, 656 tests, web and Tauri desktop clients. An auditable alternative to Zapier, Make or n8n.",
       tags: "Laravel 13 · Next.js 16 · PostgreSQL · Redis · Tauri 2",
     },
     {

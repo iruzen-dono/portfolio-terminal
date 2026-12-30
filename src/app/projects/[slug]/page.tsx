@@ -48,7 +48,7 @@ const STUDIES: Record<string, Study> = {
   workless: {
     slug: "workless",
     featured: true,
-    kicker: "Moteur de workflow auto-hébergé · v1.2.8",
+    kicker: "Moteur de workflow auto-hébergé · v1.2.9",
     name: "Workless",
     intro:
       "Workless est un moteur d'orchestration open source que l'on héberge soi-même. Chaque exécution enregistre la définition exacte qu'elle a utilisée et l'étape où elle s'est arrêtée — avec son entrée et sa tentative — pour repartir de cette étape au lieu de rejouer tout le workflow. Une alternative auditable à Zapier, Make ou n8n.",
@@ -56,7 +56,7 @@ const STUDIES: Record<string, Study> = {
     imageWidth: 2560,
     imageHeight: 1280,
     imageAlt:
-      "Bannière Workless : titre, promesse, badges 644 tests / 81 routes et schéma de workflow webhook → transform → slack / http_request",
+      "Bannière Workless : titre, promesse, badges 656 tests / 87 routes et schéma de workflow webhook → transform → slack / http_request",
     demo: {
       src: "/projects/workless-demo.gif",
       alt:
@@ -68,10 +68,10 @@ const STUDIES: Record<string, Study> = {
       steps: ["Connexion", "Tableau de bord", "Workflows", "Builder", "Exécutions", "Détail d'un run", "Analytique"],
     },
     stats: [
-      { value: "644", label: "tests (2 703 assertions)" },
-      { value: "79", label: "routes HTTP" },
+      { value: "656", label: "tests (2 743 assertions)" },
+      { value: "87", label: "routes HTTP" },
       { value: "22", label: "types d'étapes" },
-      { value: "v1.2.8", label: "dernière release — 30 déc. 2026" },
+      { value: "v1.2.9", label: "dernière release — 30 déc. 2026" },
     ],
     points: [
       {
@@ -84,11 +84,15 @@ const STUDIES: Record<string, Study> = {
       },
       {
         title: "API et sécurité",
-        body: "81 routes HTTP, 644 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
+        body: "87 routes HTTP, 656 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
       },
       {
         title: "Exploitation",
         body: "Alertes de panne et seuils par workflow, santé des planifications, épinglage d'exécutions, sauvegarde/restauration (dump + APP_KEY), Prometheus et Alertmanager. PHPStan niveau 5, Pint, 9 jobs CI.",
+      },
+      {
+        title: "Espaces & membres",
+        body: "Un admin invite un compte existant par e-mail, change son rôle (admin ou member) ou le retire — l'espace garde toujours au moins un admin (422 sur le dernier). Chaque utilisateur a un current_workspace_id et un sélecteur d'espace quand il en a plusieurs. Mot de passe oublié : /forgot-password + /reset-password, lien à usage unique (60 min), toutes les sessions révoquées.",
       },
       {
         title: "Deux clients",
