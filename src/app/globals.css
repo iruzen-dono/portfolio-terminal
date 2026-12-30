@@ -644,3 +644,22 @@ body {
 .skip-link:focus {
   top: 12px;
 }
+
+/* ── View transitions — shared-element : titre de carte → h1 d'étude ──
+   React 19.3 <ViewTransition name="study-title-…"> ; sans support navigateur,
+   la navigation se fait normalement (aucune animation). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

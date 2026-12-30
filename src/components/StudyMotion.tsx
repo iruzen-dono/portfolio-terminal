@@ -16,7 +16,7 @@
    Everything is off under prefers-reduced-motion.
    ───────────────────────────────────────────────────── */
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, ViewTransition } from "react";
 import Link from "next/link";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useCalmMotion } from "@/lib/useCalmMotion";
@@ -307,7 +307,9 @@ export function NextStudy({ slug, name, kicker }: { slug: string; name: string; 
           <span className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-400">
             Projet suivant
           </span>
-          <span className="mt-1.5 block text-[22px] font-semibold tracking-tight text-zinc-50">{name}</span>
+          <span className="mt-1.5 block text-[22px] font-semibold tracking-tight text-zinc-50">
+            <ViewTransition name={`study-title-${slug}`}>{name}</ViewTransition>
+          </span>
           <span className="mt-1 block truncate text-[12.5px] text-zinc-400">{kicker}</span>
         </span>
         <span

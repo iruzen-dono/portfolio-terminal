@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactNode, ViewTransition } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubMark } from "./icons";
@@ -53,20 +53,34 @@ function CardLinks({ links }: { links: CardLink[] }) {
     <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
       {links.map((link) => {
         const external = !link.href.startsWith("/");
-        return (
-          <a
-            key={link.href}
-            href={link.href}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="group/link inline-flex items-center gap-1 text-[12.5px] text-zinc-300 transition-colors hover:text-white"
-          >
+        const cls =
+          "group/link inline-flex items-center gap-1 text-[12.5px] text-zinc-300 transition-colors hover:text-white";
+        const inner = (
+          <>
             {link.label}
             <ArrowUpRight
               size={13}
               strokeWidth={1.5}
               className="text-zinc-500 transition-transform duration-150 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
             />
+          </>
+        );
+        /* Internal links go through next/link: a plain <a> reloads the page and
+           the shared-element view transition (card title → study h1) never fires. */
+        return external ? (
+          <a
+            key={link.href}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cls}
+          >
+            {inner}
           </a>
+        ) : (
+          <Link key={link.href} href={link.href} className={cls}>
+            {inner}
+          </Link>
         );
       })}
     </span>
@@ -109,13 +123,23 @@ function ProjectCard({
   delay = 0,
   children,
 }: ProjectCardProps) {
+  const studySlug = links
+    .find((l) => l.href.startsWith("/projects/"))
+    ?.href.split("/")
+    .pop();
   return (
     <SpotlightCard
       id={id}
       delay={delay}
       className={`group flex scroll-mt-28 flex-col p-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b] sm:p-6 ${className}`}
     >
-      <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">{title}</h3>
+      {studySlug ? (
+        <ViewTransition name={`study-title-${studySlug}`}>
+          <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">{title}</h3>
+        </ViewTransition>
+      ) : (
+        <h3 className="text-[15px] font-medium tracking-tight text-zinc-50">{title}</h3>
+      )}
       <p className="mt-2 text-[13.5px] leading-relaxed text-zinc-400">{description}</p>
       {children}
       <StackLine stack={stack} />
@@ -299,7 +323,9 @@ export default function Overview({ data, stats }: OverviewProps) {
             >
               <div className="flex flex-1 flex-col">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h3 className="text-[17px] font-medium tracking-tight text-zinc-50">Workless</h3>
+                  <ViewTransition name="study-title-workless">
+                    <h3 className="text-[17px] font-medium tracking-tight text-zinc-50">Workless</h3>
+                  </ViewTransition>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.14] bg-white/[0.04] px-2 py-[3px] font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300">
                     <span aria-hidden="true" className="inline-block h-1 w-1 rounded-full bg-zinc-50" />
                     Projet principal

@@ -7,10 +7,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Topbar from "@/components/Topbar";
 import Reveal from "@/components/Reveal";
-import WordsRise from "@/components/WordsRise";
 import { ShinyText } from "@/components/ShinyText";
 import {
   CoverFrame,
@@ -344,9 +344,11 @@ export default async function ProjectStudyPage({
                 </ShinyText>
               </p>
             </Reveal>
-            <h1 className="mt-3 text-[30px] font-semibold tracking-tight text-zinc-50 sm:text-[36px]">
-              <WordsRise text={study.name} delay={0.12} stagger={0.09} />
-            </h1>
+            <ViewTransition name={`study-title-${study.slug}`}>
+              <h1 className="mt-3 text-[30px] font-semibold tracking-tight text-zinc-50 sm:text-[36px]">
+                {study.name}
+              </h1>
+            </ViewTransition>
             <Reveal mount delay={0.22} y={10}>
               <p className="mt-4 max-w-[660px] text-[15px] leading-relaxed text-zinc-300">
                 {study.intro}
