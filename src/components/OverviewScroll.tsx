@@ -17,6 +17,7 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import { useCalmMotion } from "@/lib/useCalmMotion";
+import { useIsMac } from "@/lib/useIsMac";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Aurora from "./Aurora";
@@ -212,11 +213,15 @@ export function StackList({
 }
 
 /* ── 7. Parcours timeline ───────────────────────────── */
-export function ParcoursList({
-  items,
-}: {
-  items: { role: string; company: string; period: string }[];
-}) {
+interface ParcoursItem {
+  role: string;
+  company: string;
+  period: string;
+  summary?: string;
+  highlights?: string[];
+}
+
+export function ParcoursList({ items }: { items: ParcoursItem[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({
@@ -236,30 +241,63 @@ export function ParcoursList({
         className="absolute bottom-1 left-[3px] top-1 w-px origin-top bg-zinc-400/80"
         style={reduce ? { transform: "scaleY(1)" } : { scaleY: rail }}
       />
-      <ul>
-        {items.map((item, i) => (
-          <motion.li
-            key={`${item.role}-${item.period}`}
-            className="relative flex flex-col gap-1 border-b border-zinc-800/60 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            initial={reduce ? false : { opacity: 0, x: 14 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-            transition={{ duration: 0.5, delay: i * 0.07, ease: EASE }}
-          >
-            <span
-              aria-hidden="true"
-              className="absolute -left-[27px] top-[19px] h-1.5 w-1.5 rounded-full bg-zinc-400 ring-4 ring-[#09090b]"
-            />
-            <div>
-              <p className="text-[13.5px] text-zinc-200">{item.role}</p>
+      <ol>
+        {items.map((item, i) => {
+          const ongoing = /pr[ée]sent|en cours/i.test(item.period);
+          return (
+            <motion.li
+              key={`${item.role}-${item.period}`}
+              className="relative border-b border-zinc-800/60 pb-6 pt-5 first:pt-2"
+              initial={reduce ? false : { opacity: 0, x: 14 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+              transition={{ duration: 0.5, delay: i * 0.07, ease: EASE }}
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[27px] top-[27px] h-1.5 w-1.5 rounded-full ring-4 ring-[#09090b] ${
+                  ongoing ? "bg-zinc-100" : "bg-zinc-500"
+                }`}
+              />
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span className="font-mono text-[11px] tabular-nums text-zinc-400">
+                  {item.period}
+                </span>
+                {ongoing && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-2 py-[3px] font-mono text-[9.5px] uppercase tracking-[0.14em] text-zinc-300">
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-1 w-1 animate-pulse rounded-full bg-zinc-200 motion-reduce:animate-none"
+                    />
+                    en cours
+                  </span>
+                )}
+              </div>
+              <h3 className="mt-1.5 text-[15px] font-medium tracking-tight text-zinc-50">
+                {item.role}
+              </h3>
               <p className="mt-0.5 text-[12.5px] text-zinc-400">{item.company}</p>
-            </div>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-zinc-400">
-              {item.period}
-            </span>
-          </motion.li>
-        ))}
-      </ul>
+              {item.summary && (
+                <p className="mt-2 max-w-[620px] text-[13px] leading-relaxed text-zinc-400">
+                  {item.summary}
+                </p>
+              )}
+              {item.highlights && item.highlights.length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {item.highlights.map((h) => (
+                    <li
+                      key={h}
+                      className="rounded-full border border-white/[0.1] bg-[#111113] px-2.5 py-1 font-mono text-[10.5px] text-zinc-300 transition-colors duration-200 hover:border-white/[0.24] hover:text-zinc-50"
+                    >
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </motion.li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
@@ -273,6 +311,7 @@ export function FooterFinale({
   email: string;
 }) {
   const reduce = useCalmMotion();
+  const isMac = useIsMac();
 
   return (
     <section
@@ -428,7 +467,7 @@ export function FooterFinale({
           </Link>
           <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
-              ⌘K
+              {isMac ? "⌘K" : "Ctrl K"}
             </kbd>
             actions
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">

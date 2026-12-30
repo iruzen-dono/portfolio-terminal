@@ -209,6 +209,9 @@ export const portfolioData = {
       role: "Développeur Full-Stack & SaaS Builder",
       company: "Freelance / Open Source",
       period: "2024 — Présent",
+      summary:
+        "Conception et développement de bout en bout — outils open source publiés, trois SaaS privés, et une instance Hermes personnelle.",
+      highlights: ["Workless", "Project Oracle", "Memory Vault", "Deckhand", "LandLordKit", "Quotask", "TradeQuote", "Hermes"],
       description:
         "Conception et développement de produits et d'outils de bout en bout. Public : Workless (moteur de workflow open-source Laravel + Next.js), Project Oracle (audit des fichiers AGENTS.md, 28 langages), Memory Vault (format de pack portable v1.1.0), Deckhand (slides HTML vers PDF/PNG) et un générateur de plugins. Privé : trois SaaS construits de bout en bout — LandLordKit (gestion locative, Drizzle + Neon + Stripe), Quotask (devis, signature PDF, Lemon Squeezy) et TradeQuote (devis artisans, acceptation en ligne). Exploitation d'une instance Hermes personnelle sur Telegram, Discord, CLI et bureau : outils, skills, plugins, mémoire persistante et tâches planifiées.",
     },
@@ -216,6 +219,9 @@ export const portfolioData = {
       role: "Licence Intelligence Artificielle & Big Data (3e année)",
       company: "Ascencia Keyce Togo (Africa Campus, Lomé)",
       period: "2026 — en cours",
+      summary:
+        "Machine learning, traitement de données massives, Python et bases de données — projet académique KeycePass.",
+      highlights: ["KeycePass — correctif mergé en amont", "ML · Big Data · Python"],
       description:
         "Machine learning, traitement de données massives, Python, bases de données. Projet académique : KeycePass (application mobile de contrôle de présence par QR code, géolocalisation et anti-fraude HMAC), dont la correction a été mergée en amont.",
     },
@@ -223,6 +229,9 @@ export const portfolioData = {
       role: "Informatique & Génie Logiciel — deux années",
       company: "Collège de Paris Supérieur (Lomé)",
       period: "2023 — 2025",
+      summary:
+        "Algorithmique, Java, bases de données relationnelles et génie logiciel — projet CDPS.",
+      highlights: ["CDPS — cahier des charges"],
       description:
         "Algorithmique, programmation orientée objet (Java), bases de données relationnelles et transactions SQL, génie logiciel. Projet académique : CDPS, cahier des charges d'une plateforme de suivi d'insertion professionnelle.",
     },

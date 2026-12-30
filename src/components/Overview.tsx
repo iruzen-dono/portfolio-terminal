@@ -484,11 +484,6 @@ export default function Overview({ data, stats, live }: OverviewProps) {
             Parcours
           </SectionHeading>
           <ParcoursList items={data.experience.slice(0, 3)} />
-          <p className="mt-4 text-[12.5px] leading-relaxed text-zinc-400">
-            <span className="font-mono text-[11px]">2025 — 2026</span>{" "}
-            Année d&apos;activité indépendante entre les deux formations — freelance, SaaS et open
-            source.
-          </p>
         </section>
 
         {/* ── Finale : contact + signature + bande défilante ── */}
