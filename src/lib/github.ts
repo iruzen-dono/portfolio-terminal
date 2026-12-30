@@ -91,3 +91,34 @@ export async function fetchGitHubData(): Promise<GitHubData> {
     return { profile: null, repos: [], fetchedAt: new Date().toISOString() };
   }
 }
+
+/* ── Latest Workless release (the flagship, shown in the live strip) ── */
+export interface LatestRelease {
+  tag: string;
+  published_at: string;
+  url: string;
+}
+
+export async function fetchLatestWorklessRelease(): Promise<LatestRelease | null> {
+  try {
+    const authHeaders: HeadersInit = {
+      ...headers,
+      ...(process.env.GITHUB_TOKEN
+        ? { Authorization: "Bearer " + process.env.GITHUB_TOKEN }
+        : {}),
+    };
+    const res = await fetch(
+      `${API}/repos/${GITHUB_USERNAME}/workless/releases/latest`,
+      { headers: authHeaders, next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const j = await res.json();
+    return {
+      tag: j.tag_name as string,
+      published_at: j.published_at as string,
+      url: j.html_url as string,
+    };
+  } catch {
+    return null;
+  }
+}

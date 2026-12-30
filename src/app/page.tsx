@@ -6,7 +6,7 @@
    ───────────────────────────────────────────────────── */
 
 import { redirect } from "next/navigation";
-import { fetchGitHubData } from "@/lib/github";
+import { fetchGitHubData, fetchLatestWorklessRelease } from "@/lib/github";
 import { mergeGitHubData } from "@/lib/mergeGitHubData";
 import { getOssStats } from "@/lib/ossStats";
 import Topbar from "@/components/Topbar";
@@ -64,8 +64,19 @@ export default async function Home({ searchParams }: HomeProps) {
     redirect(`/terminal?cmd=${encodeURIComponent(resolvedParams.cmd)}`);
   }
 
-  const [ghData, { stats }] = await Promise.all([fetchGitHubData(), getOssStats()]);
+  const [ghData, { stats }, release] = await Promise.all([
+    fetchGitHubData(),
+    getOssStats(),
+    fetchLatestWorklessRelease(),
+  ]);
   const portfolioData = mergeGitHubData(ghData);
+  const latest = ghData.repos[0];
+  const live = {
+    lastPush: latest ? { repo: latest.name, at: latest.pushed_at } : null,
+    release: release
+      ? { tag: release.tag, url: release.url, at: release.published_at }
+      : null,
+  };
 
   return (
     <>
@@ -74,7 +85,7 @@ export default async function Home({ searchParams }: HomeProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
       />
       <Topbar />
-      <Overview data={portfolioData} stats={stats} />
+      <Overview data={portfolioData} stats={stats} live={live} />
     </>
   );
 }

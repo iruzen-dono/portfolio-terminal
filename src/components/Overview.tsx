@@ -20,10 +20,12 @@ import {
 } from "./OverviewScroll";
 import type { PortfolioData } from "@/lib/data";
 import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
+import LiveStrip, { type LiveInfo } from "./LiveStrip";
 
 interface OverviewProps {
   data: PortfolioData;
   stats: OssStats;
+  live?: LiveInfo;
 }
 
 interface CardLink {
@@ -180,7 +182,7 @@ const STACK_ROWS: { label: string; items: string[] }[] = [
   },
 ];
 
-export default function Overview({ data, stats }: OverviewProps) {
+export default function Overview({ data, stats, live }: OverviewProps) {
   const linkedin = data.contact.linkedin?.trim();
   const mergedEntries = Object.entries(stats.merged_by_repo).sort(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0])
@@ -233,6 +235,7 @@ export default function Overview({ data, stats }: OverviewProps) {
             </Link>{" "}
             — moteur de workflow auto-hébergé, 644 tests, v1.2.8.
           </p>
+          {live ? <LiveStrip lastPush={live.lastPush} release={live.release} /> : null}
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
             <span className="inline-flex items-center gap-2 text-zinc-300">
