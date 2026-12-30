@@ -47,7 +47,7 @@ const STUDIES: Record<string, Study> = {
   workless: {
     slug: "workless",
     featured: true,
-    kicker: "Moteur de workflow auto-hébergé · v1.0.0, API gelée",
+    kicker: "Moteur de workflow auto-hébergé · v1.2.8",
     name: "Workless",
     intro:
       "Workless est un moteur d'orchestration open source que l'on héberge soi-même. Chaque exécution enregistre la définition exacte qu'elle a utilisée et l'étape où elle s'est arrêtée — avec son entrée et sa tentative — pour repartir de cette étape au lieu de rejouer tout le workflow. Une alternative auditable à Zapier, Make ou n8n.",
@@ -55,7 +55,7 @@ const STUDIES: Record<string, Study> = {
     imageWidth: 2560,
     imageHeight: 1280,
     imageAlt:
-      "Bannière Workless : titre, promesse, badges 635 tests / 79 routes et schéma de workflow webhook → transform → slack / http_request",
+      "Bannière Workless : titre, promesse, badges 644 tests / 81 routes et schéma de workflow webhook → transform → slack / http_request",
     demo: {
       src: "/projects/workless-demo.gif",
       alt:
@@ -66,10 +66,10 @@ const STUDIES: Record<string, Study> = {
       height: 562,
     },
     stats: [
-      { value: "635", label: "tests (2 683 assertions)" },
+      { value: "644", label: "tests (2 703 assertions)" },
       { value: "79", label: "routes HTTP" },
       { value: "22", label: "types d'étapes" },
-      { value: "v1.0.0", label: "API gelée — 23 déc. 2026" },
+      { value: "v1.2.8", label: "dernière release — 30 déc. 2026" },
     ],
     points: [
       {
@@ -82,7 +82,7 @@ const STUDIES: Record<string, Study> = {
       },
       {
         title: "API et sécurité",
-        body: "79 routes HTTP, 635 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
+        body: "81 routes HTTP, 644 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
       },
       {
         title: "Exploitation",

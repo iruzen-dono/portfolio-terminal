@@ -22,7 +22,7 @@ export const portfolioData = {
     "un générateur de plugins, un protocole de packs de contexte portable,",
     "un oracle qui audite les fichiers AGENTS.md, et Deckhand pour les slides.",
     "Mon plus gros projet est Workless, un moteur de workflow auto-hébergé",
-    "(Laravel 13 + Next.js 16 + Tauri, 635 tests) ; puis XEARN, une plateforme",
+    "(Laravel 13 + Next.js 16 + Tauri, 644 tests) ; puis XEARN, une plateforme",
     "fintech panafricaine de micro-revenus (NestJS + Next.js + Expo).",
   ],
 
@@ -63,7 +63,7 @@ export const portfolioData = {
       id: "workless",
       name: "Workless",
       description:
-        "Moteur de workflow open-source auto-hébergé (v1.0.0, API gelée) : builder visuel React Flow, dispatcher DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, API HTTP de 79 routes, 635 tests, alertes de panne et clés d'API rotatives. Alternative auditable à Zapier/Make.com/n8n. Stack Laravel 13 + Next.js 16 + PostgreSQL + Tauri 2.",
+        "Moteur de workflow open-source auto-hébergé (v1.2.8) : builder visuel React Flow, dispatcher DAG avec rejeu depuis l'étape en échec, 22 types d'étapes, API HTTP de 81 routes, 644 tests, alertes de panne et clés d'API rotatives. Alternative auditable à Zapier/Make.com/n8n. Stack Laravel 13 + Next.js 16 + PostgreSQL + Tauri 2.",
       tech: ["Laravel 13", "Next.js 16", "TypeScript", "React Flow", "PostgreSQL", "Redis", "Python", "Docker"],
       github: "https://github.com/iruzen-dono/workless",
       live: "",
