@@ -423,6 +423,9 @@ export function FooterFinale({
           <Link href="/profil" className="transition-colors hover:text-zinc-200">
             Profil lisible
           </Link>
+          <Link href="/journal" className="transition-colors hover:text-zinc-200">
+            Journal
+          </Link>
           <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
               ⌘K

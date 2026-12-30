@@ -112,6 +112,16 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         preview: { body: "CV web sur papier clair — une page, imprimable." },
       },
       {
+        id: "journal",
+        label: "Journal",
+        sub: "/journal",
+        group: "Navigation",
+        icon: FileText,
+        action: go("/journal"),
+        keywords: "journal log changelog releases historique",
+        preview: { body: "Le log public : releases Workless, refontes du site, études — daté." },
+      },
+      {
         id: "cv",
         label: "Télécharger le CV (PDF)",
         sub: "/resume.pdf",
