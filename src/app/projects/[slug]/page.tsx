@@ -11,6 +11,7 @@ import { ViewTransition } from "react";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Topbar from "@/components/Topbar";
 import Reveal from "@/components/Reveal";
+import DemoScrub from "@/components/DemoScrub";
 import { ShinyText } from "@/components/ShinyText";
 import {
   CoverFrame,
@@ -36,7 +37,7 @@ interface Study {
   imageAlt: string;
   imageWidth: number;
   imageHeight: number;
-  demo?: { src: string; alt: string; caption: string; width: number; height: number };
+  demo?: { src: string; alt: string; caption: string; width: number; height: number; steps?: string[] };
   stats: { value: string; label: string }[];
   points: { title: string; body: string }[];
   stack: string[];
@@ -64,6 +65,7 @@ const STUDIES: Record<string, Study> = {
         "Enregistré sur la stack de démonstration (php artisan workless:demo) : login, dashboard, builder, exécutions, analytique.",
       width: 1000,
       height: 562,
+      steps: ["Connexion", "Tableau de bord", "Workflows", "Builder", "Exécutions", "Détail d'un run", "Analytique"],
     },
     stats: [
       { value: "644", label: "tests (2 703 assertions)" },
@@ -386,16 +388,27 @@ export default async function ProjectStudyPage({
           <StatGrid stats={study.stats} />
 
           {study.demo && (
-            <section aria-labelledby="demo-titre" className="mt-14">
-              <SectionLabel id="demo-titre">En mouvement</SectionLabel>
-              <DemoFrame
+            study.demo.steps ? (
+              <DemoScrub
                 src={study.demo.src}
                 alt={study.demo.alt}
                 caption={study.demo.caption}
                 width={study.demo.width}
                 height={study.demo.height}
+                steps={study.demo.steps}
               />
-            </section>
+            ) : (
+              <section aria-labelledby="demo-titre" className="mt-14">
+                <SectionLabel id="demo-titre">En mouvement</SectionLabel>
+                <DemoFrame
+                  src={study.demo.src}
+                  alt={study.demo.alt}
+                  caption={study.demo.caption}
+                  width={study.demo.width}
+                  height={study.demo.height}
+                />
+              </section>
+            )
           )}
 
           <section aria-labelledby="inside-titre" className="mt-14">
