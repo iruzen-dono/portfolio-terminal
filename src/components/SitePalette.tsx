@@ -322,7 +322,9 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
   }, [open]);
 
   useEffect(() => {
-    const el = listRef.current?.children[selected] as HTMLElement | undefined;
+    /* the list children are group <div>s, not the options — index the options directly
+       (DOM order === filtered order) so arrow navigation keeps the selection in view */
+    const el = listRef.current?.querySelectorAll<HTMLElement>('[role="option"]')[selected];
     el?.scrollIntoView({ block: "nearest" });
   }, [selected]);
 
@@ -389,7 +391,15 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
           </kbd>
         </div>
 
-        <div className="grid sm:grid-cols-[minmax(0,1fr)_236px]">
+        <div
+          className="grid sm:grid-cols-[minmax(0,1fr)_236px]"
+          onWheel={(e) => {
+            /* the preview column does not scroll on its own: forward its wheel to the list */
+            const list = listRef.current;
+            if (!list || list.contains(e.target as Node)) return;
+            list.scrollTop += e.deltaY;
+          }}
+        >
           <div ref={listRef} className="max-h-[46vh] overflow-y-auto p-1.5" role="listbox">
             {filtered.length === 0 ? (
               <p className="px-3 py-8 text-center text-[12.5px] text-zinc-500">
