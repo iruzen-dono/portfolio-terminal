@@ -14,6 +14,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
+import { useIsMac } from "@/lib/useIsMac";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const EASE_SHUTTER: [number, number, number, number] = [0.76, 0, 0.24, 1];
@@ -23,6 +24,7 @@ const SHUTTER_MS = 700;
 
 export default function IntroCurtain() {
   const reduce = useReducedMotion();
+  const isMac = useIsMac();
   const [pct, setPct] = useState(0);
   const [exiting, setExiting] = useState(false);
   const [gone, setGone] = useState(false);
@@ -101,7 +103,7 @@ export default function IntroCurtain() {
         <span className="intro-meta intro-tl">Jules Zhou — Portfolio</span>
         <span className="intro-meta intro-tr">Lomé, Togo · 2026</span>
         <span className="intro-meta intro-bl">portfolio-terminal</span>
-        <span className="intro-meta intro-br">⌘K actions · ` terminal</span>
+        <span className="intro-meta intro-br">{isMac ? "⌘K" : "Ctrl K"} actions · ` terminal</span>
 
         <div className="intro-core">
           <span className="intro-title">

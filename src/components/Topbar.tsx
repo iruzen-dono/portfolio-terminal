@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import SitePalette from "./SitePalette";
+import { useIsMac } from "@/lib/useIsMac";
 import StarBorder from "./StarBorder";
 
 export default function Topbar() {
@@ -19,6 +20,7 @@ export default function Topbar() {
   const router = useRouter();
   const active: "overview" | "terminal" = pathname?.startsWith("/terminal") ? "terminal" : "overview";
   const [open, setOpen] = useState(false);
+  const isMac = useIsMac();
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -28,6 +30,16 @@ export default function Topbar() {
         e.preventDefault();
         setOpen((o) => !o);
         return;
+      }
+      /* « / » ouvre la palette (Windows : Ctrl+K peut être pris par Chrome) */
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const t = e.target as HTMLElement | null;
+        const typing =
+          !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
+        if (!typing) {
+          e.preventDefault();
+          setOpen(true);
+        }
       }
       if (e.key === "`" && !e.metaKey && !e.ctrlKey && !e.altKey) {
         const t = e.target as HTMLElement | null;
@@ -97,11 +109,12 @@ export default function Topbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Ouvrir la palette d'actions (Ctrl+K)"
+            aria-label={`Ouvrir la palette d\u2019actions (${isMac ? "\u2318K" : "Ctrl+K"} ou /)`}
+            aria-keyshortcuts="Control+K Meta+K /"
             className="inline-flex h-8 items-center gap-2 rounded-full border border-white/[0.08] px-2.5 text-[12px] text-zinc-400 transition-colors hover:border-white/[0.18] hover:text-zinc-200"
           >
             <Search size={14} strokeWidth={1.5} />
-            <span className="hidden font-mono text-[11px] sm:inline">⌘K</span>
+            <span className="hidden font-mono text-[11px] sm:inline">{isMac ? "⌘K" : "Ctrl K"}</span>
           </button>
         </nav>
 

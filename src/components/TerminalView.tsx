@@ -14,6 +14,7 @@ import ClickSpark from "./ClickSpark";
 import { PortfolioProvider } from "@/lib/PortfolioContext";
 import type { PortfolioData } from "@/lib/data";
 import type { Lang } from "@/lib/i18n";
+import { useIsMac } from "@/lib/useIsMac";
 
 interface TerminalViewProps {
   portfolioData: PortfolioData;
@@ -29,6 +30,7 @@ export default function TerminalView({
   initialTheme = "dark",
 }: TerminalViewProps) {
   const router = useRouter();
+  const isMac = useIsMac();
   const [theme, setTheme] = useState(initialTheme);
   const [lang, setLang] = useState<Lang>(initialLang);
   const [height, setHeight] = useState("100dvh");
@@ -104,7 +106,7 @@ export default function TerminalView({
               <kbd className="term-kbd">Ctrl+L</kbd> clear
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <kbd className="term-kbd">⌘K</kbd> actions
+              <kbd className="term-kbd">{isMac ? "⌘K" : "Ctrl K"}</kbd> actions
             </span>
             <span className="inline-flex items-center gap-1.5">
               <kbd className="term-kbd">`</kbd> overview
