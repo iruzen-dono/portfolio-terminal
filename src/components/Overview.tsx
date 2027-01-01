@@ -233,7 +233,7 @@ export default function Overview({ data, stats, live }: OverviewProps) {
             >
               Workless
             </Link>{" "}
-            — moteur de workflow auto-hébergé, 656 tests, v1.2.9.
+            — moteur de workflow auto-hébergé, 673 tests, v1.5.0.
           </p>
           {live ? <LiveStrip lastPush={live.lastPush} release={live.release} /> : null}
 
@@ -341,7 +341,7 @@ export default function Overview({ data, stats, live }: OverviewProps) {
                 </p>
                 <StackLine stack={["Laravel 13", "Next.js 16", "PostgreSQL", "Redis", "Tauri 2"]} />
                 <CardFooter
-                  metrics={["656 tests", "87 routes HTTP", "22 types d'étapes", "v1.2.9"]}
+                  metrics={["673 tests", "93 routes HTTP", "22 types d'étapes", "v1.5.0"]}
                   links={[
                     { label: "Étude de cas", href: "/projects/workless" },
                     { label: "Repo", href: "https://github.com/iruzen-dono/workless" },

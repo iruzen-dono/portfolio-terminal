@@ -20,6 +20,27 @@ export interface JournalEntry {
 
 export const JOURNAL: JournalEntry[] = [
   {
+    date: "2027-01-01",
+    kind: "release",
+    title: "Workless 1.5.0 — invitations testées de bout en bout, déploiement documenté",
+    body: "L'invitation expirée reste visible et révocable ; docs/deploy.md (source + APP_KEY, domaine, TLS, backups, rollback, /up, métriques) ; e2e complet admin → lien → register → rejoindre → dashboard, a11y axe de /invite/{token} ; FRONTEND_URL manquait au compose. 93 routes, 673 tests (2 797 assertions).",
+    href: "/projects/workless",
+  },
+  {
+    date: "2026-12-30",
+    kind: "release",
+    title: "Workless 1.4.0 — la passe design",
+    body: "Carte de santé du dernier run sur le builder, View Transitions dans le dashboard, file d'attention en tête du Tableau, états vides harmonisés, pages Équipe et Cockpit côté desktop.",
+    href: "/projects/workless",
+  },
+  {
+    date: "2026-12-30",
+    kind: "release",
+    title: "Workless 1.3.0 — invitations par lien",
+    body: "POST /api/invitations (token SHA-256, 7 jours, montré une fois), page publique /invite/{token}, acceptation, révocation, renommage d'espace.",
+    href: "/projects/workless",
+  },
+  {
     date: "2026-12-30",
     kind: "release",
     title: "Workless 1.2.9 — membres & espaces",

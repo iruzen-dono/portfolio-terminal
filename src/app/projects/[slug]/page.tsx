@@ -48,7 +48,7 @@ const STUDIES: Record<string, Study> = {
   workless: {
     slug: "workless",
     featured: true,
-    kicker: "Moteur de workflow auto-hébergé · v1.2.9",
+    kicker: "Moteur de workflow auto-hébergé · v1.5.0",
     name: "Workless",
     intro:
       "Workless est un moteur d'orchestration open source que l'on héberge soi-même. Chaque exécution enregistre la définition exacte qu'elle a utilisée et l'étape où elle s'est arrêtée — avec son entrée et sa tentative — pour repartir de cette étape au lieu de rejouer tout le workflow. Une alternative auditable à Zapier, Make ou n8n.",
@@ -56,7 +56,7 @@ const STUDIES: Record<string, Study> = {
     imageWidth: 1280,
     imageHeight: 640,
     imageAlt:
-      "Bannière Workless : titre, promesse, badges 656 tests / 87 routes / 22 types d'étapes / v1.2.9 et trois cartes — workflow webhook → transform → slack, exécution #1284, rejeu depuis l'étape 3",
+      "Bannière Workless : titre, promesse, badges 673 tests / 93 routes / 22 types d'étapes / v1.5.0 et trois cartes — workflow webhook → transform → slack, exécution #1284, rejeu depuis l'étape 3",
     demo: {
       src: "/projects/workless-demo.gif",
       alt:
@@ -68,10 +68,10 @@ const STUDIES: Record<string, Study> = {
       steps: ["Connexion", "Tableau de bord", "Workflows", "Builder", "Exécutions", "Détail d'un run", "Analytique"],
     },
     stats: [
-      { value: "656", label: "tests (2 743 assertions)" },
-      { value: "87", label: "routes HTTP" },
+      { value: "673", label: "tests (2 797 assertions)" },
+      { value: "93", label: "routes HTTP" },
       { value: "22", label: "types d'étapes" },
-      { value: "v1.2.9", label: "dernière release — 30 déc. 2026" },
+      { value: "v1.5.0", label: "dernière release — 1ᵉʳ janv. 2027" },
     ],
     points: [
       {
@@ -84,7 +84,7 @@ const STUDIES: Record<string, Study> = {
       },
       {
         title: "API et sécurité",
-        body: "87 routes HTTP, 656 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
+        body: "93 routes HTTP, 673 tests, clés d'API rotatives avec quota par clé, webhooks signés HMAC et Idempotency-Key, approbations humaines, rôles admin.",
       },
       {
         title: "Exploitation",
@@ -92,7 +92,7 @@ const STUDIES: Record<string, Study> = {
       },
       {
         title: "Espaces & membres",
-        body: "Un admin invite un compte existant par e-mail, change son rôle (admin ou member) ou le retire — l'espace garde toujours au moins un admin (422 sur le dernier). Chaque utilisateur a un current_workspace_id et un sélecteur d'espace quand il en a plusieurs. Mot de passe oublié : /forgot-password + /reset-password, lien à usage unique (60 min), toutes les sessions révoquées.",
+        body: "Un admin invite un compte existant par e-mail ou par lien (token SHA-256, 7 jours, montré une fois) — une invitation expirée reste visible et révocable. Rôles admin ou member, l'espace garde toujours au moins un admin. Chaque utilisateur a un current_workspace_id et un sélecteur d'espace. Mot de passe oublié : lien à usage unique (60 min), toutes les sessions révoquées.",
       },
       {
         title: "Deux clients",
