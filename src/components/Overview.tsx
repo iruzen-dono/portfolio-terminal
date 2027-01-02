@@ -22,6 +22,7 @@ import type { PortfolioData } from "@/lib/data";
 import { measuredOn, repoName, type OssStats } from "@/lib/ossStats";
 import LiveStrip, { type LiveInfo } from "./LiveStrip";
 import type { Lang } from "@/lib/lang";
+import GridOverlay from "./GridOverlay";
 import { EXPERIENCE_EN, STACK_ROWS_EN } from "@/lib/experience-en";
 
 interface OverviewProps {
@@ -201,6 +202,7 @@ export default function Overview({ data, stats, live, lang = "fr" }: OverviewPro
     <>
     <ScrollProgress />
     <SectionSpy lang={lang} />
+    <GridOverlay />
     <ClickSpark sparkColor="#d4d4d8" sparkSize={10} sparkRadius={16} sparkCount={8} duration={420} glow={0.35}>
     <main id="contenu" tabIndex={-1} className="relative overflow-hidden bg-[#09090b] outline-none">
       <span id="top" aria-hidden="true" className="absolute left-0 top-0" />

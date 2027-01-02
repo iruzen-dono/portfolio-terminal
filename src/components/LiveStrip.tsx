@@ -11,6 +11,7 @@
    ───────────────────────────────────────────────────── */
 
 import { useEffect, useState } from "react";
+import FlipClock from "./FlipClock";
 
 export interface LiveInfo {
   lastPush: { repo: string; at: string } | null;
@@ -63,8 +64,8 @@ export default function LiveStrip({
       <span aria-hidden="true" className="text-zinc-600">
         ·
       </span>
-      <span>
-        Lomé <span className="tabular-nums text-zinc-300">{time ?? "--:--"}</span>
+      <span className="inline-flex items-center gap-1.5">
+        Lomé <FlipClock value={time ?? "--:--"} />
       </span>
       {release ? (
         <>

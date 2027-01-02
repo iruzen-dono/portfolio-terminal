@@ -115,6 +115,29 @@ export default function ProofsView({ lang, stats, downloads, live, release, vers
               <Big value={fmt(stats.prs.external_repos)} label={en ? "repositories" : "dépôts"} />
               <Big value={fmt(stats.prs.external_open)} label={en ? "in review" : "en revue"} />
             </dl>
+            <div className="mt-6 space-y-2" aria-hidden="true">
+              {top.map(([full, n], i) => (
+                <div key={full} className="flex items-center gap-3">
+                  <span className="w-[170px] shrink-0 truncate font-mono text-[11px] text-zinc-400">
+                    {repoName(full)}
+                  </span>
+                  <span className="relative h-[6px] flex-1 overflow-hidden rounded-full bg-white/[0.06]">
+                    <span
+                      className="proof-bar absolute inset-y-0 left-0 rounded-full bg-zinc-300"
+                      style={
+                        {
+                          width: `${Math.max(4, Math.round((n / top[0][1]) * 100))}%`,
+                          "--d": `${i * 60}ms`,
+                        } as React.CSSProperties
+                      }
+                    />
+                  </span>
+                  <span className="w-6 shrink-0 text-right font-mono text-[11px] tabular-nums text-zinc-200">
+                    {n}
+                  </span>
+                </div>
+              ))}
+            </div>
             <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[12px] text-zinc-300">
               {top.map(([full, n]) => (
                 <li key={full}>

@@ -24,6 +24,7 @@ import Aurora from "./Aurora";
 import { DotPattern } from "./DotPattern";
 import ScrollReveal from "./ScrollReveal";
 import ScrollVelocity from "./ScrollVelocity";
+import CopyEmail from "./CopyEmail";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -380,6 +381,7 @@ export function FooterFinale({
               className="transition-transform duration-150 group-hover/cta:-translate-y-0.5 group-hover/cta:translate-x-0.5"
             />
           </a>
+          <CopyEmail email={email} lang={lang} />
           <Link
             href={profilHref}
             className="inline-flex h-10 items-center rounded-full border border-white/[0.14] px-5 text-[13px] text-zinc-200 transition-colors hover:border-white/[0.3] hover:text-white"
@@ -473,6 +475,11 @@ export function FooterFinale({
           <Link href={en ? "/en/proofs" : "/preuves"} className="transition-colors hover:text-zinc-200">
             {en ? "Proofs" : "Preuves"}
           </Link>
+          {en ? null : (
+            <Link href="/craft" className="transition-colors hover:text-zinc-200">
+              Craft
+            </Link>
+          )}
           <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
               {isMac ? "⌘K" : "Ctrl K"}

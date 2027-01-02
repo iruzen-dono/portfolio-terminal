@@ -77,3 +77,29 @@ jobs:
           name: lighthouse-reports
           path: .lighthouseci
           retention-days: 7
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build
+
+      # Smoke suite (tests/e2e): palette, i18n, studies, redirects, RSS + OG, proofs.
+      - name: Smoke tests
+        run: npm run test:e2e

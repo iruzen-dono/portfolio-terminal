@@ -201,6 +201,16 @@ export default function SitePalette({ open, onClose, lang = "fr" }: SitePaletteP
         preview: { body: "Ce qui est mesuré : PR, téléchargements PyPI, chiffres CI — avec leur date." },
       },
       {
+        id: "craft",
+        label: "Craft — le labo d'interaction",
+        sub: "/craft",
+        group: "Navigation",
+        icon: FileText,
+        action: go("/craft"),
+        keywords: "craft lab interaction onglets split-flap scramble odometre",
+        preview: { body: "Cinq expériences monochromes : onglets, split-flap, scramble, odomètre, copier." },
+      },
+      {
         id: "cv",
         label: "Télécharger le CV (PDF)",
         sub: "/resume.pdf",
