@@ -7,6 +7,13 @@ import type { JournalEntry } from "./journal";
 
 export const JOURNAL_EN: JournalEntry[] = [
   {
+    date: "2027-01-02",
+    kind: "site",
+    title: "The site speaks English — /en mirror, Memory Vault study, proofs, RSS",
+    body: "The overview, the studies and the journal exist in English (/en, /en/projects/[slug], /en/journal, /en/proofs) with a FR/EN switch and hreflang; new Memory Vault study; /preuves gathers the measured numbers (PRs, PyPI, Workless CI); the journal has its RSS feed and one OG image per entry; CI now runs Lighthouse and checks internal links.",
+    href: "/en",
+  },
+  {
     date: "2027-01-01",
     kind: "release",
     title: "Workless 1.5.0 — invitations tested end to end, deploy documented",
@@ -88,8 +95,8 @@ export const JOURNAL_EN: JournalEntry[] = [
   {
     date: "2026-12-24",
     kind: "site",
-    title: "Workless and XEARN case studies",
-    body: "Two /projects/[slug] pages with cover, animated numbers and « what's inside ».",
+    title: "Workless case study",
+    body: "A /projects/[slug] page with cover, animated numbers and « what's inside ».",
     href: "/en/projects/workless",
   },
   {

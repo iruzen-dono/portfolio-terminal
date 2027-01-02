@@ -122,14 +122,6 @@ export const FR: ProfilCopy = {
       tags: "Python · automatisations · MCP · PyPI",
     },
     {
-      title: "XEARN",
-      href: GITHUB + "/XEARN",
-      period: "2025 — en cours",
-      body:
-        "Plateforme panafricaine de micro-revenus numériques, en monorepo : plus de 40 endpoints API, suite de tests automatisés, gamification, panneau d'administration.",
-      tags: "NestJS 11 · Next.js 15 · Expo · PostgreSQL",
-    },
-    {
       title: "Project Oracle",
       href: GITHUB + "/project-oracle",
       period: "2026 — en cours",
@@ -254,14 +246,6 @@ export const EN: ProfilCopy = {
       body:
         "Autonomous agent running around the clock on Telegram, Discord, CLI and desktop: tools, skills, scheduled tasks, persistent memory and MCP servers. I run an instance and build the tools around it — the open-source core comes from an external project.",
       tags: "Python · automation · MCP · PyPI",
-    },
-    {
-      title: "XEARN",
-      href: GITHUB + "/XEARN",
-      period: "2025 — ongoing",
-      body:
-        "Pan-African micro-earnings platform in a monorepo: 40+ API endpoints, an automated test suite, gamification, an admin panel.",
-      tags: "NestJS 11 · Next.js 15 · Expo · PostgreSQL",
     },
     {
       title: "Project Oracle",

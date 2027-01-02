@@ -30,7 +30,7 @@ Monochrome zinc interface (`#09090b`, surfaces `#111113`, 1 px borders, text `#f
 
 - **Compact header**: name, positioning, status line « available for an L3 internship / freelance »,
   GitHub and email links, a **live strip** (Lomé time, latest Workless release, last push).
-- **Featured projects** (bento grid): Workless (full width, animated DAG), Project Oracle, XEARN,
+- **Featured projects** (bento grid): Workless (full width, animated DAG), Project Oracle,
   Deckhand, Memory Vault — then a full-width **Open Source** band whose numbers are read from
   `assets/stats.json` (and dated).
 - **Stack & skills** in thin rows, then the **background** timeline.
@@ -40,7 +40,7 @@ Monochrome zinc interface (`#09090b`, surfaces `#111113`, 1 px borders, text `#f
 
 ### Case studies — `/projects/[slug]` · `/en/projects/[slug]`
 
-Five studies: **Workless**, **XEARN**, **Deckhand**, **Project Oracle**, **Memory Vault**.
+Four studies: **Workless**, **Deckhand**, **Project Oracle**, **Memory Vault**.
 Each has a cover, animated stats, a demo (Workless scrubbed on scroll, Oracle as video), « what's
 inside » points, the stack, and the next study. JSON-LD `SoftwareSourceCode` + Open Graph per page.
 

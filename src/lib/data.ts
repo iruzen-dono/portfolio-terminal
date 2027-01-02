@@ -22,8 +22,7 @@ export const portfolioData = {
     "un générateur de plugins, un protocole de packs de contexte portable,",
     "un oracle qui audite les fichiers AGENTS.md, et Deckhand pour les slides.",
     "Mon plus gros projet est Workless, un moteur de workflow auto-hébergé",
-    "(Laravel 13 + Next.js 16 + Tauri, 673 tests) ; puis XEARN, une plateforme",
-    "fintech panafricaine de micro-revenus (NestJS + Next.js + Expo).",
+    "(Laravel 13 + Next.js 16 + Tauri, 673 tests).",
   ],
 
   /* Proficiency is a tier, not a percentage: 3 = shipped on my own projects,
@@ -90,17 +89,6 @@ export const portfolioData = {
       github: "https://github.com/keisary/KeycePass/pull/1",
       live: "",
       image: "https://opengraph.githubassets.com/1/keisary/KeycePass",
-      year: 2025,
-    },
-    {
-      id: "xearn",
-      name: "XEARN",
-      description:
-        "Plateforme panafricaine de micro-revenus digitaux — tâches rémunérées, parrainage 3 niveaux, paiement Mobile Money (FedaPay), gamification (16 badges, streaks), dashboard admin complet (stats, utilisateurs, logs), app mobile Expo/Reanimated premium.",
-      tech: ["Next.js 15", "React 19", "TypeScript", "NestJS", "Prisma", "PostgreSQL", "Expo", "Reanimated", "TailwindCSS", "Docker"],
-      github: "https://github.com/iruzen-dono/XEARN",
-      live: "",
-      image: "/projects/xearn.png",
       year: 2025,
     },
     {

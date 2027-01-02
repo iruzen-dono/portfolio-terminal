@@ -11,7 +11,7 @@ import { useCallback } from "react";
 import { usePortfolio } from "@/lib/PortfolioContext";
 
 interface CommandLinkProps {
-  /** Command to execute (e.g. "/about", "open xearn") */
+  /** Command to execute (e.g. "/about", "open workless") */
   command: string;
   /** Optional display text; defaults to command */
   children?: React.ReactNode;

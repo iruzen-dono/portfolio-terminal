@@ -382,23 +382,6 @@ export default function Overview({ data, stats, live, lang = "fr" }: OverviewPro
             />
 
             <ProjectCard
-              id="xearn"
-              delay={0.1}
-              title="XEARN"
-              description={
-                en
-                  ? "Pan-African digital micro-earnings platform: paid tasks, referrals, Mobile Money payouts (FedaPay) — web, API and Expo app monorepo."
-                  : "Plateforme panafricaine de micro-revenus digitaux : tâches rémunérées, parrainage, paiements Mobile Money (FedaPay) — monorepo web, API et app Expo."
-              }
-              stack={["NestJS", "Next.js", "Prisma", "PostgreSQL", "Expo", "Docker"]}
-              metrics={["40+ endpoints", "16 modules", "99 tests"]}
-              links={[
-                { label: en ? "Case study" : "Étude de cas", href: `${projectsBase}/xearn` },
-                { label: "Repo", href: "https://github.com/iruzen-dono/XEARN" },
-              ]}
-            />
-
-            <ProjectCard
               id="deckhand"
               delay={0.15}
               title="Deckhand"
@@ -419,6 +402,7 @@ export default function Overview({ data, stats, live, lang = "fr" }: OverviewPro
             <ProjectCard
               id="memory-vault"
               delay={0.18}
+              className="sm:col-span-2"
               title="Memory Vault"
               description={
                 en

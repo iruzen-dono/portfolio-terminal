@@ -20,6 +20,13 @@ export interface JournalEntry {
 
 export const JOURNAL: JournalEntry[] = [
   {
+    date: "2027-01-02",
+    kind: "site",
+    title: "Le site parle anglais — miroir /en, étude Memory Vault, preuves, RSS",
+    body: "L'overview, les études et le journal existent en anglais (/en, /en/projects/[slug], /en/journal, /en/proofs) avec un switch FR/EN et les hreflang ; nouvelle étude Memory Vault ; /preuves réunit les chiffres mesurés (PR, PyPI, CI Workless) ; le journal a son flux RSS et une image OG par entrée ; la CI passe Lighthouse et vérifie les liens internes.",
+    href: "/en",
+  },
+  {
     date: "2027-01-01",
     kind: "release",
     title: "Workless 1.5.0 — invitations testées de bout en bout, déploiement documenté",
@@ -101,8 +108,8 @@ export const JOURNAL: JournalEntry[] = [
   {
     date: "2026-12-24",
     kind: "site",
-    title: "Études de cas Workless et XEARN",
-    body: "Deux pages /projects/[slug] avec cover, chiffres animés et « ce qu'il y a dedans ».",
+    title: "Étude de cas Workless",
+    body: "Une page /projects/[slug] avec cover, chiffres animés et « ce qu'il y a dedans ».",
     href: "/projects/workless",
   },
   {

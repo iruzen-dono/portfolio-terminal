@@ -67,49 +67,6 @@ export const STUDIES_EN: Record<string, Study> = {
     ],
   },
 
-  xearn: {
-    slug: "xearn",
-    kicker: "Digital micro-earnings — West Africa",
-    name: "XEARN",
-    intro:
-      "XEARN is a micro-earnings platform: paid micro-tasks in FCFA, settled by Mobile Money without a bank account. A monorepo — NestJS API, Next.js web, Expo mobile app — with referrals, gamification and an admin dashboard.",
-    image: "/projects/xearn.png",
-    imageWidth: 1280,
-    imageHeight: 640,
-    imageAlt:
-      "XEARN cover: title, promise « paid micro-tasks in FCFA, no bank account », badges 40+ endpoints / 16 modules / 99 tests / Expo and three cards — 2,500 FCFA payout, 10/5/2 % referral, paid tasks",
-    stats: [
-      { value: "40+", label: "API endpoints" },
-      { value: "16", label: "modules" },
-      { value: "3", label: "referral levels" },
-      { value: "99", label: "automated tests" },
-    ],
-    points: [
-      {
-        title: "Paid micro-tasks",
-        body: "Task catalogue, balance and withdrawals through FedaPay (Mobile Money) — no bank account.",
-      },
-      {
-        title: "3-level referrals",
-        body: "Every signup can refer, with commissions computed per level.",
-      },
-      {
-        title: "Gamification",
-        body: "16 badges and streaks to keep engagement over time.",
-      },
-      {
-        title: "Back office",
-        body: "Admin dashboard: statistics, users, logs.",
-      },
-      {
-        title: "Monorepo",
-        body: "NestJS 11 API, Next.js 15 web, Expo (React Native) app — Prisma + PostgreSQL, Docker.",
-      },
-    ],
-    stack: ["NestJS 11", "Next.js 15", "Prisma", "PostgreSQL", "Expo", "FedaPay", "Docker"],
-    links: [{ label: "GitHub", href: "https://github.com/iruzen-dono/XEARN" }],
-  },
-
   deckhand: {
     slug: "deckhand",
     kicker: "Editorial slides for coding agents · v0.5.0",

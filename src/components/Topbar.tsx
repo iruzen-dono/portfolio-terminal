@@ -181,7 +181,7 @@ export default function Topbar({ lang = "fr" }: { lang?: "fr" | "en" }) {
         </span>
       </div>
 
-      <SitePalette open={open} onClose={close} />
+      <SitePalette open={open} onClose={close} lang={lang} />
     </header>
   );
 }

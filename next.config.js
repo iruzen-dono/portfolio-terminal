@@ -18,6 +18,12 @@ const nextConfig = {
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      { source: "/projects/xearn", destination: "/", permanent: true },
+      { source: "/en/projects/xearn", destination: "/en", permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

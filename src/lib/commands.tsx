@@ -358,7 +358,6 @@ const DEMO_QUEUE = [
   "about",
   "skills",
   "projects",
-  "open xearn",
   "stats",
   "contact",
 ];
@@ -512,7 +511,6 @@ function projectsCmd(portfolioData: PortfolioData): CommandResult {
 
 const CASE_STUDIES = [
   { slug: "workless", name: "Workless", fr: "moteur de workflow auto-hébergé — projet principal", en: "self-hosted workflow engine — main project" },
-  { slug: "xearn", name: "XEARN", fr: "micro-revenus en FCFA (Mobile Money)", en: "micro-earnings in FCFA (Mobile Money)" },
   { slug: "deckhand", name: "Deckhand", fr: "slides éditoriales pour agents de code", en: "editorial slides for coding agents" },
   { slug: "project-oracle", name: "Project Oracle", fr: "audit des AGENTS.md / CLAUDE.md", en: "AGENTS.md / CLAUDE.md audit" },
 ];
@@ -601,7 +599,6 @@ function openCmd(projectId?: string, portfolioData?: PortfolioData): CommandResu
 
   /* ── Project type badge ── */
   const typeBadge = (() => {
-    if (project.id === "xearn") return { label: "Mobile + Web", color: "text-[var(--accent)]" };
     if (project.tech.some(t => t.includes("React Native") || t.includes("Expo"))) return { label: "Mobile", color: "text-[var(--success)]" };
     if (project.tech.some(t => t.includes("Next") || t.includes("React"))) return { label: "Web App", color: "text-[var(--prompt)]" };
     if (project.tech.some(t => t.includes("Java") || t.includes("Kotlin") || t.includes("KMP"))) return { label: "Desktop", color: "text-[var(--text-dim)]" };

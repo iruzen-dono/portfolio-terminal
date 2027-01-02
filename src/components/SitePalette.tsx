@@ -46,9 +46,78 @@ interface PaletteItem {
 interface SitePaletteProps {
   open: boolean;
   onClose: () => void;
+  lang?: "fr" | "en";
 }
 
-export default function SitePalette({ open, onClose }: SitePaletteProps) {
+/* English copy for the palette (labels, previews, targets). Keys are item ids. */
+const PALETTE_EN: Record<
+  string,
+  { label?: string; sub?: string; body?: string; lines?: string[]; href?: string; group?: string }
+> = {
+  terminal: {
+    label: "Open the terminal",
+    href: "/terminal?lang=en",
+    body: "Interactive portfolio terminal — prompt, history, theme, language.",
+    lines: ["51 commands", "theme dark / light / terminal"],
+  },
+  overview: { label: "Overview", href: "/en", body: "The structured view: projects, stack, background, contact." },
+  profil: {
+    label: "Readable profile — web CV",
+    href: "/profil/en",
+    sub: "/profil/en",
+    body: "Web CV on light paper — one page, printable.",
+  },
+  journal: { label: "Journal", href: "/en/journal", body: "The public log: Workless releases, site rebuilds, studies — dated." },
+  preuves: {
+    label: "Proofs",
+    href: "/en/proofs",
+    body: "What is measured: PRs, PyPI downloads, CI counters — each with its date.",
+  },
+  cv: { label: "Download the CV (PDF)", sub: "/resume-en.pdf", body: "One page, PDF." },
+  workless: {
+    sub: "project",
+    body: "Self-hosted workflow engine — every run keeps the trace of the step where it stopped.",
+    lines: ["Laravel 13 · Next.js 16 · PostgreSQL", "Main project"],
+  },
+  oracle: {
+    sub: "project",
+    body: "Audits agent context files (AGENTS.md, CLAUDE.md) and flags the rules the repository contradicts.",
+    lines: ["Python · CLI · PyPI", "28 languages"],
+  },
+  oss: { sub: "contributions", body: "Pull requests merged in external repositories." },
+  "workless-case": {
+    label: "Workless — case study",
+    body: "Case study: the demo scrubbed on scroll, the numbers, what's inside, the stack.",
+    lines: ["cover", "scrubbed demo", "6 points"],
+  },
+  "deckhand-case": {
+    label: "Deckhand — case study",
+    body: "Case study: editorial slides for coding agents.",
+  },
+  "memory-vault-case": {
+    label: "Memory Vault — case study",
+    body: "Case study: the portable .hermes-memory context pack.",
+  },
+  "oracle-case": {
+    label: "Project Oracle — case study",
+    body: "Case study: the AGENTS.md audit and context drift.",
+  },
+  "copy-mail": { label: "Copy the e-mail address", body: "juleszhou01@gmail.com to the clipboard." },
+  "copy-link": { label: "Copy the link of this page", sub: "clipboard", body: "The current page URL to the clipboard." },
+  github: { body: "Public repositories on GitHub." },
+  mail: { body: "Open the mail client." },
+  help: { label: "Terminal — help command", href: "/terminal?lang=en&cmd=help", body: "List of terminal commands." },
+};
+
+const GROUP_EN: Record<string, string> = {
+  Navigation: "Navigation",
+  Projets: "Projects",
+  Actions: "Actions",
+  Liens: "Links",
+};
+
+export default function SitePalette({ open, onClose, lang = "fr" }: SitePaletteProps) {
+  const en = lang === "en";
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
@@ -67,17 +136,17 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         setToast(ok);
         window.setTimeout(() => onClose(), 850);
       } catch {
-        setToast("Copie impossible");
+        setToast(en ? "Copy failed" : "Copie impossible");
       }
     },
-    [onClose]
+    [onClose, en]
   );
 
   const items = useMemo<PaletteItem[]>(() => {
     const go = (href: string) => () => router.push(href);
     const ext = (href: string) => () => window.open(href, "_blank", "noopener,noreferrer");
     const pageUrl = () => (typeof window !== "undefined" ? window.location.href : "");
-    return [
+    const list: PaletteItem[] = [
       {
         id: "terminal",
         label: "Ouvrir le terminal",
@@ -170,19 +239,6 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         },
       },
       {
-        id: "xearn",
-        label: "XEARN",
-        sub: "projet",
-        group: "Projets",
-        icon: FolderGit2,
-        action: go("/#xearn"),
-        keywords: "monorepo payment mobile money",
-        preview: {
-          body: "Plateforme panafricaine de micro-revenus en FCFA (Mobile Money).",
-          lines: ["NestJS · Next.js · Expo"],
-        },
-      },
-      {
         id: "oss",
         label: "Open Source",
         sub: "contributions",
@@ -204,16 +260,6 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
           body: "Étude de cas : la démo déroulée au scroll, les chiffres, ce qu'il y a dedans, la stack.",
           lines: ["couverture", "démo scrubbée", "6 points"],
         },
-      },
-      {
-        id: "xearn-case",
-        label: "XEARN — étude de cas",
-        sub: "/projects/xearn",
-        group: "Projets",
-        icon: FileText,
-        action: go("/projects/xearn"),
-        keywords: "xearn case study etude",
-        preview: { body: "Étude de cas : le problème, les chiffres, ce qu'il y a dedans, la stack." },
       },
       {
         id: "deckhand-case",
@@ -300,7 +346,29 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         preview: { body: "Liste des commandes du terminal." },
       },
     ];
-  }, [router, copyText]);
+    if (!en) return list;
+    return list.map((it) => {
+      const t = PALETTE_EN[it.id];
+      const group = GROUP_EN[it.group] ?? it.group;
+      if (!t) return { ...it, group };
+      let action = it.action;
+      if (t.href) action = go(t.href);
+      if (it.id === "cv") action = () => { window.location.href = "/resume-en.pdf"; };
+      if (it.id === "copy-mail") action = () => void copyText("juleszhou01@gmail.com", "E-mail copied");
+      if (it.id === "copy-link") action = () => void copyText(pageUrl(), "Link copied");
+      return {
+        ...it,
+        group,
+        label: t.label ?? it.label,
+        sub: t.sub ?? (t.href ? t.href : it.sub),
+        action,
+        preview: {
+          body: t.body ?? it.preview?.body,
+          lines: t.lines ?? it.preview?.lines,
+        },
+      };
+    });
+  }, [router, copyText, en]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -375,7 +443,7 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Actions du site"
+        aria-label={en ? "Site actions" : "Actions du site"}
         className="relative w-full max-w-[760px] overflow-hidden rounded-xl animate-pop-in border border-white/[0.10] bg-[#111113] shadow-2xl"
       >
         <div className="flex items-center gap-2.5 border-b border-white/[0.08] px-4">
@@ -400,8 +468,8 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
                 run(filtered[selected]);
               }
             }}
-            placeholder="Aller à… ou filtrer"
-            aria-label="Rechercher une action"
+            placeholder={en ? "Go to… or filter" : "Aller à… ou filtrer"}
+            aria-label={en ? "Search an action" : "Rechercher une action"}
             className="h-12 flex-1 bg-transparent text-[13.5px] text-zinc-100 outline-none placeholder:text-zinc-600"
             spellCheck={false}
             autoComplete="off"
@@ -491,7 +559,7 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
                   )}
                 </div>
                 <div className="mt-auto border-t border-white/[0.06] px-4 py-2.5 font-mono text-[10px] text-zinc-500">
-                  ↵ ouvrir
+                  {en ? "↵ open" : "↵ ouvrir"}
                 </div>
               </>
             ) : (
@@ -505,9 +573,9 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
             <span className="text-zinc-200">{toast} ✓</span>
           ) : (
             <>
-              <span>↑↓ naviguer</span>
-              <span>↵ ouvrir</span>
-              <span>esc fermer</span>
+              <span>{en ? "↑↓ navigate" : "↑↓ naviguer"}</span>
+              <span>{en ? "↵ open" : "↵ ouvrir"}</span>
+              <span>{en ? "esc close" : "esc fermer"}</span>
             </>
           )}
         </div>
