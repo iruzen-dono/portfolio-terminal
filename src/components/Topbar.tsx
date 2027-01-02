@@ -15,10 +15,39 @@ import SitePalette from "./SitePalette";
 import { useIsMac } from "@/lib/useIsMac";
 import StarBorder from "./StarBorder";
 
-export default function Topbar() {
+export function alternateHref(pathname: string | null, lang: "fr" | "en"): string {
+  const p = pathname ?? "/";
+  if (lang === "fr") {
+    // FR → EN
+    if (p === "/") return "/en";
+    if (p.startsWith("/projects/")) return `/en${p}`;
+    if (p.startsWith("/journal")) return "/en/journal";
+    if (p.startsWith("/preuves")) return "/en/proofs";
+    if (p.startsWith("/profil/en")) return "/profil";
+    if (p.startsWith("/profil")) return "/profil/en";
+    if (p.startsWith("/terminal")) return "/terminal?lang=en";
+    return "/en";
+  }
+  // EN → FR
+  if (p === "/en") return "/";
+  if (p.startsWith("/en/projects/")) return p.slice(3);
+  if (p.startsWith("/en/journal")) return "/journal";
+  if (p.startsWith("/en/proofs")) return "/preuves";
+  if (p.startsWith("/profil/en")) return "/profil";
+  if (p.startsWith("/profil")) return "/profil/en";
+  if (p.startsWith("/terminal")) return "/terminal";
+  return "/";
+}
+
+export default function Topbar({ lang = "fr" }: { lang?: "fr" | "en" }) {
   const pathname = usePathname();
   const router = useRouter();
   const active: "overview" | "terminal" = pathname?.startsWith("/terminal") ? "terminal" : "overview";
+  const en = lang === "en";
+  const homeHref = en ? "/en" : "/";
+  const terminalHref = en ? "/terminal?lang=en" : "/terminal";
+  const cvHref = en ? "/resume-en.pdf" : "/resume.pdf";
+  const altHref = alternateHref(pathname, lang);
   const [open, setOpen] = useState(false);
   const isMac = useIsMac();
 
@@ -47,13 +76,13 @@ export default function Topbar() {
           !!t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable);
         if (!typing && active !== "terminal") {
           e.preventDefault();
-          router.push("/terminal");
+          router.push(terminalHref);
         }
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, router]);
+  }, [active, router, terminalHref]);
 
   const tab =
     "relative z-10 inline-flex h-7 items-center justify-center rounded-full px-2.5 text-[12px] transition-colors sm:px-3 sm:text-[12.5px]";
@@ -64,7 +93,7 @@ export default function Topbar() {
     <header className="sticky top-0 z-40 h-[52px] shrink-0 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-[1080px] items-center justify-between gap-2 px-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:gap-3 sm:px-6">
         <Link
-          href="/"
+          href={homeHref}
           className="group flex min-w-0 flex-col justify-center justify-self-start leading-none"
         >
           <span className="text-[13.5px] font-semibold tracking-tight text-zinc-50 transition-colors group-hover:text-white">
@@ -75,13 +104,13 @@ export default function Topbar() {
               aria-hidden="true"
               className="inline-block h-1.5 w-1.5 rounded-full bg-[#22c55e]"
             />
-            <span className="hidden sm:inline">Disponible</span>
+            <span className="hidden sm:inline">{en ? "Available" : "Disponible"}</span>
           </span>
         </Link>
 
         <nav
           className="flex items-center gap-1.5 justify-self-center sm:gap-2"
-          aria-label="Navigation principale"
+          aria-label={en ? "Main navigation" : "Navigation principale"}
         >
           <div className="relative grid grid-cols-2 items-center rounded-full border border-white/[0.08] bg-[#111113] p-[2px]">
             <span
@@ -91,14 +120,14 @@ export default function Topbar() {
               }`}
             />
             <Link
-              href="/"
+              href={homeHref}
               aria-current={active === "overview" ? "page" : undefined}
               className={`${tab} ${active === "overview" ? tabActive : tabIdle}`}
             >
               Overview
             </Link>
             <Link
-              href="/terminal"
+              href={terminalHref}
               aria-current={active === "terminal" ? "page" : undefined}
               className={`${tab} ${active === "terminal" ? tabActive : tabIdle}`}
             >
@@ -109,7 +138,7 @@ export default function Topbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label={`Ouvrir la palette d\u2019actions (${isMac ? "\u2318K" : "Ctrl+K"} ou /)`}
+            aria-label={`${en ? "Open the action palette" : "Ouvrir la palette d\u2019actions"} (${isMac ? "\u2318K" : "Ctrl+K"} ${en ? "or" : "ou"} /)`}
             aria-keyshortcuts="Control+K Meta+K /"
             className="inline-flex h-8 items-center gap-2 rounded-full border border-white/[0.08] px-2.5 text-[12px] text-zinc-400 transition-colors hover:border-white/[0.18] hover:text-zinc-200"
           >
@@ -118,12 +147,22 @@ export default function Topbar() {
           </button>
         </nav>
 
+        <span className="flex items-center justify-self-end gap-2">
+        <Link
+          href={altHref}
+          lang={en ? "fr" : "en"}
+          hrefLang={en ? "fr" : "en"}
+          className="inline-flex h-8 items-center rounded-full border border-white/[0.08] px-2.5 font-mono text-[11px] text-zinc-400 transition-colors hover:border-white/[0.18] hover:text-zinc-200"
+          aria-label={en ? "Version française" : "English version"}
+        >
+          {en ? "FR" : "EN"}
+        </Link>
         <StarBorder
           as="a"
-          href="/resume.pdf"
+          href={cvHref}
           download
-          title="Télécharger le CV en PDF (1 page)"
-          aria-label="Télécharger le CV en PDF"
+          title={en ? "Download the CV as PDF (1 page)" : "Télécharger le CV en PDF (1 page)"}
+          aria-label={en ? "Download the CV as PDF" : "Télécharger le CV en PDF"}
           className="justify-self-end !h-8 !px-3 !py-0 !text-[12px] !font-medium sm:!px-3.5"
           theme="light"
           color="#18181b"
@@ -139,6 +178,7 @@ export default function Topbar() {
         >
           CV<span className="hidden sm:inline">&nbsp;(PDF)</span>
         </StarBorder>
+        </span>
       </div>
 
       <SitePalette open={open} onClose={close} />

@@ -57,6 +57,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   alternates: {
     canonical: "https://portfolio-terminal-lake.vercel.app",
+    languages: {
+      fr: "https://portfolio-terminal-lake.vercel.app",
+      en: "https://portfolio-terminal-lake.vercel.app/en",
+    },
   },
 };
 

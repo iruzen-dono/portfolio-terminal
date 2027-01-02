@@ -17,16 +17,21 @@ export interface LiveInfo {
   release: { tag: string; url: string; at: string } | null;
 }
 
-function relative(ms: number): string {
+function relative(ms: number, en: boolean): string {
   const min = Math.floor(ms / 60000);
-  if (min < 1) return "à l'instant";
-  if (min < 60) return `il y a ${min} min`;
+  if (min < 1) return en ? "just now" : "à l'instant";
+  if (min < 60) return en ? `${min} min ago` : `il y a ${min} min`;
   const h = Math.floor(min / 60);
-  if (h < 24) return `il y a ${h} h`;
-  return `il y a ${Math.floor(h / 24)} j`;
+  if (h < 24) return en ? `${h} h ago` : `il y a ${h} h`;
+  return en ? `${Math.floor(h / 24)} d ago` : `il y a ${Math.floor(h / 24)} j`;
 }
 
-export default function LiveStrip({ lastPush, release }: LiveInfo) {
+export default function LiveStrip({
+  lastPush,
+  release,
+  lang = "fr",
+}: LiveInfo & { lang?: "fr" | "en" }) {
+  const en = lang === "en";
   const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
@@ -38,13 +43,13 @@ export default function LiveStrip({ lastPush, release }: LiveInfo) {
   const time =
     now === null
       ? null
-      : new Intl.DateTimeFormat("fr-FR", {
+      : new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", {
           timeZone: "Africa/Lome",
           hour: "2-digit",
           minute: "2-digit",
         }).format(now);
 
-  const rel = (iso: string) => (now === null ? "" : relative(now - new Date(iso).getTime()));
+  const rel = (iso: string) => (now === null ? "" : relative(now - new Date(iso).getTime(), en));
 
   return (
     <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 font-mono text-[11px] leading-none text-zinc-400">
@@ -53,7 +58,7 @@ export default function LiveStrip({ lastPush, release }: LiveInfo) {
           aria-hidden="true"
           className="block h-1.5 w-1.5 animate-pulse rounded-full bg-zinc-200 motion-reduce:animate-none"
         />
-        En direct
+        {en ? "Live" : "En direct"}
       </span>
       <span aria-hidden="true" className="text-zinc-600">
         ·
@@ -83,7 +88,7 @@ export default function LiveStrip({ lastPush, release }: LiveInfo) {
             ·
           </span>
           <span>
-            dernier push <span className="text-zinc-300">{lastPush.repo}</span>
+            {en ? "last push" : "dernier push"} <span className="text-zinc-300">{lastPush.repo}</span>
             {now !== null ? ` ${rel(lastPush.at)}` : ""}
           </span>
         </>

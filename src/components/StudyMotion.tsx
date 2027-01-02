@@ -290,7 +290,21 @@ export function StackChips({ items }: { items: string[] }) {
 }
 
 /* ── 9. Next study ──────────────────────────────────── */
-export function NextStudy({ slug, name, kicker }: { slug: string; name: string; kicker: string }) {
+export function NextStudy({
+  slug,
+  name,
+  kicker,
+  label = "Projet suivant",
+  lang = "fr",
+}: {
+  slug: string;
+  name: string;
+  kicker: string;
+  label?: string;
+  lang?: "fr" | "en";
+}) {
+  const base = lang === "en" ? "/en/projects" : "/projects";
+  const vtName = `study-title-${slug}${lang === "en" ? "-en" : ""}`;
   return (
     <Magnet
       padding={70}
@@ -301,15 +315,15 @@ export function NextStudy({ slug, name, kicker }: { slug: string; name: string; 
       style={{ display: "block" }}
     >
       <Link
-        href={`/projects/${slug}`}
+        href={`${base}/${slug}`}
         className="group flex items-center justify-between gap-6 rounded-lg border border-white/[0.08] bg-[#111113] px-5 py-5 transition-colors hover:border-white/[0.18] hover:bg-[#18181b]"
       >
         <span className="min-w-0">
           <span className="block font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-400">
-            Projet suivant
+            {label}
           </span>
           <span className="mt-1.5 block text-[22px] font-semibold tracking-tight text-zinc-50">
-            <ViewTransition name={`study-title-${slug}`}>{name}</ViewTransition>
+            <ViewTransition name={vtName}>{name}</ViewTransition>
           </span>
           <span className="mt-1 block truncate text-[12.5px] text-zinc-400">{kicker}</span>
         </span>

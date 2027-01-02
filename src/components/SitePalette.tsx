@@ -122,6 +122,16 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         preview: { body: "Le log public : releases Workless, refontes du site, études — daté." },
       },
       {
+        id: "preuves",
+        label: "Preuves",
+        sub: "/preuves",
+        group: "Navigation",
+        icon: FileText,
+        action: go("/preuves"),
+        keywords: "preuves proofs chiffres mesures pr stats pypi downloads",
+        preview: { body: "Ce qui est mesuré : PR, téléchargements PyPI, chiffres CI — avec leur date." },
+      },
+      {
         id: "cv",
         label: "Télécharger le CV (PDF)",
         sub: "/resume.pdf",
@@ -214,6 +224,16 @@ export default function SitePalette({ open, onClose }: SitePaletteProps) {
         action: go("/projects/deckhand"),
         keywords: "deckhand case study etude slides",
         preview: { body: "Étude de cas : slides éditoriales pour agents de code." },
+      },
+      {
+        id: "memory-vault-case",
+        label: "Memory Vault — étude de cas",
+        sub: "/projects/memory-vault",
+        group: "Projets",
+        icon: FileText,
+        action: go("/projects/memory-vault"),
+        keywords: "memory vault case study etude context pack hermes",
+        preview: { body: "Étude de cas : le pack de contexte portable .hermes-memory." },
       },
       {
         id: "oracle-case",

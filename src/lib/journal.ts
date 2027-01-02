@@ -119,3 +119,16 @@ export const JOURNAL_KIND_LABEL: Record<JournalKind, string> = {
   site: "Site",
   oss: "Open source",
 };
+
+/** Stable slug for an entry: `<date>-<ascii-title>` (used by /journal/og/[slug]). */
+export function journalSlug(e: JournalEntry): string {
+  const base = e.title
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 64)
+    .replace(/-+$/, "");
+  return `${e.date}-${base}`;
+}

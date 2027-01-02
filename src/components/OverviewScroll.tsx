@@ -111,7 +111,7 @@ export function ScrollDrift({
 }
 
 /* ── 4. Scroll cue ──────────────────────────────────── */
-export function ScrollCue() {
+export function ScrollCue({ lang = "fr" }: { lang?: "fr" | "en" }) {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 140], [1, 0]);
   const reduce = useCalmMotion();
@@ -122,7 +122,7 @@ export function ScrollCue() {
       className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-400 sm:inline-flex"
       style={{ opacity }}
     >
-      défiler
+      {lang === "en" ? "scroll" : "défiler"}
       <motion.span
         className="inline-block"
         animate={{ y: [0, 4, 0] }}
@@ -221,7 +221,7 @@ interface ParcoursItem {
   highlights?: string[];
 }
 
-export function ParcoursList({ items }: { items: ParcoursItem[] }) {
+export function ParcoursList({ items, lang = "fr" }: { items: ParcoursItem[]; lang?: "fr" | "en" }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({
@@ -243,7 +243,7 @@ export function ParcoursList({ items }: { items: ParcoursItem[] }) {
       />
       <ol>
         {items.map((item, i) => {
-          const ongoing = /pr[ée]sent|en cours/i.test(item.period);
+          const ongoing = /pr[ée]sent|en cours|present|current/i.test(item.period);
           return (
             <motion.li
               key={`${item.role}-${item.period}`}
@@ -269,7 +269,7 @@ export function ParcoursList({ items }: { items: ParcoursItem[] }) {
                       aria-hidden="true"
                       className="inline-block h-1 w-1 animate-pulse rounded-full bg-zinc-200 motion-reduce:animate-none"
                     />
-                    en cours
+                    {lang === "en" ? "current" : "en cours"}
                   </span>
                 )}
               </div>
@@ -306,12 +306,16 @@ export function ParcoursList({ items }: { items: ParcoursItem[] }) {
 export function FooterFinale({
   name,
   email,
+  lang = "fr",
 }: {
   name: string;
   email: string;
+  lang?: "fr" | "en";
 }) {
   const reduce = useCalmMotion();
   const isMac = useIsMac();
+  const en = lang === "en";
+  const profilHref = en ? "/profil/en" : "/profil";
 
   return (
     <section
@@ -344,7 +348,7 @@ export function FooterFinale({
           viewport={{ once: true, margin: "0px 0px -12% 0px" }}
           transition={{ duration: 0.65, ease: EASE }}
         >
-          Un projet, un stage, une idée à mettre en ligne&nbsp;?
+          {en ? "A project, an internship, an idea to ship?" : "Un projet, un stage, une idée à mettre en ligne\u00a0?"}
         </motion.h3>
         <motion.p
           className="mt-4 max-w-[56ch] text-[14px] leading-relaxed text-zinc-400"
@@ -353,8 +357,9 @@ export function FooterFinale({
           viewport={{ once: true, margin: "0px 0px -10% 0px" }}
           transition={{ duration: 0.55, delay: 0.08, ease: EASE }}
         >
-          Réponse rapide, en français ou en anglais. Basé à Lomé, Togo — disponible
-          pour un stage L3 ou des missions freelance.
+          {en
+            ? "Quick reply, in French or English. Based in Lomé, Togo — available for an L3 internship or freelance work."
+            : "Réponse rapide, en français ou en anglais. Basé à Lomé, Togo — disponible pour un stage L3 ou des missions freelance."}
         </motion.p>
 
         <motion.div
@@ -368,7 +373,7 @@ export function FooterFinale({
             href={`mailto:${email}`}
             className="group/cta inline-flex h-10 items-center gap-2 rounded-full bg-zinc-50 px-5 text-[13px] font-medium text-zinc-950 transition-colors hover:bg-white"
           >
-            Écrire un email
+            {en ? "Send an email" : "Écrire un email"}
             <ArrowUpRight
               size={14}
               strokeWidth={1.75}
@@ -376,10 +381,10 @@ export function FooterFinale({
             />
           </a>
           <Link
-            href="/profil"
+            href={profilHref}
             className="inline-flex h-10 items-center rounded-full border border-white/[0.14] px-5 text-[13px] text-zinc-200 transition-colors hover:border-white/[0.3] hover:text-white"
           >
-            CV lisible
+            {en ? "Readable CV" : "CV lisible"}
           </Link>
           <a
             href="https://github.com/iruzen-dono"
@@ -419,11 +424,11 @@ export function FooterFinale({
       {/* scroll-velocity band — React Bits ScrollVelocity (motion useVelocity) */}
       <div className="relative mt-12 border-y border-white/[0.07] py-4">
         <ScrollVelocity
-          texts={[
-            "DISPONIBLE POUR UN STAGE L3",
-            "MISSIONS FREELANCE",
-            "OPEN SOURCE",
-          ]}
+          texts={
+            en
+              ? ["AVAILABLE FOR AN L3 INTERNSHIP", "FREELANCE WORK", "OPEN SOURCE"]
+              : ["DISPONIBLE POUR UN STAGE L3", "MISSIONS FREELANCE", "OPEN SOURCE"]
+          }
           velocity={42}
           skewWithVelocity={5}
           scaleWithVelocity={0.035}
@@ -459,24 +464,27 @@ export function FooterFinale({
           >
             GitHub
           </a>
-          <Link href="/profil" className="transition-colors hover:text-zinc-200">
-            Profil lisible
+          <Link href={profilHref} className="transition-colors hover:text-zinc-200">
+            {en ? "Readable profile" : "Profil lisible"}
           </Link>
           <Link href="/journal" className="transition-colors hover:text-zinc-200">
             Journal
+          </Link>
+          <Link href={en ? "/en/proofs" : "/preuves"} className="transition-colors hover:text-zinc-200">
+            {en ? "Proofs" : "Preuves"}
           </Link>
           <span className="hidden items-center gap-1.5 font-mono text-[11px] text-zinc-400 sm:inline-flex">
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
               {isMac ? "⌘K" : "Ctrl K"}
             </kbd>
-            actions
+            {en ? "actions" : "actions"}
             <kbd className="rounded border border-zinc-800 bg-[#111113] px-1.5 py-0.5 text-[10.5px]">
               `
             </kbd>
             terminal
           </span>
           <a href="#top" className="transition-colors hover:text-zinc-200">
-            Retour en haut ↑
+            {en ? "Back to top ↑" : "Retour en haut ↑"}
           </a>
         </span>
       </div>
@@ -492,7 +500,16 @@ const SPY_SECTIONS = [
   { id: "contact-titre", label: "Contact" },
 ];
 
-export function SectionSpy() {
+export function SectionSpy({ lang = "fr" }: { lang?: "fr" | "en" }) {
+  const spySections =
+    lang === "en"
+      ? [
+          { id: "projets-titre", label: "Projects" },
+          { id: "stack-titre", label: "Stack" },
+          { id: "parcours-titre", label: "Background" },
+          { id: "contact-titre", label: "Contact" },
+        ]
+      : SPY_SECTIONS;
   const [active, setActive] = useState<string | null>(null);
   const [pastHero, setPastHero] = useState(false);
 
@@ -504,12 +521,12 @@ export function SectionSpy() {
           const id = entry.target.getAttribute("data-spy");
           if (id) visible[id] = entry.isIntersecting;
         }
-        setActive(SPY_SECTIONS.find((s) => visible[s.id])?.id ?? null);
+        setActive(spySections.find((s) => visible[s.id])?.id ?? null);
       },
       { rootMargin: "-35% 0px -55% 0px" },
     );
     /* watch the whole <section> around each heading, so the rail stays lit while reading */
-    for (const s of SPY_SECTIONS) {
+    for (const s of spySections) {
       const el = document.getElementById(s.id);
       const target = (el?.closest("section") ?? el) as HTMLElement | null;
       if (target) {
@@ -524,15 +541,16 @@ export function SectionSpy() {
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
 
   return (
     <nav
-      aria-label="Sections de la page"
+      aria-label={lang === "en" ? "Page sections" : "Sections de la page"}
       className="fixed right-5 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-end gap-4 transition-opacity duration-300 xl:flex"
       style={{ opacity: pastHero ? 1 : 0, pointerEvents: pastHero ? "auto" : "none" }}
     >
-      {SPY_SECTIONS.map((s) => {
+      {spySections.map((s) => {
         const isActive = active === s.id;
         return (
           <a
